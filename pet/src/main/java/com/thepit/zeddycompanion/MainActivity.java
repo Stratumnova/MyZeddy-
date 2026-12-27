@@ -229,6 +229,7 @@ public class MainActivity extends Activity {
     void settings(){headline("Settings","Shared by MyZeddy and Workshop.");LinearLayout c=col(body,PANEL);
         text(c,"🐣  Model: "+status.optString("run"),18,TEXT,true);text(c,"Seed 0 · Your own Zeddy",14,MUTED,false);
         showSettingsReview(c);btn(c,"📖 Zeddy101 help",false,()->openHelp());
+        LinearLayout hw=col(body,PANEL);text(hw,"📱 Hardware guards",19,TEXT,true);text(hw,"Optional device-local limits. All custom guards are off by default; Android manages device resources.",14,MUTED,false);btn(hw,school?"View hardware guards":"Review or adjust hardware guards",false,()->act("hardware-get",new JSONObject(),this::hardwareDialog));
 
         if(!hatched()&&!status.optBoolean("running")&&status.optInt("unconfirmed")==0){LinearLayout look=col(body,PANEL);text(look,"Personalize Zeddy",19,TEXT,true);text(look,"Choose Zeddy’s appearance and menu icons before birth. These are cosmetic only.",14,MUTED,false);btn(look,school?"Personalize in MyZeddy":"Choose emojis",false,()->{if(school)openOther();else personalize();});}
         btn(body,"🧩 Emoji kitchen",false,()->emojiKitchen());
@@ -267,9 +268,42 @@ public class MainActivity extends Activity {
             btn(d,"Review use-rule pruning",false,()->control("prune",new JSONObject(),"Orders checked use-rule pruning at the committed save on next start. This can change pathways; newborn/frozen protection and retention checks remain."));
             for(String method:new String[]{"add","remove"})btn(d,"Watch pathway: "+method,false,()->{EditText v=new EditText(this);v.setHint("d:65:65");new AlertDialog.Builder(this).setTitle("Pathway watch").setView(v).setNegativeButton("Cancel",null).setPositiveButton("Review",(x,y)->{JSONObject a=obj("method",method);try{a.put("key",v.getText().toString());}catch(Exception ignored){}control("watch",a,"Change the watch list only at a committed pause.");}).show();});
         }}
-        LinearLayout about=col(body,PANEL);text(about,"About MyZeddy",19,TEXT,true);text(about,"Version 0.2.3 · Seed 0 edition",14,MUTED,false);text(about,"Zeddybase · Coming soon",16,ACCENT,true);text(about,"A future edition with trained foundational abilities. Not included in this release.",14,MUTED,false);btn(about,"Check for updates",false,()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://myzeddy.neocities.org/downloads.html")));}catch(Exception ex){toast("Visit myzeddy.neocities.org/downloads.html.");}});btn(body,"Third-party notices",false,()->notices());
+        LinearLayout about=col(body,PANEL);text(about,"About MyZeddy",19,TEXT,true);text(about,"Version 0.2.4 · Seed 0 edition",14,MUTED,false);text(about,"Zeddybase · Coming soon",16,ACCENT,true);text(about,"A future edition with trained foundational abilities. Not included in this release.",14,MUTED,false);btn(about,"Check for updates",false,()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://myzeddy.neocities.org/downloads.html")));}catch(Exception ex){toast("Visit myzeddy.neocities.org/downloads.html.");}});btn(body,"Third-party notices",false,()->notices());
         btn(body,"📤  Save pre/during/post report",false,()->reportPicker());
         btn(body,school?"🏠 Open MyZeddy":"📚 Open Workshop",false,()->openOther());
+    }
+    void hardwareDialog(JSONObject data){
+        JSONObject cfg=data.optJSONObject("settings"), readings=data.optJSONObject("readings"), last=data.optJSONObject("guard_status");
+        if(cfg==null){toast("No hardware settings available.");return;}
+        LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setPadding(dp(18),dp(8),dp(18),dp(12));
+        ScrollView scroll=new ScrollView(this);scroll.addView(panel);
+        text(panel,"Android's native protections are always active. These optional limits apply only to Zeddy; they do not change system settings or model weights.",15,TEXT,false);
+        if(readings!=null){String[] rk={"thermal_level","battery_pct","battery_c","ram_mib","storage_mib","available_processors"};String[] rl={"Thermal level","Battery %","Battery °C","Available RAM MiB","Free storage MiB","Available processors"};StringBuilder b=new StringBuilder();for(int i=0;i<rk.length;i++)b.append(rl[i]).append(": ").append(readings.isNull(rk[i])?"Unavailable":readings.optString(rk[i],"Unavailable")).append("\n");text(panel,b.toString(),14,MUTED,false);}
+        if(last!=null)text(panel,"Last guard status: "+last.optString("state")+" — "+last.optString("reason"),14,TEXT,false);
+        String[] flags={"thermal_enabled","battery_enabled","battery_temp_enabled","ram_enabled","storage_enabled","cpu_enabled","auto_resume"};
+        String[] labels={"Android thermal limit","Battery percentage cutoff","Battery temperature cutoff","Minimum available RAM","Minimum free storage","Limit eligible logical CPU cores","Resume after stable cooldown"};
+        String[] values={"thermal_level","battery_min_pct","battery_max_c","ram_min_mib","storage_min_mib","cpu_cores","cooldown_seconds","max_wait_minutes"};
+        String[] hints={"Thermal status (1–3)","Battery minimum (%)","Battery maximum (°C)","Available RAM minimum (MiB)","Private storage minimum (MiB)","Eligible CPU core count","Stable cooldown (seconds)","Maximum cooldown wait (minutes)"};
+        java.util.Map<String,Switch> toggles=new java.util.LinkedHashMap<>();java.util.Map<String,EditText> fields=new java.util.LinkedHashMap<>();
+        boolean editable=!school&&!status.optBoolean("running")&&status.optInt("unconfirmed")==0;
+        for(int i=0;i<flags.length;i++){
+            Switch sw=new Switch(this);sw.setText(labels[i]);sw.setTextColor(TEXT);sw.setChecked(cfg.optBoolean(flags[i]));sw.setEnabled(editable);panel.addView(sw);toggles.put(flags[i],sw);
+            final int start=i, end=i==6?8:i+1;
+            for(int k=start;k<end;k++){text(panel,hints[k],13,MUTED,false);EditText field=new EditText(this);field.setTextColor(TEXT);field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);field.setText(String.valueOf(cfg.optInt(values[k])));field.setEnabled(editable&&sw.isChecked());panel.addView(field);fields.put(values[k],field);}
+            sw.setOnCheckedChangeListener((button,on)->{for(int k=start;k<end;k++)fields.get(values[k]).setEnabled(editable&&on);});
+        }
+        text(panel,"Cooldown resume only applies to an already running, authorized foreground session; no automatic birth, launch, reboot resume or restart after an owner stop. Changes require a stopped engine. Limits stay on this device, not in brain backups.",14,MUTED,false);
+        AlertDialog.Builder builder=new AlertDialog.Builder(this).setTitle("Hardware guards").setView(scroll).setNegativeButton("Close",null);
+        if(!editable){if(school)builder.setNeutralButton("Open MyZeddy",(d,w)->openOther());builder.show();return;}
+        AlertDialog dialog=builder.setPositiveButton("Save settings",null).create();dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+            JSONObject next=new JSONObject();
+            try{for(String k:flags)next.put(k,toggles.get(k).isChecked());for(String k:values)next.put(k,Integer.parseInt(fields.get(k).getText().toString().trim()));}
+            catch(Exception e){toast("Enter valid whole-number settings.");return;}
+            JSONObject args=obj("settings",next);try{args.put("revision",data.getString("revision")).put("confirm",true);}catch(Exception e){toast("Reopen hardware settings.");return;}
+            Runnable save=()->act("hardware-set",args,result->{dialog.dismiss();toast("Device-local hardware settings saved. No training started.");refresh();});
+            if(next.optBoolean("auto_resume"))new AlertDialog.Builder(this).setTitle("Allow cooldown resume?").setMessage("Only a resource pause during your current authorized run may resume automatically. Owner stop, missing sensor, expired authorization and maximum wait still stop the run.").setNegativeButton("Cancel",null).setPositiveButton("Confirm", (d,w)->save.run()).show();else save.run();
+        });
     }
     void notices(){
         try{String[] all=getAssets().list("");java.util.ArrayList<String> names=new java.util.ArrayList<>();for(String n:all)if(n.endsWith(".txt")&&(n.contains("LICENSE")||n.contains("NOTICE")||n.contains("MPL")))names.add(n);java.util.Collections.sort(names);String[] a=names.toArray(new String[0]);new AlertDialog.Builder(this).setTitle("Third-party notices").setItems(a,(d,w)->{try(InputStream in=getAssets().open(a[w])){ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1)b.write(buf,0,n);new AlertDialog.Builder(this).setTitle(a[w]).setMessage(b.toString("UTF-8")).setPositiveButton("Close",null).show();}catch(Exception e){toast("Notice unavailable.");}}).setNegativeButton("Close",null).show();}catch(Exception e){toast(e.getMessage());}

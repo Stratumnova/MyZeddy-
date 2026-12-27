@@ -56,7 +56,7 @@ public class EngineProvider extends ContentProvider {
                 }
                 out.putString("response",new JSONObject().put("ok",true).put("data",data).toString());return out;
             }
-            if((action.startsWith("wipe-")||action.equals("appearance-set")||action.equals("owner-authorize")||action.equals("birth-prepare")||action.equals("hatch")) && Binder.getCallingUid()!=Process.myUid())throw new SecurityException("Use MyZeddy directly for this owner-only operation.");
+            if((action.startsWith("wipe-")||action.equals("appearance-set")||action.equals("owner-authorize")||action.equals("birth-prepare")||action.equals("hatch")||action.equals("hardware-set")) && Binder.getCallingUid()!=Process.myUid())throw new SecurityException("Use MyZeddy directly for this owner-only operation.");
             if((action.startsWith("backup-")||action.startsWith("scan-")) && Binder.getCallingUid()!=Process.myUid())throw new SecurityException("Use MyZeddy directly for private backup and restoration.");
             if(action.equals("backup-save-uri")||action.equals("scan-save-uri")){
                 File f=new File(root,action.equals("scan-save-uri")?"observatory-export.zip":"backup-export.zip");String hash=a.getString("sha256");
@@ -81,6 +81,7 @@ public class EngineProvider extends ContentProvider {
             }
             String result=Python.getInstance().getModule("portable_bridge").callAttr("request",root.getAbsolutePath(),action,args).toString();
             JSONObject reply=new JSONObject(result);
+            if(action.equals("hardware-get")&&reply.optBoolean("ok")){reply.getJSONObject("data").put("readings",new JSONObject(new HardwareProbe(getContext()).snapshot()));result=reply.toString();}
             if(action.equals("wipe-confirm")&&reply.optBoolean("ok")&&reply.getJSONObject("data").optBoolean("authorized")){
                 // Android performs the private-data clear and terminates this app. Shared documents are never traversed.
                 android.app.ActivityManager am=(android.app.ActivityManager)getContext().getSystemService(Context.ACTIVITY_SERVICE);

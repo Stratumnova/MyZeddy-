@@ -3,7 +3,7 @@
 You do not need GPT, Claude, coding, PIT, root access, an account or a subscription. MyZeddy is the app; Zeddy is your developing model. Workshop makes lessons and exams. You choose the education.
 
 ## 1. Scan, download and install
-Scan the Guildcraft QR code, open Downloads at https://myzeddy.neocities.org/downloads.html, and download the Seed 0 Android ZIP. Extract it with your file manager. Install MyZeddy.apk first and ZeddyWorkshop.apk second. Android may ask you to allow installations from that file manager. Open MyZeddy. Both apps must be the matching release. Android 8+ on ARM64 is required.
+Scan the Guildcraft QR code, open Downloads at https://myzeddy.neocities.org/downloads.html, and download the Seed 0 Android ZIP. Extract it with your file manager. Install MyZeddy.apk first and ZeddyWorkshop.apk second. Android may ask you to allow installations from that file manager. Open MyZeddy. Both apps must be the matching release. Android 10+ on ARM64 is required.
 
 ## 2. Meet your empty Zeddy
 The egg, zero pathways and zero lessons mean Zeddy has not learned anything. No pretrained weights, knowledge or tokenizer are included. The engine and optional lesson files are tools, not knowledge. Zeddybase, a future foundation trained on STOP, space and characters, is coming soon. STOP and space mastery are not prerequisites for personal Seed 0. The provided starter 100 are optional, not a mandatory course.
@@ -29,6 +29,8 @@ Brain shows learned pathways, not proof of knowledge. Export Observatory brain s
 
 ## 9. Settings, backups and safety
 Settings shows current configuration and actual recent changes. A fresh Zeddy may have none. STOP and space shares are engine settings, not required skills. Advanced controls are optional and owner-gated. Create a private backup before updating and save it outside the app. Install matching updates over your apps, never uninstall just to update. Wipe MyZeddy resets private state after a typed warning; shared exports are not deleted. A scan is not a backup. For an old backup use its matching release; a supported in-place update preserves state.
+
+Optional hardware guards in Settings show live battery, thermal, memory and storage readings, the latest guard event, and user-selectable limits. All custom guards and cooldown resume are off by default; Android handles device resources. Enable controls in MyZeddy only while stopped. See HARDWARE-GUARDS.md.
 
 ## 10. Where to get help
 Tap Zeddy101 in either app whenever you need it. Read https://myzeddy.neocities.org/zeddy101.html or https://github.com/Stratumnova/MyZeddy-/blob/main/docs/Zeddy101.md. Save a run report when you choose. An outside assistant is optional, not part of learning. You can follow the entire workflow yourself, including choosing lessons and independent exams.

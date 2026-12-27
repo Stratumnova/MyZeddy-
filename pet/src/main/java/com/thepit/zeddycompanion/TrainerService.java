@@ -31,8 +31,8 @@ public final class TrainerService extends Service {
         worker.execute(()->{
             try{
                 if(!Python.isStarted())Python.start(new AndroidPlatform(this));
-                if(check)Python.getInstance().getModule("mobile_worker").callAttr("service_selfcheck",getFilesDir().getAbsolutePath(),nonce,power);
-                else Python.getInstance().getModule("mobile_worker").callAttr("run",getFilesDir().getAbsolutePath(),power);
+                if(check)Python.getInstance().getModule("mobile_worker").callAttr("service_selfcheck",getFilesDir().getAbsolutePath(),nonce,power,new HardwareProbe(this));
+                else Python.getInstance().getModule("mobile_worker").callAttr("run",getFilesDir().getAbsolutePath(),power,new HardwareProbe(this));
             }catch(Exception e){android.util.Log.w("MyZeddy","Trainer ended or refused; inspect local run status");try{if(!check)Python.getInstance().getModule("mobile_control").callAttr("cancel_pending",getFilesDir().getAbsolutePath());}catch(Exception ignored){}}
             finally{new Handler(Looper.getMainLooper()).post(()->{if(wake!=null&&wake.isHeld())wake.release();stopForeground(STOP_FOREGROUND_REMOVE);stopSelf(id);new Handler(Looper.getMainLooper()).postDelayed(()->android.os.Process.killProcess(android.os.Process.myPid()),500);});}
         });

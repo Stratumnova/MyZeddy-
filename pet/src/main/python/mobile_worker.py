@@ -3,24 +3,62 @@ from pathlib import Path
 import fcntl, os, sys, json, runpy, contextlib
 import mobile_control as mc
 class AndroidGuard:
-    def __init__(self,base,nonce,power):
-        self.base=Path(base);self.nonce=nonce;self.power=power;self.stop_req=False
-        self.original=os.sched_getaffinity(0)
-        allowed=(self.original & {4,5,6,7}) or self.original
-        if not allowed:raise RuntimeError('No eligible Android CPU available; launch refused.')
-        self.core=max(allowed);self.affinity_ok=False
-    def enforce_affinity(self):
+    def __init__(self,base,nonce,power=None,probe=None,run=None,engine=None):
+        import mobile_hardware as hw
+        self.hw=hw;self.base=Path(base);self.nonce=nonce;self.probe=probe;self.run=run;self.engine=engine
+        self.stop_req=False;self.reason='';self.started=False;self.original=os.sched_getaffinity(0)
+        self.settings=hw.config(base);self.selected=set(sorted(self.original)[-self.settings['cpu_cores']:])
+        self.core=max(self.selected) if self.selected and self.settings['cpu_enabled'] else None;self.affinity_ok=False;self.changed=False
+    def owner_stop(self,waiting=False):
         f=self.base/'android-immediate-stop.json'
-        if f.is_file() and mc.load(f).get('nonce')==self.nonce:self.stop_req=True
-        if self.power is not None and self.power.getCurrentThermalStatus()>=3:self.stop_req=True
-        try:
-            os.sched_setaffinity(0,{self.core})
-            self.affinity_ok=os.sched_getaffinity(0)=={self.core}
-        except OSError:self.affinity_ok=False
-        return self.core,sorted(os.sched_getaffinity(0)),self.affinity_ok and not self.stop_req
-    def release(self):os.sched_setaffinity(0,self.original)
+        if f.is_file() and mc.load(f).get('nonce')==self.nonce:return True
+        if waiting and self.run is not None:
+            import run_control as rc
+            if rc.read_stop(self.run):return True
+        return False
+    def refuse(self,reason,sample):
+        self.stop_req=True;self.reason=reason;self.hw.event(self.base,'stopped',reason,sample)
+        return self.core,sorted(os.sched_getaffinity(0)),False
+    def enforce_affinity(self):
+        import time
+        hw=self.hw;sample=hw.measure(self.probe)
+        if self.owner_stop():return self.refuse('Owner requested immediate stop.',sample)
+        if self.settings['cpu_enabled']:
+            try:
+                if len(self.selected)!=self.settings['cpu_cores']:raise OSError('Requested CPU count exceeds eligible CPU count')
+                os.sched_setaffinity(0,self.selected);self.changed=True
+                if os.sched_getaffinity(0)!=self.selected:raise OSError('CPU allocation not applied')
+            except OSError:return self.refuse('Selected CPU allocation unavailable; adjust hardware settings.',sample)
+        self.affinity_ok=bool(os.sched_getaffinity(0))
+        if not self.affinity_ok:return self.refuse('No eligible logical CPU.',sample)
+        problem=hw.check(self.settings,sample)
+        if problem:
+            # No startup wait and no automatic launch. Resume is limited to an already running, explicitly authorized worker.
+            if not self.started or not self.settings['auto_resume'] or problem[0]!='limit':
+                return self.refuse(problem[1],sample)
+            deadline=time.monotonic()+self.settings['max_wait_minutes']*60;good_since=None
+            hw.event(self.base,'cooldown',problem[1],sample)
+            while time.monotonic()<deadline:
+                if self.owner_stop(True):return self.refuse('Owner stopped during cooldown; resume manually.',sample)
+                try:self.engine.gate('launch')
+                except Exception:return self.refuse('Owner authorization expired during cooldown.',sample)
+                time.sleep(2);sample=hw.measure(self.probe);problem=hw.check(self.settings,sample)
+                if problem:
+                    good_since=None
+                    if problem[0]!='limit':return self.refuse(problem[1],sample)
+                    hw.event(self.base,'cooldown',problem[1],sample)
+                else:
+                    if good_since is None:good_since=time.monotonic()
+                    if time.monotonic()-good_since>=self.settings['cooldown_seconds']:break
+            else:return self.refuse('Cooldown wait expired; resume manually.',sample)
+            if self.owner_stop(True):return self.refuse('Owner stopped during cooldown; resume manually.',sample)
+        self.started=True
+        hw.event(self.base,'ready','Enabled hardware limits satisfied.' if any(self.settings[k] for k,*_ in hw.SENSORS) or self.settings['cpu_enabled'] else 'Android-managed resources; custom guards off.',sample)
+        return self.core,sorted(os.sched_getaffinity(0)),True
+    def release(self):
+        if self.changed:os.sched_setaffinity(0,self.original)
 
-def run_one(base,power=None):
+def run_one(base,power=None,probe=None):
     base=Path(base).resolve()
     if not mc.FINAL_LAUNCH_APPROVED:raise PermissionError('Android launch authorization closed.')
     from portable_bridge import init
@@ -44,14 +82,17 @@ def run_one(base,power=None):
                 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
                 import trainer_candidate as tc
                 tc.verify_loaded_settings();tc.verify_release_integrity();tc.preflight(rd)
-                guard=AndroidGuard(base,nonce,power)
+                guard=AndroidGuard(base,nonce,power,probe,rd,engine)
                 try:
-                    if not guard.enforce_affinity()[2]:raise RuntimeError('Android resource guard refused startup.')
+                    if not guard.enforce_affinity()[2]:raise RuntimeError(guard.reason or 'Android resource guard refused startup.')
                     rd.mkdir(exist_ok=True)
                     with (rd/'.writer.lock').open('a') as w:
                         fcntl.flock(w,fcntl.LOCK_EX|fcntl.LOCK_NB)
                         before={p.name for p in rd.glob('owner-stop-done-*.json')}
-                        tc._launch(rd,tc.RELEASE,guard=guard)
+                        try:tc._launch(rd,tc.RELEASE,guard=guard)
+                        except RuntimeError:
+                            if guard.stop_req:raise RuntimeError(guard.reason)
+                            raise
                         after={p.name for p in rd.glob('owner-stop-done-*.json')}
                         saves=rc.joint_steps(rd)
                         normal=(before==after and not guard.stop_req and bool(saves) and saves[-1]==cfg['lessons']==cfg['stop_at']
@@ -72,11 +113,11 @@ def run_one(base,power=None):
             (base/'android-immediate-stop.json').unlink(missing_ok=True)
 
     return normal
-def run(base,power=None):
+def run(base,power=None,probe=None):
     import mobile_sequence as seq
     base=Path(base).resolve()
     for _ in range(4):
-        try:normal=run_one(base,power)
+        try:normal=run_one(base,power,probe)
         except BaseException:
             if seq.status(base).get('armed'):seq.hold(base,'Foreground run interrupted.')
             raise
@@ -90,7 +131,7 @@ def run(base,power=None):
     seq.hold(base,'Four-set sequence ceiling reached.')
     if not mc.busy(base):mc.cancel_pending(base)
 
-def service_selfcheck(base,nonce,power=None):
+def service_selfcheck(base,nonce,power=None,probe=None):
     """Actual foreground process, same private runtime and worker lock, no learning code."""
     import re
     from portable_bridge import init
@@ -106,7 +147,7 @@ def service_selfcheck(base,nonce,power=None):
             cfg=mc.load(root/'z111/engine/r12-run.json');run=Path(cfg['run_dir'])
             import make_release_audit as mra
             if (root/mra.MANIFEST).read_bytes()!=mra.manifest_bytes(root/'z111/engine',root):raise ValueError('Engine manifest mismatch.')
-            guard=AndroidGuard(base,nonce,power)
+            guard=AndroidGuard(base,nonce,power,probe)
             try:core,affinity,ok=guard.enforce_affinity()
             finally:guard.release()
             rc.write_atomic(base/'android-service-check.json',dict(nonce=nonce,ok=bool(ok),pid=os.getpid(),numpy=np.__version__,core=core,affinity=affinity,save=rc.joint_steps(run)[-1:] or [],training_started=False,time=mc.now()))

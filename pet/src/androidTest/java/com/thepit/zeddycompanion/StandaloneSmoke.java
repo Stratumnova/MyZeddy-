@@ -34,6 +34,14 @@ public class StandaloneSmoke extends Instrumentation {
             if(!s.optBoolean("unborn")||s.optBoolean("training_enabled")||s.optBoolean("released"))throw new Exception("Existing nonempty or released workspace; refused");
             if(!"2.2.4".equals(e.optString("numpy"))||e.optInt("weights",-1)!=0||e.optInt("step",-1)!=0||e.optInt("seed",-1)!=0)throw new Exception("Invalid runtime selfcheck");
             if(ok("rollback-list").getJSONArray("saves").length()!=0)throw new Exception("Unexpected saves");
+            JSONObject hw=ok("hardware-get"),hc=hw.getJSONObject("settings"),readings=hw.getJSONObject("readings");
+            for(String k:new String[]{"thermal_enabled","battery_enabled","battery_temp_enabled","ram_enabled","storage_enabled","cpu_enabled","auto_resume"})if(hc.getBoolean(k))throw new Exception("Fresh hardware default enabled: "+k);
+            for(String k:new String[]{"thermal_level","battery_pct","battery_c","ram_mib","storage_mib","available_processors"})if(readings.isNull(k))throw new Exception("Expected Android 14 reading unavailable: "+k);
+            JSONObject hargs=new JSONObject().put("settings",hc).put("revision",hw.getString("revision")).put("confirm",false);
+            if(request("hardware-set",hargs).optBoolean("ok"))throw new Exception("Unconfirmed hardware edit accepted");
+            if(getTargetContext().getPackageName().endsWith(".pet")){
+                hargs.put("confirm",true);if(!request("hardware-set",hargs).optBoolean("ok"))throw new Exception("Confirmed disabled hardware settings save failed");
+            }else if(request("hardware-set",hargs.put("confirm",true)).optBoolean("ok"))throw new Exception("Workshop wrote hardware settings");
             if(!s.optBoolean("manual_controls_available")||request("owner-authorize",new JSONObject().put("confirm",false)).optBoolean("ok"))throw new Exception("Manual controls or explicit confirmation check failed");
             if(request("engine-execute",new JSONObject().put("action","start").put("arguments",new JSONObject()).put("approval","bad")).optBoolean("ok"))throw new Exception("Launch incorrectly accepted");
             // Actual activity navigation; no model state changes.

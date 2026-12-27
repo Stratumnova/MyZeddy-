@@ -77,6 +77,10 @@ def _request(base,action,args):
     try:
         base=Path(base).resolve();root=init(base);a=json.loads(args)
         if not isinstance(a,dict):raise ValueError('Invalid arguments.')
+        if action in ('hardware-get','hardware-set'):
+            import mobile_hardware as hw
+            result=hw.get(base) if action=='hardware-get' else hw.save(base,a)
+            return json.dumps(dict(ok=True,data=result),ensure_ascii=False)
         if action in ('appearance-get','appearance-set','wipe-preview','wipe-confirm'):
             import mobile_preferences as mp
             if action=='appearance-get':result=mp.appearance(base)
@@ -209,7 +213,9 @@ def _request(base,action,args):
             import queue_plan as qp
             current=snapshot(root,c.STATE);draft=c.dispatch('draft',{},root,c.STATE);q=qp.queue(draft)
             info=qp.info(draft,root)
-            extra=dict(app='MyZeddy',version='0.2.3',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0]['rows']==c.preview(root)),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
+            extra=dict(app='MyZeddy',version='0.2.4',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0].get('exam_file')),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
+            import mobile_hardware as hw
+            extra['hardware']=hw.get(base)
             extra['next_action']='Hatch when ready, choose any reviewed set and sealed exam, release locally, then separately confirm Start.' if current['unborn'] and not current['released'] else ('Confirm Start in MyZeddy when ready.' if current['unborn'] else 'Review committed checkpoint and intervention status.')
             result['markdown']+='\n## Application handoff\n\n```json\n'+json.dumps(extra,ensure_ascii=False,indent=2)+'\n```\n'
         if seq.status(base).get('armed') and (action in ('queue-add','queue-remove','queue-move','queue-assign-exam','queue-mode','queue-hold') or

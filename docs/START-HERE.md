@@ -1,6 +1,6 @@
-# MyZeddy + Zeddy Workshop | 0.2.3 Seed 0 edition
+# MyZeddy + Zeddy Workshop | 0.2.4 Seed 0 edition
 
-Install MyZeddy.apk first, then ZeddyWorkshop.apk. Android 8+ ARM64 is required for MyZeddy. Tested on Android 14 ARM64. No PIT, root, Python installation, account, or internet connection is required to use the local apps.
+Install MyZeddy.apk first, then ZeddyWorkshop.apk. Android 10+ ARM64 is required for MyZeddy. Tested on Android 14 ARM64. No PIT, root, Python installation, account, or internet connection is required to use the local apps.
 
 MyZeddy is the application; Zeddy is the model or brain. MyZeddy owns the private engine, checkpoints, controls, X-rays and diagnostic service. Workshop prepares and reviews lesson packets through MyZeddy's same-signature interface. Install both from this package; do not mix debug and release builds.
 
@@ -21,3 +21,6 @@ Settings > Developer Options > Wipe MyZeddy. Stop the engine, cancel pending lau
 
 ## Release and learning
 Zeddy starts at zero learned weights with no pretrained knowledge or tokenizer. Zeddybase is coming soon and is not included. STOP and space mastery are not required for a personal Seed 0 Zeddy. Manual Seed 0 controls are available with your local confirmation. Automatic progression remains held; no Seed 0 training has been conducted during development verification. Numerical fixtures do not establish identical learning trajectories.
+
+## Optional hardware guards
+In MyZeddy Settings > Hardware guards, inspect Android readings and optionally enable limits. All custom limits and cooldown resume start off. Android retains its native protections. Settings stay on this device, not in a brain backup. See HARDWARE-GUARDS.md.
