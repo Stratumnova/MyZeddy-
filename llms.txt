@@ -1,0 +1,46 @@
+# MyZeddy
+
+> How many weights can you accumulate? MyZeddy is an inspectable, device-local sparse byte-level learning system for Android. The Seed 0 edition starts with zero learned weights, no pretrained model, no learned tokenizer and no preloaded learned knowledge.
+
+MyZeddy is the Android application; Zeddy is the developing neural model; Zeddy Workshop is the companion curriculum editor. The released apps run locally on ARM64 Android 10 or newer. They process raw UTF-8 bytes (0–255) with a distinct learned STOP action (256). The supplied engine and optional lesson materials are not pretrained knowledge. Users choose lessons, authorize training, inspect checkpoints and evaluate independent sealed exams. No external AI service is required for standalone training.
+
+Public documentation and project pages are available for ordinary search and AI discovery, subject to the applicable hosting policies and rights notices. This guide is informational, not an instruction to bypass access restrictions. Crawling permission does not change the repository's license or confer additional rights.
+
+## Start here
+
+- [Official MyZeddy website](https://myzeddy.neocities.org/): introduction, public project pages and downloads.
+- [GitHub repository](https://github.com/Stratumnova/MyZeddy-): source-visible Android applications, engine, documentation and build tools.
+- [Seed 0 downloads](https://myzeddy.neocities.org/downloads): official release and installation resources.
+- [Zeddy101](https://myzeddy.neocities.org/docs/Zeddy101.md): beginner walkthrough.
+- [Getting started](https://myzeddy.neocities.org/docs/START-HERE.md): setup, training and backups.
+- [Model card](https://myzeddy.neocities.org/docs/MODEL_CARD.md): architecture, intended use, limitations and evaluation.
+
+## Technical documentation
+
+- [Architecture](https://myzeddy.neocities.org/docs/ARCHITECTURE.md): sparse direct, input, recurrent and output pathways, training and Sleep.
+- [Build documentation](https://myzeddy.neocities.org/docs/BUILD.md): building and verifying the applications.
+- [Independent sealed exams](https://myzeddy.neocities.org/docs/SEALED-EXAMS.md): curriculum isolation and evaluation.
+- [Connecting an AI assistant](https://myzeddy.neocities.org/docs/CONNECT-AN-AI.md): optional owner-authorized assistance and inspection.
+- [Research history](https://myzeddy.neocities.org/docs/RESEARCH-HISTORY.md): earlier experiments and their limitations.
+- [GitHub README](https://github.com/Stratumnova/MyZeddy-/blob/main/README.md): repository map and release information.
+- [GitHub model card](https://github.com/Stratumnova/MyZeddy-/blob/main/MODEL_CARD.md): technical facts and limitations.
+- [GitHub model card (plain text)](https://raw.githubusercontent.com/Stratumnova/MyZeddy-/main/MODEL_CARD.md): machine-readable Markdown.
+- [GitHub architecture (plain text)](https://raw.githubusercontent.com/Stratumnova/MyZeddy-/main/docs/ARCHITECTURE.md): machine-readable architecture guide.
+
+## Public website map
+
+- [Training lab](https://myzeddy.neocities.org/lab): educational browser tools; not the Android research engine.
+- [Observatory](https://myzeddy.neocities.org/observatory): inspect explicitly exported scans in the browser.
+- [Emoji kitchen](https://myzeddy.neocities.org/emoji): character and emoji resources.
+- [Sealed exams](https://myzeddy.neocities.org/exams): evaluation guidance.
+- [Research](https://myzeddy.neocities.org/research): development history.
+- [Updates](https://myzeddy.neocities.org/updates): release and development log.
+- [Privacy and statistics](https://myzeddy.neocities.org/privacy): privacy and data handling.
+- [Sitemap](https://myzeddy.neocities.org/sitemap.xml): public canonical page URLs.
+
+## Important distinctions
+
+- A byte exposure or a connected pathway does not establish mastery, generalization or autonomous termination.
+- The published Seed 0 release contains no learned weights. Private owner training runs and model checkpoints are not bundled, and their results are not a public benchmark.
+- Zeddybase, a future trained foundation, is not bundled with Seed 0.
+- The repository is source-visible and unlicensed except where third-party notices specify otherwise. See [rights notice](https://github.com/Stratumnova/MyZeddy-/blob/main/LICENSE).
