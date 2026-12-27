@@ -4,9 +4,9 @@
 
 **Seed 0 edition: 0 learned weights, no pretrained weights, no tokenizer, no preloaded knowledge.** The engine and optional lesson materials are supplied, but nothing is learned until you train it.
 
-**Zeddybase — coming soon.** A future trained foundation for STOP, space and characters; not bundled, not available in this release. MyZeddy is the Android application; Zeddy is the neural model. Zeddy Workshop is its companion curriculum editor. Start at zero learned weights rather than download a pretrained chatbot.
+**Zeddybase — coming soon.** A future trained foundation for STOP, space and characters; not bundled, not available in this release. Seed 0 does not require STOP or space mastery. MyZeddy is the Android application; Zeddy is the neural model. Zeddy Workshop is its companion curriculum editor. Start at zero learned weights rather than download a pretrained chatbot.
 
-[Website and Observatory](https://myzeddy.neocities.org/) · [Download Seed 0](https://myzeddy.neocities.org/downloads.html) · [Beginner guide](docs/START-HERE.md) · [Model card](MODEL_CARD.md) · [Architecture](docs/ARCHITECTURE.md) · [Research history](docs/RESEARCH-HISTORY.md) · [AI assistance](docs/CONNECT-AN-AI.md)
+[Website and Observatory](https://myzeddy.neocities.org/) · [Download Seed 0](https://myzeddy.neocities.org/downloads.html) · [Zeddy101 — beginner walkthrough](docs/Zeddy101.md) · [Beginner guide](docs/START-HERE.md) · [Model card](MODEL_CARD.md) · [Architecture](docs/ARCHITECTURE.md) · [Research history](docs/RESEARCH-HISTORY.md) · [AI assistance](docs/CONNECT-AN-AI.md)
 
 ## Get started
 Install both matching ARM64 Android 8+ APKs from the signed release archive. Open MyZeddy, review appearance, seed and settings, prepare lessons with Workshop, then authorize release and start yourself. Install updates over existing apps with the same certificate. Export a private backup before updating; Observatory scans are for analysis, not restoration. No terminal, root, cloud model or PIT account is needed for the standalone apps.
@@ -24,7 +24,7 @@ Install both matching ARM64 Android 8+ APKs from the signed release archive. Ope
 | tools/ | Build, runtime verification, release packaging, optional assistant client |
 
 ## Release status
-Version 0.2.1 is the Seed 0 edition. The 17 bit-exact arithmetic fixtures establish numeric parity for those operations only, not equivalent learning trajectories. No Seed 0 training was performed. Historical research seeds are not shipped as pretrained brains. The included exam bank is isolated from training by protocol, not encrypted against a person extracting the APK. Use independently authored unseen tests for external evaluation.
+Version 0.2.2 is the Seed 0 edition. The 17 bit-exact arithmetic fixtures establish numeric parity for those operations only, not equivalent learning trajectories. No Seed 0 training was performed. Historical research seeds are not shipped as pretrained brains. The included exam bank is isolated from training by protocol, not encrypted against a person extracting the APK. Use independently authored unseen tests for external evaluation.
 
 ## Build and verify
 See [BUILD.md](docs/BUILD.md). Release signing keys and private model backups are never part of the repository. Official release keys are needed to update official installations in place; forks use their own key and application IDs.

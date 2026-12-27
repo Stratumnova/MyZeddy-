@@ -117,11 +117,23 @@ def _request(base,action,args):
                 marker=ex.load(Path(cfg['run_dir'])/f'joint-{j:05d}.json')
                 with np.load(Path(cfg['run_dir'])/marker['checkpoint'],allow_pickle=False) as z:
                     meta=json.loads(str(z['meta'].item()));weights=sum(k.startswith(('d:','i:','r:','o:')) for k in z.files);sleeps=meta.get('sleep_cycles',0)
+            import settings_policy as sp
+            # View only: engine-owned settings and journal, not the historical source template.
+            policy=ex.load(root/'z111/engine/settings-policy.json')
+            keys=list(policy['runtime_settable'])+list(policy['birth_locked'])+list(policy['policy_fixed'])
+            current={k:st[k] for k in keys if k in st}
+            changes=[]
+            for change in reversed(st.get('changes',[])):
+                if change.get('name') not in keys:continue
+                record={k:change[k] for k in ('name','old','new','time','at_save') if k in change}
+                changes.append(record)
+                if len(changes)>=10:break
+            review=dict(current=current,recent_changes=changes,total_recorded_changes=len(st.get('changes',[])),scope='engine settings journal; newest first')
             return dict(run=cfg['run_id'],seed=st['seed'] if released else None,planned_seed=0,unborn=j is None,released=released,
                 lessons=cfg['lessons'],saved=j,running=v['running'],unconfirmed=v['unconfirmed'],waiting_sleep=v['waiting_before_sleep'],
                 presleep_pause=v['presleep_pause'],growth_pause=bool(v['growth_pause']),stop_waiting=bool(v['stop_request']),stop_at=cfg['stop_at'],
                 share_mode=st['share_mode'],stop_share=st['stop_share'] if released else None,space_share=st['space_share'] if released else None,
-                planned_stop=.5,planned_space=.055,sleeps=sleeps,weights=weights,appearance=__import__('mobile_preferences').appearance(base),training_enabled=engine.available('launch'),
+                planned_stop=.5,planned_space=.055,settings_review=review,sleeps=sleeps,weights=weights,appearance=__import__('mobile_preferences').appearance(base),training_enabled=engine.available('launch'),
                 control_enabled=engine.available('control'),release_enabled=engine.available('release'),developer_enabled=engine.available('developer'),
                 manual_controls_available=mc.FINAL_LAUNCH_APPROVED,hold_reason='Final Android launch authorization is closed.' if not mc.FINAL_LAUNCH_APPROVED else ('Owner controls authorized.' if engine.available('launch') else 'Local owner authorization required.'),last_launch_result=mc.load(base/'android-last-result.json') if (base/'android-last-result.json').is_file() else None,sequence=seq.status(base),reference_available=False,runtime='embedded CPython',python=sys.version.split()[0],numpy=np.__version__)
         c.ROOT=root;c.STATE=base/'companion';c.snapshot=snapshot
@@ -179,7 +191,7 @@ def _request(base,action,args):
             import queue_plan as qp
             current=snapshot(root,c.STATE);draft=c.dispatch('draft',{},root,c.STATE);q=qp.queue(draft)
             info=qp.info(draft,root)
-            extra=dict(app='MyZeddy',version='0.2.1',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0]['rows']==c.preview(root)),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
+            extra=dict(app='MyZeddy',version='0.2.2',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0]['rows']==c.preview(root)),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
             extra['next_action']='Review Hatch Zeddy on MyZeddy Home, authorize locally, then separately confirm Start.' if current['unborn'] and not current['released'] else ('Confirm Start in MyZeddy when ready.' if current['unborn'] else 'Review committed checkpoint and intervention status.')
             result['markdown']+='\n## Application handoff\n\n```json\n'+json.dumps(extra,ensure_ascii=False,indent=2)+'\n```\n'
         if seq.status(base).get('armed') and (action in ('queue-add','queue-remove','queue-move','queue-assign-exam','queue-mode','queue-hold') or

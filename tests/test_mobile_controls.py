@@ -17,6 +17,7 @@ with tempfile.TemporaryDirectory(prefix='zb-mobile-controls-') as d:
     except PermissionError:pass
     else:raise AssertionError('Worker failed to enforce closed gate')
     assert not (p/'workspace/runs/zeddybase').exists()
+    review=ok('status')['settings_review'];assert not review['recent_changes'] and review['current']['seed']==0
     ok('draft-first',replace=True);v=ok('queue-preview');ok('queue-add',approved_sha256=v['sha256'])
     v=ok('release-preview');assert not v['authorized']
     assert not req('release-execute',approval=v['approval'])['ok']
@@ -33,6 +34,7 @@ with tempfile.TemporaryDirectory(prefix='zb-mobile-controls-') as d:
         return ok('engine-execute',action=a,arguments=args,approval=v['approval'])
     control('stop-at',{'step':75});assert ok('status')['stop_at']==75
     control('set',{'name':'stop_share','value':.5});assert not req('engine-preview',action='set',arguments={'name':'stop_share','value':1.1})['ok']
+    control('set',{'name':'reward_step_pct','value':2});review=ok('status')['settings_review'];assert review['recent_changes'][0]['name']=='reward_step_pct' and review['recent_changes'][0]['new']==2 and review['current']['reward_step_pct']==2
     control('presleep',{'enabled':True});assert ok('status')['presleep_pause']
     control('presleep',{'enabled':False});assert not ok('status')['presleep_pause']
     mc.FINAL_LAUNCH_APPROVED=False
