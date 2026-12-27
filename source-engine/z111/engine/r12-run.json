@@ -1,0 +1,140 @@
+{
+  "run_id": "zeddybase",
+  "run_dir": "/var/local/pit/live-runs/zeddybase",
+  "lessons": 0,
+  "curriculum_file": "",
+  "curriculum_sha256": "",
+  "curriculum_note": "UNRELEASED Zeddybase template: no plan bound yet. Nothing released, nothing can launch.",
+  "sets": [],
+  "growth_groups": [
+    {
+      "group": 1,
+      "start": 1,
+      "end": 100,
+      "allowances": [
+        127,
+        50,
+        50,
+        50,
+        50,
+        23
+      ]
+    },
+    {
+      "group": 2,
+      "start": 101,
+      "end": 200,
+      "allowances": [
+        127,
+        50,
+        50,
+        50,
+        50,
+        23
+      ]
+    },
+    {
+      "group": 3,
+      "start": 201,
+      "end": 300,
+      "allowances": [
+        127,
+        50,
+        50,
+        50,
+        50,
+        23
+      ]
+    },
+    {
+      "group": 4,
+      "start": 301,
+      "end": 400,
+      "allowances": [
+        127,
+        50,
+        50,
+        50,
+        50,
+        23
+      ]
+    },
+    {
+      "group": 5,
+      "start": 401,
+      "end": 500,
+      "allowances": [
+        127,
+        50,
+        50,
+        50,
+        50,
+        23
+      ]
+    },
+    {
+      "group": 6,
+      "start": 501,
+      "end": 600,
+      "allowances": [
+        127,
+        50,
+        50,
+        50,
+        50,
+        23
+      ]
+    },
+    {
+      "group": 7,
+      "start": 601,
+      "end": 700,
+      "allowances": [
+        127,
+        50,
+        50,
+        50,
+        50,
+        23
+      ]
+    },
+    {
+      "group": 8,
+      "start": 701,
+      "end": 800,
+      "allowances": [
+        127,
+        50,
+        50,
+        50,
+        50,
+        23
+      ]
+    },
+    {
+      "group": 9,
+      "start": 801,
+      "end": 900,
+      "allowances": [
+        127,
+        50,
+        50,
+        50,
+        50,
+        23
+      ]
+    }
+  ],
+  "growth_note": "Growth ladder 127 then +50 steps to 350 per set, then +50 per owner approval; use-rule prune on owner order at a committed save.",
+  "checkpoint_every": 25,
+  "sleep_every": 100,
+  "stop_at": 0,
+  "sealed_exam": "set exam (z111/exam/exam_g1.py over g1_exams) at each Sleep, read-only; tracker (z111/exam/tracker.py) every 25 lessons",
+  "resource_name": "zeddybase",
+  "size_note": "The config file keeps the name r12-run.json because the engine reads that name.",
+  "sealed_exam_file": "",
+  "g1_exams": [],
+  "launch": "only on Zed's explicit word, after the Zeddybase birth is approved",
+  "birth": "not born yet: Zeddybase birth (seed, shares, settings, birth certificate) is a separate owner decision. No weights, no checkpoints and no state are inherited from S28 or any other run.",
+  "lineage": []
+}

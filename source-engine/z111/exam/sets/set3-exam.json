@@ -1,0 +1,201 @@
+{
+ "packet": "set3",
+ "note": "sealed: pairs of one-byte characters joined or spaced (never taught as pairs), echo characters never taught",
+ "items": [
+  {
+   "subject": "two-1b-joined",
+   "prompt": "~_",
+   "answer": "~_"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "$>",
+   "answer": "$>"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "9r",
+   "answer": "9r"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "j9",
+   "answer": "j9"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "P+",
+   "answer": "P+"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "jV",
+   "answer": "jV"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "Z+",
+   "answer": "Z+"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "k_",
+   "answer": "k_"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": ">v",
+   "answer": ">v"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "9&",
+   "answer": "9&"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": ">5",
+   "answer": ">5"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "a;",
+   "answer": "a;"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "<R",
+   "answer": "<R"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "bU",
+   "answer": "bU"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "*4",
+   "answer": "*4"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "ZS",
+   "answer": "ZS"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "\"]",
+   "answer": "\"]"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "78",
+   "answer": "78"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "/{",
+   "answer": "/{"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "zW",
+   "answer": "zW"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "dB",
+   "answer": "dB"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "O.",
+   "answer": "O."
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "y[",
+   "answer": "y["
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "c<",
+   "answer": "c<"
+  },
+  {
+   "subject": "two-1b-joined",
+   "prompt": "+@",
+   "answer": "+@"
+  },
+  {
+   "subject": "two-1b-spaced",
+   "prompt": "p $",
+   "answer": "p $"
+  },
+  {
+   "subject": "two-1b-spaced",
+   "prompt": "n 4",
+   "answer": "n 4"
+  },
+  {
+   "subject": "two-1b-spaced",
+   "prompt": "{ *",
+   "answer": "{ *"
+  },
+  {
+   "subject": "two-1b-spaced",
+   "prompt": "T ;",
+   "answer": "T ;"
+  },
+  {
+   "subject": "two-1b-spaced",
+   "prompt": "+ ,",
+   "answer": "+ ,"
+  },
+  {
+   "subject": "two-1b-spaced",
+   "prompt": "5 ;",
+   "answer": "5 ;"
+  },
+  {
+   "subject": "two-1b-spaced",
+   "prompt": "H -",
+   "answer": "H -"
+  },
+  {
+   "subject": "two-1b-spaced",
+   "prompt": "A 1",
+   "answer": "A 1"
+  },
+  {
+   "subject": "two-1b-spaced",
+   "prompt": "X 7",
+   "answer": "X 7"
+  },
+  {
+   "subject": "two-1b-spaced",
+   "prompt": "? \\",
+   "answer": "? \\"
+  },
+  {
+   "subject": "echo-never-taught",
+   "prompt": "𔓴",
+   "answer": "𔓴"
+  },
+  {
+   "subject": "echo-never-taught",
+   "prompt": "𘫊",
+   "answer": "𘫊"
+  },
+  {
+   "subject": "echo-never-taught",
+   "prompt": "𓇁",
+   "answer": "𓇁"
+  },
+  {
+   "subject": "echo-never-taught",
+   "prompt": "𝆺𝅥",
+   "answer": "𝆺𝅥"
+  }
+ ]
+}

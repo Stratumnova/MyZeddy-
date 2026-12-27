@@ -1,0 +1,125 @@
+package com.thepit.zeddycompanion;
+import android.app.Instrumentation;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ContentValues;
+import android.provider.MediaStore;
+import android.os.Bundle;
+import android.net.Uri;
+import org.json.JSONObject;
+public class StandaloneSmoke extends Instrumentation {
+    private boolean restoreStaged=false,pitQa=false,fixtureWipe=false,stageBirth=false;
+    public void onCreate(Bundle args){super.onCreate(args);restoreStaged=args!=null && "true".equals(args.getString("restoreStaged"));pitQa=args!=null && "true".equals(args.getString("pitQa"));stageBirth=args!=null && "true".equals(args.getString("stageBirth"));fixtureWipe=args!=null && "true".equals(args.getString("fixtureWipe"));start();}
+    JSONObject request(String action, JSONObject args) throws Exception {
+        Bundle b=new Bundle();b.putString("args",args.toString());
+        Bundle result=getTargetContext().getContentResolver().call(Uri.parse("content://com.thepit.zeddybase.standalone.engine"),action,null,b);
+        if(result==null)throw new Exception("No provider response");
+        return new JSONObject(result.getString("response"));
+    }
+    JSONObject ok(String action) throws Exception {
+        JSONObject r=request(action,new JSONObject());
+        if(!r.optBoolean("ok"))throw new Exception(action+" refused: "+r.optString("error"));
+        return r.getJSONObject("data");
+    }
+    String okReport() throws Exception {JSONObject r=request("run-report",new JSONObject().put("phase","pre"));if(!r.optBoolean("ok"))throw new Exception("Report failed");return r.getJSONObject("data").getString("markdown");}
+    public void onStart(){
+        Bundle r=new Bundle();
+        try{
+            if(restoreStaged && getTargetContext().getPackageName().endsWith(".pet")){
+                JSONObject preview=ok("backup-preview");
+                JSONObject restored=request("backup-restore",new JSONObject().put("approval",preview.getString("approval")).put("confirm",true));
+                if(!restored.optBoolean("ok"))throw new Exception("Staged backup restoration failed: "+restored.optString("error"));
+            }
+            JSONObject s=ok("status"),e=ok("runtime-selfcheck");
+            if(!s.optBoolean("unborn")||s.optBoolean("training_enabled")||s.optBoolean("released"))throw new Exception("Existing nonempty or released workspace; refused");
+            if(!"2.2.4".equals(e.optString("numpy"))||e.optInt("weights",-1)!=0||e.optInt("step",-1)!=0||e.optInt("seed",-1)!=0)throw new Exception("Invalid runtime selfcheck");
+            if(ok("rollback-list").getJSONArray("saves").length()!=0)throw new Exception("Unexpected saves");
+            if(!s.optBoolean("manual_controls_available")||request("owner-authorize",new JSONObject().put("confirm",false)).optBoolean("ok"))throw new Exception("Manual controls or explicit confirmation check failed");
+            if(request("engine-execute",new JSONObject().put("action","start").put("arguments",new JSONObject()).put("approval","bad")).optBoolean("ok"))throw new Exception("Launch incorrectly accepted");
+            // Actual activity navigation; no model state changes.
+            Intent ui=new Intent(getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            MainActivity activity=(MainActivity)startActivitySync(ui);waitForIdleSync();
+            runOnMainSync(()->{activity.navigate(1,0);activity.onBackPressed();if(activity.tab!=0)throw new AssertionError("Back navigation failed");});
+            runOnMainSync(()->{android.graphics.Bitmap art=activity.emojiBitmap("🐣","💚");if(art.getWidth()!=512||art.getHeight()!=512)throw new AssertionError("Emoji kitchen bitmap dimensions");boolean seen=false;for(int y=0;y<512;y+=8)for(int x=0;x<512;x+=8)if(android.graphics.Color.alpha(art.getPixel(x,y))!=0)seen=true;if(!seen)throw new AssertionError("Emoji kitchen blank art");art.recycle();});
+            if(getTargetContext().getPackageName().endsWith(".pet")){
+                JSONObject scan=ok("scan-create");if(scan.optInt("snapshots")!=1)throw new Exception("Unborn scan incorrect");
+                ContentValues sv=new ContentValues();sv.put(MediaStore.Downloads.DISPLAY_NAME,"Zeddy-scan-qa-"+System.currentTimeMillis()+".zip");sv.put(MediaStore.Downloads.MIME_TYPE,"application/zip");Uri scanUri=getTargetContext().getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,sv);
+                if(scanUri==null)throw new Exception("Cannot create scan test file");
+                try {
+                    JSONObject sr=request("scan-save-uri",new JSONObject().put("uri",scanUri.toString()).put("sha256",scan.getString("sha256")));
+                    if(!sr.optBoolean("ok")||!sr.getJSONObject("data").optBoolean("verified"))throw new Exception("Scan export failed");
+                    try(java.util.zip.ZipInputStream zi=new java.util.zip.ZipInputStream(getTargetContext().getContentResolver().openInputStream(scanUri))){
+                        java.util.zip.ZipEntry member=zi.getNextEntry();if(member==null||!"scan.json".equals(member.getName()))throw new Exception("Scan member mismatch");
+                        java.io.ByteArrayOutputStream raw=new java.io.ByteArrayOutputStream();byte[] bb=new byte[4096];int nn;while((nn=zi.read(bb))!=-1)raw.write(bb,0,nn);
+                        JSONObject xx=new JSONObject(raw.toString("UTF-8"));if(!"myzeddy-observatory-v1".equals(xx.optString("schema"))||xx.getJSONArray("snapshots").getJSONObject(0).optInt("weights")!=0||zi.getNextEntry()!=null)throw new Exception("Scan format mismatch");
+                    }
+                }finally{getTargetContext().getContentResolver().delete(scanUri,null,null);}
+                JSONObject appearance=ok("appearance-get");
+                if(!appearance.has("egg")||!appearance.has("workshop_settings"))throw new Exception("Missing appearance fields");
+                JSONObject badAppearance=new JSONObject(appearance.toString()).put("egg","not an emoji");
+                if(request("appearance-set",badAppearance).optBoolean("ok"))throw new Exception("Invalid appearance accepted");
+                boolean oldDev=ok("draft").optBoolean("developer");
+                if(!oldDev&&!fixtureWipe){
+                    if(request("wipe-preview",new JSONObject()).optBoolean("ok"))throw new Exception("Wipe preview accepted without Developer Options");
+                }else try{
+                    if(fixtureWipe)request("developer",new JSONObject().put("enabled",true));
+                    JSONObject wipe=ok("wipe-preview");
+                    if(request("wipe-confirm",new JSONObject().put("approval",wipe.getString("approval")).put("confirm",true).put("phrase","WRONG")).optBoolean("ok"))throw new Exception("Wrong wipe phrase accepted");
+                    if(!ok("status").optBoolean("unborn"))throw new Exception("Wipe refusal changed state");
+                    if(fixtureWipe){
+                        if(!getTargetContext().getPackageName().equals("com.thepit.zeddybase.fixture.pet"))throw new Exception("Wipe fixture cannot run on owner application");
+                        request("appearance-set",new JSONObject(appearance.toString()).put("egg","🐉"));
+                        try(java.io.FileOutputStream f=new java.io.FileOutputStream(new java.io.File(getTargetContext().getFilesDir(),"wipe-fixture-sentinel"))){f.write(1);}
+                        JSONObject fresh=ok("wipe-preview");
+                        request("wipe-confirm",new JSONObject().put("approval",fresh.getString("approval")).put("confirm",true).put("phrase","WIPE MYZEDDY"));
+                        throw new Exception("Expected fixture app process to be terminated by Android");
+                    }
+                }finally{if(fixtureWipe&&!oldDev)request("developer",new JSONObject().put("enabled",false));}
+                if(pitQa){
+                    JSONObject session=ok("assistant-start");
+                    java.io.File tokenFile=new java.io.File(getTargetContext().getFilesDir(),"pit-qa-session.json");
+                    try{
+                        try(java.io.FileOutputStream f=new java.io.FileOutputStream(tokenFile)){f.write(session.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));f.getFD().sync();}
+                        boolean seen=false;
+                        for(int i=0;i<200;i++){Thread.sleep(250);JSONObject proposal=ok("assistant-proposal").optJSONObject("proposal");if(proposal!=null&&"sequence-hold".equals(proposal.optString("action"))){seen=true;break;}}
+                        if(!seen)throw new Exception("PIT proposal not received by app");
+                        ok("assistant-clear");
+                    }finally{tokenFile.delete();ok("assistant-stop");}
+                }
+                JSONObject backup=ok("backup-create");
+                ContentValues cv=new ContentValues();cv.put(MediaStore.Downloads.DISPLAY_NAME,"MyZeddy-instrumentation-"+System.currentTimeMillis()+".zip");cv.put(MediaStore.Downloads.MIME_TYPE,"application/zip");
+                Uri dest=getTargetContext().getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,cv);
+                if(dest==null)throw new Exception("Could not create test document");
+                try{
+                    JSONObject saved=request("backup-save-uri",new JSONObject().put("uri",dest.toString()).put("sha256",backup.getString("sha256")));
+                    if(!saved.optBoolean("ok")||!saved.getJSONObject("data").optBoolean("verified"))throw new Exception("Actual backup export failed: "+saved.optString("error"));
+                    JSONObject review=request("backup-open-uri",new JSONObject().put("uri",dest.toString()));
+                    if(!review.optBoolean("ok"))throw new Exception("Actual backup import failed: "+review.optString("error"));
+                    // Restore exact same unborn state, with old state preserved in private archive.
+                    JSONObject restore=request("backup-restore",new JSONObject().put("approval",review.getJSONObject("data").getString("approval")).put("confirm",true));
+                    if(!restore.optBoolean("ok")||!ok("status").optBoolean("unborn"))throw new Exception("Actual backup restoration failed: "+restore.optString("error"));
+                }finally{getTargetContext().getContentResolver().delete(dest,null,null);}
+                if(pitQa){
+                    runOnMainSync(()->activity.saveBackup(backup));
+                    boolean picker=false;
+                    android.app.UiAutomation automation=getUiAutomation();
+                    for(int i=0;i<30;i++){Thread.sleep(200);android.view.accessibility.AccessibilityNodeInfo node=automation.getRootInActiveWindow();if(node!=null){String pkg=String.valueOf(node.getPackageName());if(pkg.contains("documentsui")){picker=true;break;}}}
+                    if(!picker)throw new Exception("Android document picker not observed");
+                    automation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK);Thread.sleep(500);
+                }
+                JSONObject start=ok("service-check-start");String nonce=start.getString("nonce");boolean passed=false;
+                for(int i=0;i<40;i++){Thread.sleep(250);JSONObject check=ok("service-check-status");if(nonce.equals(check.optString("nonce"))){if(!check.optBoolean("ok")||check.optBoolean("training_started"))throw new Exception("Service check failed: "+check);passed=true;break;}}
+                if(!passed)throw new Exception("No foreground service diagnostic result");
+                if(stageBirth){
+                    JSONObject b=ok("birth-prepare"),v=ok("release-preview"),st=ok("status");
+                    if(!b.optBoolean("ready")||b.optInt("lessons")!=100||v.optBoolean("authorized")||v.getJSONArray("rows").length()!=100||st.optBoolean("released")||st.optBoolean("training_enabled")||!st.optBoolean("unborn"))throw new Exception("First-set staging failed");
+                    if(!okReport().contains("first_set_ready"))throw new Exception("Report handoff missing");
+                    r.putString("birth_digest",b.getString("sha256"));
+                }
+            }
+            runOnMainSync(activity::finish);
+            r.putString("stream","PASS: "+getTargetContext().getPackageName()+" actual same-signature IPC, private seed 0 runtime, NumPy 2.2.4, no checkpoint writes or training launch; navigation verified\n");
+            finish(-1,r);
+        }catch(Exception x){r.putString("stream","FAIL: "+x.getMessage()+"\n");finish(0,r);}
+    }
+}

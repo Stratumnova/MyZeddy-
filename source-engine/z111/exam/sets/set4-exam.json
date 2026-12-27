@@ -1,0 +1,176 @@
+{
+ "packet": "set4",
+ "note": "sealed: taught 1b2b pairs reversed, joined pairs given a space, 2b pairs lower then upper",
+ "items": [
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ʅ]",
+   "answer": "ʅ]"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ŔR",
+   "answer": "ŔR"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ˍ_",
+   "answer": "ˍ_"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ŚS",
+   "answer": "ŚS"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ΧX",
+   "answer": "ΧX"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "б6",
+   "answer": "б6"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "¢$",
+   "answer": "¢$"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "©@",
+   "answer": "©@"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ˆ^",
+   "answer": "ˆ^"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ʋv",
+   "answer": "ʋv"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "òo",
+   "answer": "òo"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ʾ)",
+   "answer": "ʾ)"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ԚQ",
+   "answer": "ԚQ"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": ";;",
+   "answer": ";;"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ĴJ",
+   "answer": "ĴJ"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ÒO",
+   "answer": "ÒO"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ə9",
+   "answer": "ə9"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ďd",
+   "answer": "ďd"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "¹1",
+   "answer": "¹1"
+  },
+  {
+   "subject": "1b2b-reversed",
+   "prompt": "ĎD",
+   "answer": "ĎD"
+  },
+  {
+   "subject": "1b2b-spaced-new",
+   "prompt": "% ¤",
+   "answer": "% ¤"
+  },
+  {
+   "subject": "1b2b-spaced-new",
+   "prompt": "N Ñ",
+   "answer": "N Ñ"
+  },
+  {
+   "subject": "1b2b-spaced-new",
+   "prompt": "R Ŕ",
+   "answer": "R Ŕ"
+  },
+  {
+   "subject": "1b2b-spaced-new",
+   "prompt": "t ţ",
+   "answer": "t ţ"
+  },
+  {
+   "subject": "1b2b-spaced-new",
+   "prompt": "X Χ",
+   "answer": "X Χ"
+  },
+  {
+   "subject": "1b2b-spaced-new",
+   "prompt": "c ç",
+   "answer": "c ç"
+  },
+  {
+   "subject": "1b2b-spaced-new",
+   "prompt": "- ˗",
+   "answer": "- ˗"
+  },
+  {
+   "subject": "1b2b-spaced-new",
+   "prompt": "L Ĺ",
+   "answer": "L Ĺ"
+  },
+  {
+   "subject": "1b2b-spaced-new",
+   "prompt": "$ ¢",
+   "answer": "$ ¢"
+  },
+  {
+   "subject": "1b2b-spaced-new",
+   "prompt": "m ɱ",
+   "answer": "m ɱ"
+  },
+  {
+   "subject": "2b2b-lower-upper",
+   "prompt": "δ Δ",
+   "answer": "δ Δ"
+  },
+  {
+   "subject": "2b2b-lower-upper",
+   "prompt": "ж Ж",
+   "answer": "ж Ж"
+  },
+  {
+   "subject": "2b2b-lower-upper",
+   "prompt": "σ Σ",
+   "answer": "σ Σ"
+  },
+  {
+   "subject": "2b2b-lower-upper",
+   "prompt": "ω Ω",
+   "answer": "ω Ω"
+  }
+ ]
+}

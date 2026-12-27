@@ -1,0 +1,37 @@
+{
+  "policy": "Zeddybase settings roles (Batch 02, F03/F07, Zed 2026-12-26). Every top-level key of z111-settings.json has exactly one role. settings_policy.py checks the settings against this file for release_curriculum.py, owner.py and the trainer. This file is part of the integrity manifest: changing a role or a fixed value is an engine change, by Zed's order, through a new release. No limit here is new: every value is the one already in use.",
+  "runtime_settable": {
+    "stop_share": {"type": "share", "note": "share_policy.py: owner mode above 0 and at most 1.0, auto_balanced at most half the fair share"},
+    "space_share": {"type": "share", "note": "as stop_share"},
+    "reward_step_pct": {"type": "int", "min": 1, "max": 5},
+    "steep_hit_points": {"type": "int", "min": 1, "max": 5},
+    "steep_hit_cap_per_set": {"type": "int", "min": 1, "max": 20},
+    "watch_keys": {"type": "watch_keys", "note": "canonical weight keys d:<byte>:<byte or 256>, i:<byte>:<unit>, r:<unit>:<unit>, o:<unit>:<byte or 256>; no duplicates"}
+  },
+  "birth_locked": {
+    "seed": {"type": "seed", "note": "Zed: the seed names the training-materials line. Same seed: adding new lessons after the existing lineage, or an identical restart. Next seed: a restart from zero with any change to the questions, answers or order already established. Any whole number 0 or more; a save resumes only with the same seed. Zeddybase is born with seed 0 (owner decision 2026-12-26, applied at the approved birth). The engine is deterministic: the random generator is created, saved and restored with each checkpoint, but no current learning code draws from it."},
+    "share_mode": {"type": "share_mode", "note": "exactly owner or auto_balanced; recorded at birth and refused on resume if it differs (B2-R3)"}
+  },
+  "policy_fixed": {
+    "eos_gate": false,
+    "set_length": 100,
+    "birth_fraction": 0.33,
+    "birth_gradient_clip": 1.0,
+    "birth_protection_sleeps": 2,
+    "reward_cap_pct": 25,
+    "reward_special_cap_pct": 33,
+    "reward_step_range": [1, 5],
+    "steep_hit_range": [1, 5],
+    "latch_alarm": {"activation": 0.9, "share_of_lessons": 0.5},
+    "sleep_context_allowance_pct": 13,
+    "sleep_loss_allowance_pct": 0.1,
+    "sleep_margin_allowance_pct": 1,
+    "sleep_answers_lost_max": 10,
+    "sleep_answers_gained_min": 3
+  },
+  "reserved_unused": {
+    "runaway_cap_chars": {"value": 8, "note": "not read by the code; the 8-character cap is fixed in completion_candidate.py (research F05). Kept at 8."}
+  },
+  "metadata": ["revision", "set_by", "meaning", "changes"],
+  "metadata_suffixes": ["_rule", "_note"]
+}

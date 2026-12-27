@@ -1,0 +1,4 @@
+{
+  "policy": "Zed's list of extra correct answers (Zeddybase Batch 01, E01). A question may appear in a plan with more than one answer only if every (skill, question, answer) of it is listed here. Manual lesson kinds only (copy and count kinds have built-in checks and one right answer); no sealed exam question; added_by must be Zed. The release records this file's sha256 and the trainer refuses to start if it changed after the release. Note: reward and exams still judge a free answer by exact match to its own lesson's answer, so a second correct answer can be scored as wrong until that policy is designed (research list).",
+  "entries": []
+}

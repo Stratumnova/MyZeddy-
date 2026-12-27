@@ -1,0 +1,256 @@
+"""Local-only backup/restore. Exact signed payload, no executable imports from incoming archive.
+State swaps are durable, roll-forward transactions; previous state is retained, never deleted.
+"""
+from pathlib import Path,PurePosixPath
+import os,json,hashlib,zipfile,stat,uuid,shutil,tempfile,re
+MAX_BYTES=2*1024**3
+MAX_FILES=30000
+MUTABLE={'z111/engine/r12-run.json','z111/engine/z111-settings.json','z111/engine/release-audit.json','z111/exam/sealed-catalog.json','z111/curriculum/accepted-answers.json'}
+JOURNAL='android-state-transaction.json'
+SLOTS=('workspace','companion','runtime.zip','runtime.sha256')
+def sha(p):
+    h=hashlib.sha256()
+    with Path(p).open('rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
+def digest(x):return hashlib.sha256(canonical(x)).hexdigest()
+def fsync(p):
+    fd=os.open(p,os.O_RDONLY)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+def write(p,b):
+    p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as f:
+        f.write(b);f.flush();os.fsync(f.fileno());name=f.name
+    os.replace(name,p);fsync(p.parent)
+def safe(n):
+    if not isinstance(n,str) or len(n)>1024 or '\\' in n or '\0' in n:return False
+    p=PurePosixPath(n);return not p.is_absolute() and p.as_posix()==n and all(x not in ('','.','..') for x in p.parts)
+def files(path):
+    path=Path(path)
+    for p in sorted(path.rglob('*')):
+        if p.is_symlink():raise ValueError('Symbolic links are not permitted in a backup or state swap.')
+        if p.is_dir():continue
+        if not p.is_file():raise ValueError('Unexpected nonregular file.')
+        rel=p.relative_to(path).as_posix()
+        if not safe(rel):raise ValueError('Unsafe state member.')
+        if '__pycache__' in p.parts or rel.endswith(('.pyc','.lock')):continue
+        yield rel,p
+def fingerprint(p):
+    p=Path(p)
+    if p.is_symlink():raise ValueError('State slot is a symbolic link.')
+    if not p.exists():return None
+    return ('file:'+sha(p)) if p.is_file() else ('dir:'+digest({n:sha(f) for n,f in files(p)}))
+def idle(base,root):
+    import mobile_control as mc,run_control as rc,release_journal as rj
+    from mobile_sequence import status
+    base=Path(base);root=Path(root);cfg=json.loads((root/'z111/engine/r12-run.json').read_bytes());rd=Path(cfg['run_dir'])
+    if mc.busy(base) or (base/mc.TICKET).exists() or status(base).get('armed'):raise ValueError('Stop the worker, cancel pending launch and hold the sequence first.')
+    if rj.pending(root/'z111/engine') or rc.rollback_problem(rd):raise ValueError('Resolve unfinished engine transactions before backup or restore.')
+def entries(root,companion):
+    out={f'workspace/{n}':p for n,p in files(root)}
+    for name in ('draft.json','appearance.json'):
+        p=companion/name
+        if p.is_symlink():raise ValueError('Unsafe companion state.')
+        if p.is_file():out['companion/'+name]=p
+    if len(out)>MAX_FILES or sum(p.stat().st_size for p in out.values())>MAX_BYTES:raise ValueError('Backup exceeds this version’s size limit.')
+    return out
+def create(base,root):
+    import release_journal as rj
+    base=Path(base);root=Path(root);idle(base,root)
+    with rj.Lock(root/'z111/engine',shared=True):
+        idle(base,root);out=base/'backup-export.zip';tmp=base/('backup-'+uuid.uuid4().hex+'.tmp')
+        ep=entries(root,base/'companion')
+        meta=dict(schema='zeddybase-local-backup-v1',payload_sha256=(base/'runtime.sha256').read_text().strip(),source_root=str(root),
+                  members={n:dict(sha256=sha(p),size=p.stat().st_size) for n,p in ep.items()})
+        with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED,allowZip64=True) as z:
+            z.writestr('MANIFEST.json',canonical(meta))
+            for n,p in ep.items():z.write(p,n)
+        with tmp.open('rb') as f:os.fsync(f.fileno())
+        os.replace(tmp,out);fsync(base)
+        verify_archive(out)
+        return dict(sha256=sha(out),filename='MyZeddy-backup-'+uuid.uuid4().hex[:12]+'.zip',bytes=out.stat().st_size,files=len(ep))
+def verify_archive(p,stage=None):
+    with zipfile.ZipFile(p) as z:
+        infos=z.infolist();names=[x.filename for x in infos]
+        if len(names)>MAX_FILES+1 or len(names)!=len(set(names)) or 'MANIFEST.json' not in names:raise ValueError('Invalid or duplicate backup members.')
+        if any(not safe(x.filename) or x.is_dir() or stat.S_ISLNK(x.external_attr>>16) or x.flag_bits&1 for x in infos):raise ValueError('Unsafe archive member.')
+        if sum(x.file_size for x in infos)>MAX_BYTES or z.getinfo('MANIFEST.json').file_size>16*1024*1024:raise ValueError('Backup too large.')
+        m=json.loads(z.read('MANIFEST.json'))
+        if m.get('schema')!='zeddybase-local-backup-v1' or not isinstance(m.get('source_root'),str) or not isinstance(m.get('members'),dict) or set(names)!={'MANIFEST.json',*m['members']}:raise ValueError('Backup manifest does not match members.')
+        for n,e in m['members'].items():
+            if not(n.startswith('workspace/') or n in ('companion/draft.json','companion/appearance.json')) or type(e.get('size')) is not int or z.getinfo(n).file_size!=e['size']:raise ValueError('Unexpected backup member.')
+            h=hashlib.sha256();dest=(Path(stage)/n) if stage else None
+            if dest:dest.parent.mkdir(parents=True,exist_ok=True)
+            with z.open(n) as src:
+                if dest:
+                    with dest.open('xb') as f:
+                        for b in iter(lambda:src.read(1024*1024),b''):h.update(b);f.write(b)
+                        f.flush();os.fsync(f.fileno())
+                else:
+                    for b in iter(lambda:src.read(1024*1024),b''):h.update(b)
+            if h.hexdigest()!=e.get('sha256'):raise ValueError('Backup member digest mismatch.')
+    return m
+def asset_members(archive):
+    with zipfile.ZipFile(archive) as z:return {n:hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if not z.getinfo(n).is_dir()}
+def check_tree(root,archive,source_root):
+    import settings_policy as sp,curriculum_policy as cp,make_release_audit as mra,rollback as rb,run_control as rc,release_journal as rj
+    root=Path(root);expected=asset_members(archive);actual=dict(files(root))
+    for n,h in expected.items():
+        if n not in actual:raise ValueError('Backup missing a packaged file.')
+        if n not in MUTABLE and sha(actual[n])!=h:raise ValueError('Backup contains changed packaged code or immutable data.')
+    for n,p in actual.items():
+        if n in expected or n in ('portable-origin.json','portable-initialized.json'):continue
+        if (n.startswith(('runs/','records/','z111/curriculum/plans/')) or (n.startswith('z111/exam/sets/') and n.endswith('-exam.json'))) and p.suffix not in ('.py','.pyc','.so','.sh','.jar','.dex'):continue
+        raise ValueError('Unexpected non-state member: '+n[:120])
+    cfg=json.loads((root/'z111/engine/r12-run.json').read_bytes());st=json.loads((root/'z111/engine/z111-settings.json').read_bytes())
+    if cfg.get('run_id')!='zeddybase' or cfg.get('run_dir')!=str(Path(source_root)/'runs/zeddybase') or cfg.get('birth_from'):raise ValueError('Backup run identity invalid.')
+    sp.validate(st)
+    audit=json.loads((root/mra.MANIFEST).read_bytes());want=json.loads(mra.manifest_bytes(root/'z111/engine',root))
+    want['dependency_sha256']={str(Path(source_root)/Path(k).relative_to(root)):h for k,h in want['dependency_sha256'].items()}
+    if audit!=want:raise ValueError('Backup release manifest mismatch.')
+    catalog=json.loads((root/cp.CATALOG_FILE).read_bytes())
+    for e in catalog['exams']:
+        f=e.get('file')
+        if not safe(f) or f not in actual or not f.startswith(('z111/exam/','z111/curriculum/')) or not f.endswith('-exam.json'):raise ValueError('Invalid catalog member in backup.')
+    _,listed,cat=cp.load_catalog(root)
+    lessons=cfg.get('lessons');rel=cfg.get('curriculum_file')
+    if rel:
+        if not safe(rel) or not rel.startswith('z111/curriculum/plans/'):raise ValueError('Backup plan path invalid.')
+        rows=json.loads((root/rel).read_bytes())
+        if len(rows)!=lessons or hashlib.sha256(json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()!=cfg.get('curriculum_sha256') or cfg.get('sealed_catalog_sha256')!=cat:raise ValueError('Backup plan or exam identity invalid.')
+        cp.validate(rows,root,cfg['g1_exams'])
+    elif lessons!=0 or cfg.get('sets') or cfg.get('g1_exams'):raise ValueError('Invalid unreleased run.')
+    rd=root/'runs/zeddybase'
+    if rj.pending(root/'z111/engine') or rc.rollback_problem(rd):raise ValueError('Backup has unfinished engine transactions.')
+    steps=rc.joint_steps(rd);tip=None
+    if steps:
+        c=rb.chain(rd);tip=c[-1]['step']
+        if not rel or tip>lessons:raise ValueError('Checkpoint beyond released plan.')
+        for x in c:
+            md=rb.save_meta(rd,x['step'])
+            if md.get('step')!=x['step'] or md.get('seed')!=st.get('seed'):raise ValueError('Checkpoint identity invalid.')
+            dh=md.get('data_hash')
+            if dh!=cfg['curriculum_sha256'] and not any(l['sha256']==dh and x['step']<=l['lessons_kept'] for l in cfg.get('lineage',[])):raise ValueError('Checkpoint has foreign curriculum.')
+    return dict(seed=st['seed'],lessons=lessons,save=tip,released=bool(rel))
+def relocate(root,dest,payload):
+    import make_release_audit as mra
+    root=Path(root);dest=Path(dest);p=root/'z111/engine/r12-run.json';cfg=json.loads(p.read_bytes());cfg['run_dir']=str(dest/'runs/zeddybase')
+    write(p,(json.dumps(cfg,ensure_ascii=False,indent=2)+'\n').encode())
+    a=json.loads(mra.manifest_bytes(root/'z111/engine',root))
+    a['dependency_sha256']={str(dest/Path(k).relative_to(root)):v for k,v in a['dependency_sha256'].items()}
+    data=(json.dumps(a,indent=2)+'\n').encode();write(root/mra.MANIFEST,data)
+    write(root/'portable-origin.json',canonical(dict(payload_sha256=payload,training_enabled=False)))
+    write(root/'portable-initialized.json',canonical(dict(payload_sha256=payload,manifest_sha=hashlib.sha256(data).hexdigest())))
+def new_archive(base):
+    d=Path(base)/'state-archives'/uuid.uuid4().hex;d.mkdir(parents=True,exist_ok=False);fsync(d.parent);return d
+def prepare(base,d,slots):
+    base=Path(base);d=Path(d)
+    if (base/JOURNAL).exists():raise ValueError('Existing state transaction must recover first.')
+    j=dict(schema='zeddybase-state-swap-v1',id=d.name,slots={n:dict(old=fingerprint(base/n),new=fingerprint(d/('new-'+n))) for n in slots})
+    if any(v['new'] is None for v in j['slots'].values()):raise ValueError('Incomplete staged state.')
+    # Synchronize staged directory entries before durable journal.
+    for p in sorted(d.rglob('*'),key=lambda p:len(p.parts),reverse=True):
+        if p.is_dir():fsync(p)
+        elif p.is_file():
+            with p.open('rb') as f:os.fsync(f.fileno())
+    fsync(d);write(base/JOURNAL,canonical(j));return recover(base)
+def recover(base):
+    base=Path(base);jp=base/JOURNAL
+    if not jp.exists():return None
+    j=json.loads(jp.read_bytes())
+    if j.get('schema')!='zeddybase-state-swap-v1' or not re.fullmatch('[0-9a-f]{32}',j.get('id','')) or not isinstance(j.get('slots'),dict) or not j['slots'] or not set(j['slots'])<=set(SLOTS):raise ValueError('Unrecognized state transaction; no files changed.')
+    d=base/'state-archives'/j['id']
+    if d.is_symlink() or not d.is_dir():raise ValueError('Missing state transaction archive.')
+    # Prevalidate every slot before any rename. Crash states are uniquely distinguished by old/new file locations.
+    for n,v in j['slots'].items():
+        cur,old,new=(fingerprint(x) for x in (base/n,d/('old-'+n),d/('new-'+n)))
+        first=(cur==v['old'] and old is None and new==v['new'])
+        middle=(cur is None and old==v['old'] and new==v['new'])
+        done=(cur==v['new'] and old==v['old'] and new is None)
+        if not(first or middle or done):raise ValueError('State transaction has changed or missing data: '+n)
+    for n,v in j['slots'].items():
+        current=base/n;old=d/('old-'+n);new=d/('new-'+n)
+        if new.exists():
+            if current.exists() and not old.exists():os.rename(current,old);fsync(base);fsync(d)
+            os.rename(new,current);fsync(base);fsync(d)
+        if fingerprint(current)!=v['new']:raise ValueError('State swap verification failed.')
+    write(d/'COMMITTED.json',canonical(j));jp.unlink();fsync(base);return dict(archive=d.name,restored=True)
+def restore_preview(base,root):
+    base=Path(base);root=Path(root);idle(base,root);p=base/'backup-import.zip'
+    with tempfile.TemporaryDirectory(prefix='restore-preview-',dir=base) as temp:
+        stage=Path(temp);m=verify_archive(p,stage);(stage/'workspace/runs').mkdir(exist_ok=True);info=check_tree(stage/'workspace',base/'runtime.zip',m['source_root'])
+        v=json.loads((stage/'workspace/portable-origin.json').read_bytes())
+        if m['payload_sha256']!=(base/'runtime.sha256').read_text().strip() or v.get('payload_sha256')!=m['payload_sha256']:raise ValueError('Backup requires its matching engine payload; use the corresponding release.')
+        import queue_plan as qp
+        if (stage/'companion/draft.json').exists():
+            draft=json.loads((stage/'companion/draft.json').read_bytes())
+            qp.queue(draft)
+        if (stage/'companion/appearance.json').exists():
+            from mobile_preferences import validate
+            validate(json.loads((stage/'companion/appearance.json').read_bytes()))
+        current={n:fingerprint(base/n) for n in ('workspace','companion')}
+        return dict(**info,sha256=sha(p),approval=digest(dict(backup=sha(p),current=current)),private=True)
+def restore(base,root,approval,confirm):
+    base=Path(base);root=Path(root)
+    if confirm is not True:raise ValueError('Explicit confirmation required.')
+    info=restore_preview(base,root)
+    if approval!=info['approval']:raise ValueError('Backup review stale; review again.')
+    d=new_archive(base)
+    with tempfile.TemporaryDirectory(dir=d) as temp:
+        stage=Path(temp);m=verify_archive(base/'backup-import.zip',stage)
+        if sha(base/'backup-import.zip')!=info['sha256']:raise ValueError('Backup changed.')
+        (stage/'workspace/runs').mkdir(exist_ok=True);(stage/'companion').mkdir(exist_ok=True)
+        check_tree(stage/'workspace',base/'runtime.zip',m['source_root'])
+        relocate(stage/'workspace',root,m['payload_sha256'])
+        if (stage/'companion/appearance.json').exists():
+            from mobile_preferences import validate
+            validate(json.loads((stage/'companion/appearance.json').read_bytes()))
+        draft=stage/'companion/draft.json'
+        if draft.exists():
+            v=json.loads(draft.read_bytes());v['queue_held']=True;v['queue_mode']='review';write(draft,canonical(v))
+        os.rename(stage/'workspace',d/'new-workspace');os.rename(stage/'companion',d/'new-companion')
+    import mobile_sequence as seq
+    seq.hold(base,'Owner restored backup; manual review required.')
+    return prepare(base,d,('workspace','companion'))
+
+def migrate(base):
+    """Only identical engine and curriculum bytes across a payload repackage are auto-migrated.
+    Incompatible engines remain untouched until a version-specific migration is audited.
+    """
+    import sys
+    from portable_bridge import api_lock
+    base=Path(base).resolve();root=base/'workspace'
+    with api_lock(base):
+        recover(base)
+        old=base/'runtime.zip';new=base/'runtime-next.zip';oldsum=(base/'runtime.sha256').read_text().strip();newsum=(base/'runtime-next.sha256').read_text().strip()
+        if sha(old)!=oldsum or sha(new)!=newsum:raise ValueError('Migration payload digest mismatch.')
+        if asset_members(old)!=asset_members(new):raise ValueError('Different engine or materials; reviewed version-specific migration required. Existing state preserved.')
+        for n,h in asset_members(old).items():
+            f=root/n
+            if not f.is_file() or f.is_symlink() or (n not in MUTABLE and sha(f)!=h):raise ValueError('Existing immutable source changed.')
+        for p in reversed([root/'bridge',root/'z111/engine',root]):
+            if str(p) not in sys.path:sys.path.insert(0,str(p))
+        idle(base,root)
+        check_tree(root,old,str(root))
+        d=new_archive(base);shutil.copytree(root,d/'new-workspace',ignore=shutil.ignore_patterns('__pycache__','*.pyc','*.lock'))
+        (d/'new-companion').mkdir()
+        draft=base/'companion/draft.json'
+        if draft.is_file():
+            v=json.loads(draft.read_bytes());v['queue_held']=True;v['queue_mode']='review';write(d/'new-companion/draft.json',canonical(v))
+        appearance=base/'companion/appearance.json'
+        if appearance.is_file():
+            from mobile_preferences import validate
+            write(d/'new-companion/appearance.json',canonical(validate(json.loads(appearance.read_bytes()))))
+        relocate(d/'new-workspace',root,newsum)
+        shutil.copyfile(new,d/'new-runtime.zip');shutil.copyfile(base/'runtime-next.sha256',d/'new-runtime.sha256')
+        import mobile_sequence as seq
+        seq.hold(base,'Compatible payload migration; manual review required.')
+        result=prepare(base,d,SLOTS)
+        return result
+
+def recover_provider(base):
+    from portable_bridge import api_lock,reset_modules
+    with api_lock(base):
+        if recover(base):reset_modules(Path(base).resolve()/'workspace')

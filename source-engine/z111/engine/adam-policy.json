@@ -1,0 +1,40 @@
+{
+  "status": "zeddy111",
+  "revision": "z111-1 (Zed 2026-12-24): reward 1% steps, +/-25% cap, 33% special",
+  "adam_base": {
+    "optimizer": "GenericAdam (src/core/raw_checkpoint.py), unchanged",
+    "lr": 0.0015,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "gradient_clip_norm": 1.0,
+    "cosine_period_updates": 1200
+  },
+  "reward_lr_multiplier": {
+    "meaning": "Multiplies the Adam step size (lr) of the current update only. Adam moments m and v always receive the raw, unscaled gradient.",
+    "maximum": 1.33,
+    "opposing_momentum": "A coordinate whose Adam step points against its current gradient's descent direction is applied at 1.0x, never amplified.",
+    "displacement_cap_per_coordinate": 0.015,
+    "decay": "Unchanged: on negative reward, magnitude decay only where gradient and Adam step both favor reduction.",
+    "formula": "1 + level/100; level per skill moves reward_step_pct per answer (z111-settings.json), capped at +/-reward_cap_pct; watch_keys use the 33% special cap",
+    "minimum": 0.67
+  },
+  "where_applied": {
+    "wake_lesson": "multiplier from the reward event just observed; stored in the lesson's reward record (key 'scale', checkpointed)",
+    "sleep_ordinary_replay": "the lesson's stored multiplier; replay records no new reward event",
+    "sleep_structural_rehearsal": "the lesson's stored multiplier; replay records no new reward event",
+    "inference_and_exams": "never"
+  },
+  "reward_tags": {
+    "status": "separate mechanism, rehabilitation trials only (adam_trial.trial_update via Controller.correct)",
+    "absolute_range": [
+      0.05,
+      15
+    ],
+    "ordinary_max": 5,
+    "high_range_status": "LOCKED_PENDING_CHECKPOINT_TRIAL_AND_OWNER_APPROVAL",
+    "max_trial_delta": 0.015,
+    "untagged_multiplier_in_trials": 1.0,
+    "intervention_gate": "persistent_attributed_dead_end"
+  }
+}

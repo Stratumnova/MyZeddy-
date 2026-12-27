@@ -1,0 +1,191 @@
+{
+ "packet": "set5",
+ "note": "sealed: taught pairs with a different mark, new spaced pairs, 1b2b pairs never taught with a mark",
+ "items": [
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "Md<<",
+   "answer": "MM"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "`c>>",
+   "answer": "cc"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "s@>>",
+   "answer": "@@"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "7;>>",
+   "answer": ";;"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "jO>",
+   "answer": "O"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": ")8>>",
+   "answer": "88"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "P9<<",
+   "answer": "PP"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "$G<>",
+   "answer": "$G"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "Qu<<",
+   "answer": "QQ"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "up><",
+   "answer": "pu"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "~0>>",
+   "answer": "00"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "ah><",
+   "answer": "ha"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "KQ<<",
+   "answer": "KK"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "h?>",
+   "answer": "?"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "B1<<",
+   "answer": "BB"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "fD>",
+   "answer": "D"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "RM><",
+   "answer": "MR"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "Cw<",
+   "answer": "C"
+  },
+  {
+   "subject": "1b-pair-new-mark",
+   "prompt": "O5<<",
+   "answer": "OO"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "0 / <",
+   "answer": "0"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "= f >",
+   "answer": "f"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "C { <<",
+   "answer": "C C"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "W o >>",
+   "answer": "o o"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "z R <>",
+   "answer": "z R"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "- S ><",
+   "answer": "S -"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "Y a <",
+   "answer": "Y"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "8 / >",
+   "answer": "/"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "| u <<",
+   "answer": "| |"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "u a >>",
+   "answer": "a a"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "A V <>",
+   "answer": "A V"
+  },
+  {
+   "subject": "1b-pair-never-taught-spaced",
+   "prompt": "i N ><",
+   "answer": "N i"
+  },
+  {
+   "subject": "1b2b-mark-never-taught",
+   "prompt": "? ¿ <",
+   "answer": "?"
+  },
+  {
+   "subject": "1b2b-mark-never-taught",
+   "prompt": "2 ² <>",
+   "answer": "2 ²"
+  },
+  {
+   "subject": "1b2b-mark-never-taught",
+   "prompt": "4 ¼ >",
+   "answer": "¼"
+  },
+  {
+   "subject": "1b2b-mark-never-taught",
+   "prompt": "_ ˍ <>",
+   "answer": "_ ˍ"
+  },
+  {
+   "subject": "1b2b-mark-never-taught",
+   "prompt": "n ñ ><",
+   "answer": "ñ n"
+  },
+  {
+   "subject": "1b2b-mark-never-taught",
+   "prompt": "r ŕ ><",
+   "answer": "ŕ r"
+  }
+ ]
+}

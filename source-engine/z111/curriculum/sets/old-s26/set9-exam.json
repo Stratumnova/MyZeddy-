@@ -1,0 +1,206 @@
+{
+ "packet": "set9",
+ "note": "sealed: 2-byte pairs reversed with a new mark, spacing flipped, 1-byte/2-byte with a new mark",
+ "items": [
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "ߕ в <<",
+   "answer": "ߕ ߕ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "ÛÄ>>",
+   "answer": "ÄÄ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "ÿÍ>",
+   "answer": "Í"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "ťĠ<",
+   "answer": "ť"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "Şϋ<",
+   "answer": "Ş"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "Ŀļ<<",
+   "answer": "ĿĿ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "Ůϖ<<",
+   "answer": "ŮŮ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "Á¶<<",
+   "answer": "ÁÁ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "®Ā><",
+   "answer": "Ā®"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "ŉ ħ <",
+   "answer": "ŉ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "î Ӝ <<",
+   "answer": "î î"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "Ϝӭ>>",
+   "answer": "ӭӭ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "ϒ ζ <",
+   "answer": "ϒ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "ƗŦ>",
+   "answer": "Ŧ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "عľ<>",
+   "answer": "عľ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "Żϱ>",
+   "answer": "ϱ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "Ūū<",
+   "answer": "Ū"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "ڦЭ>",
+   "answer": "Э"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "Ĕΰ<",
+   "answer": "Ĕ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "ſØ<<",
+   "answer": "ſſ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "Üæ><",
+   "answer": "æÜ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "ڣĩ<<",
+   "answer": "ڣڣ"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "וϴ><",
+   "answer": "ϴו"
+  },
+  {
+   "subject": "2b-pair-reversed-new-mark",
+   "prompt": "ѼŜ>",
+   "answer": "Ŝ"
+  },
+  {
+   "subject": "2b-pair-spacing-flipped",
+   "prompt": "вߕ>",
+   "answer": "ߕ"
+  },
+  {
+   "subject": "2b-pair-spacing-flipped",
+   "prompt": "ϱ Ż <",
+   "answer": "ϱ"
+  },
+  {
+   "subject": "2b-pair-spacing-flipped",
+   "prompt": "ë ڝ <>",
+   "answer": "ë ڝ"
+  },
+  {
+   "subject": "2b-pair-spacing-flipped",
+   "prompt": "Ŧ Ɨ <<",
+   "answer": "Ŧ Ŧ"
+  },
+  {
+   "subject": "2b-pair-spacing-flipped",
+   "prompt": "Э ڦ <",
+   "answer": "Э"
+  },
+  {
+   "subject": "2b-pair-spacing-flipped",
+   "prompt": "ևå><",
+   "answer": "åև"
+  },
+  {
+   "subject": "2b-pair-spacing-flipped",
+   "prompt": "Ć Ÿ >>",
+   "answer": "Ÿ Ÿ"
+  },
+  {
+   "subject": "2b-pair-spacing-flipped",
+   "prompt": "Ŝ Ѽ <>",
+   "answer": "Ŝ Ѽ"
+  },
+  {
+   "subject": "1b2b-new-mark",
+   "prompt": "i Ė <>",
+   "answer": "i Ė"
+  },
+  {
+   "subject": "1b2b-new-mark",
+   "prompt": "Z ϑ ><",
+   "answer": "ϑ Z"
+  },
+  {
+   "subject": "1b2b-new-mark",
+   "prompt": "E ك <",
+   "answer": "E"
+  },
+  {
+   "subject": "1b2b-new-mark",
+   "prompt": "S Ŭ >",
+   "answer": "Ŭ"
+  },
+  {
+   "subject": "1b2b-new-mark",
+   "prompt": "h õ <<",
+   "answer": "h h"
+  },
+  {
+   "subject": "1b2b-new-mark",
+   "prompt": "w χ >>",
+   "answer": "χ χ"
+  },
+  {
+   "subject": "1b2b-new-mark",
+   "prompt": "g Ģ <>",
+   "answer": "g Ģ"
+  },
+  {
+   "subject": "1b2b-new-mark",
+   "prompt": "{ ŗ ><",
+   "answer": "ŗ {"
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "packet": "set6",
+ "note": "sealed: swapped pairs with a new mark, swapped spaced pairs joined, 2-byte-first pairs with a new mark",
+ "items": [
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "U;<",
+   "answer": "U"
+  },
+  {
+   "subject": "swapped-spaced-pair-joined",
+   "prompt": "9P<<",
+   "answer": "99"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "eq<",
+   "answer": "e"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "^L<<",
+   "answer": "^^"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "`x<<",
+   "answer": "``"
+  },
+  {
+   "subject": "swapped-spaced-pair-joined",
+   "prompt": "QK>",
+   "answer": "K"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "gz<",
+   "answer": "g"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "5O>>",
+   "answer": "OO"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "Tl<>",
+   "answer": "Tl"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "@s>",
+   "answer": "s"
+  },
+  {
+   "subject": "swapped-spaced-pair-joined",
+   "prompt": ")G>>",
+   "answer": "GG"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "q?<<",
+   "answer": "qq"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "BY<",
+   "answer": "B"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "N8><",
+   "answer": "8N"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "\\g<<",
+   "answer": "\\\\"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "Oj<",
+   "answer": "O"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "dM<<",
+   "answer": "dd"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "Y&><",
+   "answer": "&Y"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "KH<",
+   "answer": "K"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "iZ>",
+   "answer": "Z"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "MR>>",
+   "answer": "RR"
+  },
+  {
+   "subject": "swapped-spaced-pair-joined",
+   "prompt": ";7><",
+   "answer": "7;"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "1B<<",
+   "answer": "11"
+  },
+  {
+   "subject": "swapped-spaced-pair-joined",
+   "prompt": "=\\<",
+   "answer": "="
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "x{<>",
+   "answer": "x{"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "_|<<",
+   "answer": "__"
+  },
+  {
+   "subject": "swapped-spaced-pair-joined",
+   "prompt": "VU<>",
+   "answer": "VU"
+  },
+  {
+   "subject": "swapped-pair-new-mark",
+   "prompt": "uQ>>",
+   "answer": "QQ"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "ɋ q >>",
+   "answer": "q q"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "Ĵ J <<",
+   "answer": "Ĵ Ĵ"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "Ñ N <",
+   "answer": "Ñ"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "¹ 1 <<",
+   "answer": "¹ ¹"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "ʓ } <>",
+   "answer": "ʓ }"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "ś s ><",
+   "answer": "s ś"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "Μ M <>",
+   "answer": "Μ M"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "ò o <<",
+   "answer": "ò ò"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "Ԛ Q ><",
+   "answer": "Q Ԛ"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "Ĝ G >>",
+   "answer": "G G"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "± + <<",
+   "answer": "± ±"
+  },
+  {
+   "subject": "2b-first-new-mark",
+   "prompt": "˜ ~ <<",
+   "answer": "˜ ˜"
+  }
+ ]
+}

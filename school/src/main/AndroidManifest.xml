@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" >
+
+  <uses-permission android:name="com.thepit.zeddybase.standalone.ENGINE"/>
+  <queries><provider android:authorities="com.thepit.zeddybase.standalone.engine"/><package android:name="com.thepit.zeddybase.standalone.pet"/></queries>
+  <application android:enableOnBackInvokedCallback="false" android:label="Zeddy Workshop" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false">
+    <activity android:name="com.thepit.zeddycompanion.MainActivity" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+  </application>
+</manifest>

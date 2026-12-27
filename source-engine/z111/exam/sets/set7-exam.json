@@ -1,0 +1,206 @@
+{
+ "packet": "set7",
+ "note": "sealed: set7 pairs reversed with a new mark, set7 1b/2b pairs with a new mark",
+ "items": [
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "Fg<>",
+   "answer": "Fg"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "zO<",
+   "answer": "z"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "7D<<",
+   "answer": "77"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "Q[>>",
+   "answer": "[["
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "W ; <<",
+   "answer": "W W"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "4W<>",
+   "answer": "4W"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "$`><",
+   "answer": "`$"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "Kx>",
+   "answer": "x"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "N^>",
+   "answer": "^"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "s L <",
+   "answer": "s"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "my<<",
+   "answer": "mm"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "o # ><",
+   "answer": "# o"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "p{<",
+   "answer": "p"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": ";Y><",
+   "answer": "Y;"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "q2<>",
+   "answer": "q2"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": ":}>>",
+   "answer": "}}"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "e(<>",
+   "answer": "e("
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "If>>",
+   "answer": "ff"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "S ? <>",
+   "answer": "S ?"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "@ 7 >>",
+   "answer": "7 7"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "J/><",
+   "answer": "/J"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "]j><",
+   "answer": "j]"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "0 @ >",
+   "answer": "@"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "BM<<",
+   "answer": "BB"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "k i >",
+   "answer": "i"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "!:>>",
+   "answer": "::"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "Cs>>",
+   "answer": "ss"
+  },
+  {
+   "subject": "set7-pair-reversed-new-mark",
+   "prompt": "68>>",
+   "answer": "88"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "q ò ><",
+   "answer": "ò q"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "J ś <>",
+   "answer": "J ś"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "N ± <",
+   "answer": "N"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "1 Ĵ >",
+   "answer": "Ĵ"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "} ɋ >",
+   "answer": "ɋ"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "s Ñ <<",
+   "answer": "s s"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "M ķ >>",
+   "answer": "ķ ķ"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "o Ĝ >",
+   "answer": "Ĝ"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "Q · <<",
+   "answer": "Q Q"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "G Ԛ <>",
+   "answer": "G Ԛ"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "+ ¹ >>",
+   "answer": "¹ ¹"
+  },
+  {
+   "subject": "set7-1b2b-new-mark",
+   "prompt": "~ ʓ <>",
+   "answer": "~ ʓ"
+  }
+ ]
+}

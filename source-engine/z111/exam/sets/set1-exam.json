@@ -1,0 +1,221 @@
+{
+ "packet": "set1",
+ "note": "sealed: neighbours of strangers never taught, and pairs of taught strangers joined or spaced (never taught as pairs)",
+ "items": [
+  {
+   "subject": "neighbour-never-taught",
+   "prompt": "ꜱ",
+   "answer": "ꜱ"
+  },
+  {
+   "subject": "neighbour-never-taught",
+   "prompt": "憎",
+   "answer": "憎"
+  },
+  {
+   "subject": "neighbour-never-taught",
+   "prompt": "ꕥ",
+   "answer": "ꕥ"
+  },
+  {
+   "subject": "neighbour-never-taught",
+   "prompt": "⏎",
+   "answer": "⏎"
+  },
+  {
+   "subject": "neighbour-never-taught",
+   "prompt": "찏",
+   "answer": "찏"
+  },
+  {
+   "subject": "neighbour-never-taught",
+   "prompt": "ꝗ",
+   "answer": "ꝗ"
+  },
+  {
+   "subject": "neighbour-never-taught",
+   "prompt": "㺀",
+   "answer": "㺀"
+  },
+  {
+   "subject": "neighbour-never-taught",
+   "prompt": "⚡",
+   "answer": "⚡"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "쉝𥕻",
+   "answer": "쉝𥕻"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "緺𢩮",
+   "answer": "緺𢩮"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "怈𱅩",
+   "answer": "怈𱅩"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "빏怈",
+   "answer": "빏怈"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "㞁𜾸",
+   "answer": "㞁𜾸"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "빏𚿱",
+   "answer": "빏𚿱"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𞺴𜾸",
+   "answer": "𞺴𜾸"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "牿𥕻",
+   "answer": "牿𥕻"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𢩮偅",
+   "answer": "𢩮偅"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "怈⭐",
+   "answer": "怈⭐"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𢩮Ꭽ",
+   "answer": "𢩮Ꭽ"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "斀묍",
+   "answer": "斀묍"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "槟韕",
+   "answer": "槟韕"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "螦홅",
+   "answer": "螦홅"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "뜡𮓆",
+   "answer": "뜡𮓆"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𞺴𧅽",
+   "answer": "𞺴𧅽"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "訫끺",
+   "answer": "訫끺"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "툄쒀",
+   "answer": "툄쒀"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "旈𡪺",
+   "answer": "旈𡪺"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "쁺㋡",
+   "answer": "쁺㋡"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "윛䁣",
+   "answer": "윛䁣"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "榎煮",
+   "answer": "榎煮"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "싶𖿠",
+   "answer": "싶𖿠"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "⹀槟",
+   "answer": "⹀槟"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𜾸懕",
+   "answer": "𜾸懕"
+  },
+  {
+   "subject": "two-taught-spaced",
+   "prompt": "𬇙 緺",
+   "answer": "𬇙 緺"
+  },
+  {
+   "subject": "two-taught-spaced",
+   "prompt": "𠼶 𮓆",
+   "answer": "𠼶 𮓆"
+  },
+  {
+   "subject": "two-taught-spaced",
+   "prompt": "𡪺 뜡",
+   "answer": "𡪺 뜡"
+  },
+  {
+   "subject": "two-taught-spaced",
+   "prompt": "䏫 묍",
+   "answer": "䏫 묍"
+  },
+  {
+   "subject": "two-taught-spaced",
+   "prompt": "𜾸 栥",
+   "answer": "𜾸 栥"
+  },
+  {
+   "subject": "two-taught-spaced",
+   "prompt": "Ꭽ 묍",
+   "answer": "Ꭽ 묍"
+  },
+  {
+   "subject": "two-taught-spaced",
+   "prompt": "杋 㞁",
+   "answer": "杋 㞁"
+  },
+  {
+   "subject": "two-taught-spaced",
+   "prompt": "ꕯ 䪿",
+   "answer": "ꕯ 䪿"
+  },
+  {
+   "subject": "two-taught-spaced",
+   "prompt": "狔 툄",
+   "answer": "狔 툄"
+  },
+  {
+   "subject": "two-taught-spaced",
+   "prompt": "𰈷 ᙡ",
+   "answer": "𰈷 ᙡ"
+  }
+ ]
+}

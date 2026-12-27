@@ -1,0 +1,2 @@
+# Emoji pair kitchen
+The Unicode catalogs hold all fully-qualified sequences in the listed release. A pair combines two entries as text or creates optional local artwork. It is not a new Unicode character, and the brain sees only the concatenated UTF-8 bytes. All 3,963 × 3,963 ordered pairs can be constructed on demand; pre-rendering them is unnecessary. Android display depends on installed fonts. No proprietary stickers are included.

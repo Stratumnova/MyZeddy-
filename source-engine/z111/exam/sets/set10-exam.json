@@ -1,0 +1,106 @@
+{
+ "packet": "set10",
+ "note": "sealed: counting from 0-9 addressed to names never used in lessons (Crow, Ogre)",
+ "items": [
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Crow, 0",
+   "answer": "1."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Crow, 1",
+   "answer": "2."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Crow, 2",
+   "answer": "3."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Crow, 3",
+   "answer": "4."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Crow, 4",
+   "answer": "5."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Crow, 5",
+   "answer": "6."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Crow, 6",
+   "answer": "7."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Crow, 7",
+   "answer": "8."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Crow, 8",
+   "answer": "9."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Crow, 9",
+   "answer": "10."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Ogre, 0",
+   "answer": "1."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Ogre, 1",
+   "answer": "2."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Ogre, 2",
+   "answer": "3."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Ogre, 3",
+   "answer": "4."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Ogre, 4",
+   "answer": "5."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Ogre, 5",
+   "answer": "6."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Ogre, 6",
+   "answer": "7."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Ogre, 7",
+   "answer": "8."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Ogre, 8",
+   "answer": "9."
+  },
+  {
+   "subject": "count-next-new-name",
+   "prompt": "Ogre, 9",
+   "answer": "10."
+  }
+ ]
+}

@@ -1,0 +1,779 @@
+[
+ {
+  "char": "𐲊",
+  "bytes": "F0 90 B2 8A",
+  "group": "stranger",
+  "note": "second byte 90",
+  "name": "OLD HUNGARIAN CAPITAL LETTER CLOSE E"
+ },
+ {
+  "char": "𑀫",
+  "bytes": "F0 91 80 AB",
+  "group": "stranger",
+  "note": "second byte 91",
+  "name": "BRAHMI LETTER MA"
+ },
+ {
+  "char": "𒆼",
+  "bytes": "F0 92 86 BC",
+  "group": "stranger",
+  "note": "second byte 92",
+  "name": "CUNEIFORM SIGN LAGAB TIMES A PLUS LAL"
+ },
+ {
+  "char": "𓌡",
+  "bytes": "F0 93 8C A1",
+  "group": "stranger",
+  "note": "second byte 93",
+  "name": "EGYPTIAN HIEROGLYPH T021"
+ },
+ {
+  "char": "𔗉",
+  "bytes": "F0 94 97 89",
+  "group": "stranger",
+  "note": "second byte 94",
+  "name": "ANATOLIAN HIEROGLYPH A405"
+ },
+ {
+  "char": "𖿠",
+  "bytes": "F0 96 BF A0",
+  "group": "stranger",
+  "note": "second byte 96",
+  "name": "TANGUT ITERATION MARK"
+ },
+ {
+  "char": "𘱄",
+  "bytes": "F0 98 B1 84",
+  "group": "stranger",
+  "note": "second byte 98",
+  "name": "KHITAN SMALL SCRIPT CHARACTER-18C44"
+ },
+ {
+  "char": "𚿱",
+  "bytes": "F0 9A BF B1",
+  "group": "stranger",
+  "note": "second byte 9A",
+  "name": "KATAKANA LETTER MINNAN TONE-3"
+ },
+ {
+  "char": "𛋩",
+  "bytes": "F0 9B 8B A9",
+  "group": "stranger",
+  "note": "second byte 9B",
+  "name": "NUSHU CHARACTER-1B2E9"
+ },
+ {
+  "char": "𜾸",
+  "bytes": "F0 9C BE B8",
+  "group": "stranger",
+  "note": "second byte 9C",
+  "name": "ZNAMENNY NEUME STRELA KRYUKOVAYA GROMOPOVODNAYA WITH SINGLE ZAPYATAYA"
+ },
+ {
+  "char": "𝣢",
+  "bytes": "F0 9D A3 A2",
+  "group": "stranger",
+  "note": "second byte 9D",
+  "name": "SIGNWRITING HAND-FIST INDEX THUMB SIDE BOTH BENT"
+ },
+ {
+  "char": "𞺴",
+  "bytes": "F0 9E BA B4",
+  "group": "stranger",
+  "note": "second byte 9E",
+  "name": "ARABIC MATHEMATICAL DOUBLE-STRUCK SHEEN"
+ },
+ {
+  "char": "🁂",
+  "bytes": "F0 9F 81 82",
+  "group": "stranger",
+  "note": "second byte 9F",
+  "name": "DOMINO TILE HORIZONTAL-02-03"
+ },
+ {
+  "char": "𠼶",
+  "bytes": "F0 A0 BC B6",
+  "group": "stranger",
+  "note": "second byte A0",
+  "name": "CJK UNIFIED IDEOGRAPH-20F36"
+ },
+ {
+  "char": "𡪺",
+  "bytes": "F0 A1 AA BA",
+  "group": "stranger",
+  "note": "second byte A1",
+  "name": "CJK UNIFIED IDEOGRAPH-21ABA"
+ },
+ {
+  "char": "𢩮",
+  "bytes": "F0 A2 A9 AE",
+  "group": "stranger",
+  "note": "second byte A2",
+  "name": "CJK UNIFIED IDEOGRAPH-22A6E"
+ },
+ {
+  "char": "𣢤",
+  "bytes": "F0 A3 A2 A4",
+  "group": "stranger",
+  "note": "second byte A3",
+  "name": "CJK UNIFIED IDEOGRAPH-238A4"
+ },
+ {
+  "char": "𤯀",
+  "bytes": "F0 A4 AF 80",
+  "group": "stranger",
+  "note": "second byte A4",
+  "name": "CJK UNIFIED IDEOGRAPH-24BC0"
+ },
+ {
+  "char": "𥕻",
+  "bytes": "F0 A5 95 BB",
+  "group": "stranger",
+  "note": "second byte A5",
+  "name": "CJK UNIFIED IDEOGRAPH-2557B"
+ },
+ {
+  "char": "𦭨",
+  "bytes": "F0 A6 AD A8",
+  "group": "stranger",
+  "note": "second byte A6",
+  "name": "CJK UNIFIED IDEOGRAPH-26B68"
+ },
+ {
+  "char": "𧅽",
+  "bytes": "F0 A7 85 BD",
+  "group": "stranger",
+  "note": "second byte A7",
+  "name": "CJK UNIFIED IDEOGRAPH-2717D"
+ },
+ {
+  "char": "𨼚",
+  "bytes": "F0 A8 BC 9A",
+  "group": "stranger",
+  "note": "second byte A8",
+  "name": "CJK UNIFIED IDEOGRAPH-28F1A"
+ },
+ {
+  "char": "𩜮",
+  "bytes": "F0 A9 9C AE",
+  "group": "stranger",
+  "note": "second byte A9",
+  "name": "CJK UNIFIED IDEOGRAPH-2972E"
+ },
+ {
+  "char": "𪘓",
+  "bytes": "F0 AA 98 93",
+  "group": "stranger",
+  "note": "second byte AA",
+  "name": "CJK UNIFIED IDEOGRAPH-2A613"
+ },
+ {
+  "char": "𫵀",
+  "bytes": "F0 AB B5 80",
+  "group": "stranger",
+  "note": "second byte AB",
+  "name": "CJK UNIFIED IDEOGRAPH-2BD40"
+ },
+ {
+  "char": "𬇙",
+  "bytes": "F0 AC 87 99",
+  "group": "stranger",
+  "note": "second byte AC",
+  "name": "CJK UNIFIED IDEOGRAPH-2C1D9"
+ },
+ {
+  "char": "𭬰",
+  "bytes": "F0 AD AC B0",
+  "group": "stranger",
+  "note": "second byte AD",
+  "name": "CJK UNIFIED IDEOGRAPH-2DB30"
+ },
+ {
+  "char": "𮓆",
+  "bytes": "F0 AE 93 86",
+  "group": "stranger",
+  "note": "second byte AE",
+  "name": "CJK UNIFIED IDEOGRAPH-2E4C6"
+ },
+ {
+  "char": "㞁",
+  "bytes": "F0 AF A1 B6",
+  "group": "stranger",
+  "note": "second byte AF",
+  "name": "CJK COMPATIBILITY IDEOGRAPH-2F876"
+ },
+ {
+  "char": "𰈷",
+  "bytes": "F0 B0 88 B7",
+  "group": "stranger",
+  "note": "second byte B0",
+  "name": "CJK UNIFIED IDEOGRAPH-30237"
+ },
+ {
+  "char": "𱅩",
+  "bytes": "F0 B1 85 A9",
+  "group": "stranger",
+  "note": "second byte B1",
+  "name": "CJK UNIFIED IDEOGRAPH-31169"
+ },
+ {
+  "char": "𒐽",
+  "bytes": "F0 92 90 BD",
+  "group": "sibling",
+  "note": "shares F0 92 90",
+  "name": "CUNEIFORM NUMERIC SIGN FOUR VARIANT FORM LIMMU4"
+ },
+ {
+  "char": "𒐲",
+  "bytes": "F0 92 90 B2",
+  "group": "sibling",
+  "note": "shares F0 92 90",
+  "name": "CUNEIFORM NUMERIC SIGN SHAR2 TIMES GAL PLUS DISH"
+ },
+ {
+  "char": "𒐩",
+  "bytes": "F0 92 90 A9",
+  "group": "sibling",
+  "note": "shares F0 92 90",
+  "name": "CUNEIFORM NUMERIC SIGN SEVEN SHAR2"
+ },
+ {
+  "char": "𒐍",
+  "bytes": "F0 92 90 8D",
+  "group": "sibling",
+  "note": "shares F0 92 90",
+  "name": "CUNEIFORM NUMERIC SIGN EIGHT DISH"
+ },
+ {
+  "char": "𐂯",
+  "bytes": "F0 90 82 AF",
+  "group": "sibling",
+  "note": "shares F0 90 82",
+  "name": "LINEAR B IDEOGRAM B167"
+ },
+ {
+  "char": "𐂅",
+  "bytes": "F0 90 82 85",
+  "group": "sibling",
+  "note": "shares F0 90 82",
+  "name": "LINEAR B IDEOGRAM B105M STALLION"
+ },
+ {
+  "char": "𐂎",
+  "bytes": "F0 90 82 8E",
+  "group": "sibling",
+  "note": "shares F0 90 82",
+  "name": "LINEAR B IDEOGRAM B120 WHEAT"
+ },
+ {
+  "char": "𐂒",
+  "bytes": "F0 90 82 92",
+  "group": "sibling",
+  "note": "shares F0 90 82",
+  "name": "LINEAR B IDEOGRAM B125 CYPERUS"
+ },
+ {
+  "char": "𔒖",
+  "bytes": "F0 94 92 96",
+  "group": "sibling",
+  "note": "shares F0 94 92",
+  "name": "ANATOLIAN HIEROGLYPH A125"
+ },
+ {
+  "char": "𔒕",
+  "bytes": "F0 94 92 95",
+  "group": "sibling",
+  "note": "shares F0 94 92",
+  "name": "ANATOLIAN HIEROGLYPH A124"
+ },
+ {
+  "char": "𔒧",
+  "bytes": "F0 94 92 A7",
+  "group": "sibling",
+  "note": "shares F0 94 92",
+  "name": "ANATOLIAN HIEROGLYPH A140"
+ },
+ {
+  "char": "𔒞",
+  "bytes": "F0 94 92 9E",
+  "group": "sibling",
+  "note": "shares F0 94 92",
+  "name": "ANATOLIAN HIEROGLYPH A132"
+ },
+ {
+  "char": "𒌽",
+  "bytes": "F0 92 8C BD",
+  "group": "sibling",
+  "note": "shares F0 92 8C",
+  "name": "CUNEIFORM SIGN URU TIMES GAL"
+ },
+ {
+  "char": "𒌟",
+  "bytes": "F0 92 8C 9F",
+  "group": "sibling",
+  "note": "shares F0 92 8C",
+  "name": "CUNEIFORM SIGN UM TIMES ME PLUS DA"
+ },
+ {
+  "char": "𒌂",
+  "bytes": "F0 92 8C 82",
+  "group": "sibling",
+  "note": "shares F0 92 8C",
+  "name": "CUNEIFORM SIGN TIR TIMES TAK4"
+ },
+ {
+  "char": "𒌺",
+  "bytes": "F0 92 8C BA",
+  "group": "sibling",
+  "note": "shares F0 92 8C",
+  "name": "CUNEIFORM SIGN URU TIMES BAR"
+ },
+ {
+  "char": "𘱆",
+  "bytes": "F0 98 B1 86",
+  "group": "sibling",
+  "note": "shares F0 98 B1",
+  "name": "KHITAN SMALL SCRIPT CHARACTER-18C46"
+ },
+ {
+  "char": "𘱀",
+  "bytes": "F0 98 B1 80",
+  "group": "sibling",
+  "note": "shares F0 98 B1",
+  "name": "KHITAN SMALL SCRIPT CHARACTER-18C40"
+ },
+ {
+  "char": "𘱶",
+  "bytes": "F0 98 B1 B6",
+  "group": "sibling",
+  "note": "shares F0 98 B1",
+  "name": "KHITAN SMALL SCRIPT CHARACTER-18C76"
+ },
+ {
+  "char": "𘱰",
+  "bytes": "F0 98 B1 B0",
+  "group": "sibling",
+  "note": "shares F0 98 B1",
+  "name": "KHITAN SMALL SCRIPT CHARACTER-18C70"
+ },
+ {
+  "char": "𐦘",
+  "bytes": "F0 90 A6 98",
+  "group": "sibling",
+  "note": "shares F0 90 A6",
+  "name": "MEROITIC HIEROGLYPHIC LETTER TA"
+ },
+ {
+  "char": "𐦔",
+  "bytes": "F0 90 A6 94",
+  "group": "sibling",
+  "note": "shares F0 90 A6",
+  "name": "MEROITIC HIEROGLYPHIC LETTER SA-2"
+ },
+ {
+  "char": "𐦙",
+  "bytes": "F0 90 A6 99",
+  "group": "sibling",
+  "note": "shares F0 90 A6",
+  "name": "MEROITIC HIEROGLYPHIC LETTER TA-2"
+ },
+ {
+  "char": "𐦈",
+  "bytes": "F0 90 A6 88",
+  "group": "sibling",
+  "note": "shares F0 90 A6",
+  "name": "MEROITIC HIEROGLYPHIC LETTER PA"
+ },
+ {
+  "char": "𘣸",
+  "bytes": "F0 98 A3 B8",
+  "group": "sibling",
+  "note": "shares F0 98 A3",
+  "name": "TANGUT COMPONENT-249"
+ },
+ {
+  "char": "𘣉",
+  "bytes": "F0 98 A3 89",
+  "group": "sibling",
+  "note": "shares F0 98 A3",
+  "name": "TANGUT COMPONENT-202"
+ },
+ {
+  "char": "𘣃",
+  "bytes": "F0 98 A3 83",
+  "group": "sibling",
+  "note": "shares F0 98 A3",
+  "name": "TANGUT COMPONENT-196"
+ },
+ {
+  "char": "𘣩",
+  "bytes": "F0 98 A3 A9",
+  "group": "sibling",
+  "note": "shares F0 98 A3",
+  "name": "TANGUT COMPONENT-234"
+ },
+ {
+  "char": "𝁸",
+  "bytes": "F0 9D 81 B8",
+  "group": "sibling",
+  "note": "shares F0 9D 81",
+  "name": "BYZANTINE MUSICAL SYMBOL THEMA APLOUN"
+ },
+ {
+  "char": "𝁱",
+  "bytes": "F0 9D 81 B1",
+  "group": "sibling",
+  "note": "shares F0 9D 81",
+  "name": "BYZANTINE MUSICAL SYMBOL PSIFISTOSYNAGMA"
+ },
+ {
+  "char": "𝁼",
+  "bytes": "F0 9D 81 BC",
+  "group": "sibling",
+  "note": "shares F0 9D 81",
+  "name": "BYZANTINE MUSICAL SYMBOL YFEN KATO"
+ },
+ {
+  "char": "𝁢",
+  "bytes": "F0 9D 81 A2",
+  "group": "sibling",
+  "note": "shares F0 9D 81",
+  "name": "BYZANTINE MUSICAL SYMBOL ANTIKENOKYLISMA"
+ },
+ {
+  "char": "𒉀",
+  "bytes": "F0 92 89 80",
+  "group": "cousin",
+  "note": "second byte 92, third differs",
+  "name": "CUNEIFORM SIGN NAGA"
+ },
+ {
+  "char": "𒔫",
+  "bytes": "F0 92 94 AB",
+  "group": "cousin",
+  "note": "second byte 92, third differs",
+  "name": "CUNEIFORM SIGN NINDA2 TIMES U PLUS U"
+ },
+ {
+  "char": "𒇖",
+  "bytes": "F0 92 87 96",
+  "group": "cousin",
+  "note": "second byte 92, third differs",
+  "name": "CUNEIFORM SIGN LAGAB TIMES LU"
+ },
+ {
+  "char": "𒁗",
+  "bytes": "F0 92 81 97",
+  "group": "cousin",
+  "note": "second byte 92, third differs",
+  "name": "CUNEIFORM SIGN DAG KISIM5 TIMES A PLUS MASH"
+ },
+ {
+  "char": "𑀆",
+  "bytes": "F0 91 80 86",
+  "group": "cousin",
+  "note": "second byte 91, third differs",
+  "name": "BRAHMI LETTER AA"
+ },
+ {
+  "char": "𑁯",
+  "bytes": "F0 91 81 AF",
+  "group": "cousin",
+  "note": "second byte 91, third differs",
+  "name": "BRAHMI DIGIT NINE"
+ },
+ {
+  "char": "𑌸",
+  "bytes": "F0 91 8C B8",
+  "group": "cousin",
+  "note": "second byte 91, third differs",
+  "name": "GRANTHA LETTER SA"
+ },
+ {
+  "char": "𑵱",
+  "bytes": "F0 91 B5 B1",
+  "group": "cousin",
+  "note": "second byte 91, third differs",
+  "name": "GUNJALA GONDI LETTER KA"
+ },
+ {
+  "char": "𘫪",
+  "bytes": "F0 98 AB AA",
+  "group": "cousin",
+  "note": "second byte 98, third differs",
+  "name": "TANGUT COMPONENT-747"
+ },
+ {
+  "char": "𘦨",
+  "bytes": "F0 98 A6 A8",
+  "group": "cousin",
+  "note": "second byte 98, third differs",
+  "name": "TANGUT COMPONENT-425"
+ },
+ {
+  "char": "𘠿",
+  "bytes": "F0 98 A0 BF",
+  "group": "cousin",
+  "note": "second byte 98, third differs",
+  "name": "TANGUT COMPONENT-064"
+ },
+ {
+  "char": "𘢵",
+  "bytes": "F0 98 A2 B5",
+  "group": "cousin",
+  "note": "second byte 98, third differs",
+  "name": "TANGUT COMPONENT-182"
+ },
+ {
+  "char": "𝡅",
+  "bytes": "F0 9D A1 85",
+  "group": "cousin",
+  "note": "second byte 9D, third differs",
+  "name": "SIGNWRITING HAND-FLAT FOUR FINGERS BENT"
+ },
+ {
+  "char": "𝙛",
+  "bytes": "F0 9D 99 9B",
+  "group": "cousin",
+  "note": "second byte 9D, third differs",
+  "name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL F"
+ },
+ {
+  "char": "𝜫",
+  "bytes": "F0 9D 9C AB",
+  "group": "cousin",
+  "note": "second byte 9D, third differs",
+  "name": "MATHEMATICAL BOLD ITALIC CAPITAL PI"
+ },
+ {
+  "char": "𝖋",
+  "bytes": "F0 9D 96 8B",
+  "group": "cousin",
+  "note": "second byte 9D, third differs",
+  "name": "MATHEMATICAL BOLD FRAKTUR SMALL F"
+ },
+ {
+  "char": "🗝",
+  "bytes": "F0 9F 97 9D",
+  "group": "cousin",
+  "note": "second byte 9F, third differs",
+  "name": "OLD KEY"
+ },
+ {
+  "char": "🀇",
+  "bytes": "F0 9F 80 87",
+  "group": "cousin",
+  "note": "second byte 9F, third differs",
+  "name": "MAHJONG TILE ONE OF CHARACTERS"
+ },
+ {
+  "char": "🁅",
+  "bytes": "F0 9F 81 85",
+  "group": "cousin",
+  "note": "second byte 9F, third differs",
+  "name": "DOMINO TILE HORIZONTAL-02-06"
+ },
+ {
+  "char": "🂆",
+  "bytes": "F0 9F 82 86",
+  "group": "cousin",
+  "note": "second byte 9F, third differs",
+  "name": "DOMINO TILE VERTICAL-05-00"
+ },
+ {
+  "char": "𓎹",
+  "bytes": "F0 93 8E B9",
+  "group": "cousin",
+  "note": "second byte 93, third differs",
+  "name": "EGYPTIAN HIEROGLYPH W009A"
+ },
+ {
+  "char": "𓏒",
+  "bytes": "F0 93 8F 92",
+  "group": "cousin",
+  "note": "second byte 93, third differs",
+  "name": "EGYPTIAN HIEROGLYPH X004"
+ },
+ {
+  "char": "𓀣",
+  "bytes": "F0 93 80 A3",
+  "group": "cousin",
+  "note": "second byte 93, third differs",
+  "name": "EGYPTIAN HIEROGLYPH A031"
+ },
+ {
+  "char": "𓅍",
+  "bytes": "F0 93 85 8D",
+  "group": "cousin",
+  "note": "second byte 93, third differs",
+  "name": "EGYPTIAN HIEROGLYPH G011A"
+ },
+ {
+  "char": "𝤒",
+  "bytes": "F0 9D A4 92",
+  "group": "echo",
+  "note": "last byte 92 only",
+  "name": "SIGNWRITING RUB MULTIPLE"
+ },
+ {
+  "char": "𐔒",
+  "bytes": "F0 90 94 92",
+  "group": "echo",
+  "note": "last byte 92 only",
+  "name": "ELBASAN LETTER ME"
+ },
+ {
+  "char": "𝆺𝅥",
+  "bytes": "F0 9D 86 BC",
+  "group": "echo",
+  "note": "last byte BC only",
+  "name": "MUSICAL SYMBOL MINIMA BLACK"
+ },
+ {
+  "char": "𛱼",
+  "bytes": "F0 9B B1 BC",
+  "group": "echo",
+  "note": "last byte BC only",
+  "name": "DUPLOYAN AFFIX ATTACHED TANGENT HOOK"
+ },
+ {
+  "char": "𒇯",
+  "bytes": "F0 92 87 AF",
+  "group": "echo",
+  "note": "last byte AF only",
+  "name": "CUNEIFORM SIGN LAGAR GUNU"
+ },
+ {
+  "char": "𓈯",
+  "bytes": "F0 93 88 AF",
+  "group": "echo",
+  "note": "last byte AF only",
+  "name": "EGYPTIAN HIEROGLYPH NL015"
+ },
+ {
+  "char": "𘩭",
+  "bytes": "F0 98 A9 AD",
+  "group": "echo",
+  "note": "last byte AD only",
+  "name": "TANGUT COMPONENT-622"
+ },
+ {
+  "char": "𐰭",
+  "bytes": "F0 90 B0 AD",
+  "group": "echo",
+  "note": "last byte AD only",
+  "name": "OLD TURKIC LETTER ORKHON ENG"
+ },
+ {
+  "char": "𐼑",
+  "bytes": "F0 90 BC 91",
+  "group": "echo",
+  "note": "last byte 91 only",
+  "name": "OLD SOGDIAN LETTER SAMEKH"
+ },
+ {
+  "char": "𝂑",
+  "bytes": "F0 9D 82 91",
+  "group": "echo",
+  "note": "last byte 91 only",
+  "name": "BYZANTINE MUSICAL SYMBOL GORGON PARESTIGMENON DEXIA"
+ },
+ {
+  "char": "𘧩",
+  "bytes": "F0 98 A7 A9",
+  "group": "echo",
+  "note": "last byte A9 only",
+  "name": "TANGUT COMPONENT-490"
+ },
+ {
+  "char": "𓎩",
+  "bytes": "F0 93 8E A9",
+  "group": "echo",
+  "note": "last byte A9 only",
+  "name": "EGYPTIAN HIEROGLYPH V037"
+ },
+ {
+  "char": "𐀣",
+  "bytes": "F0 90 80 A3",
+  "group": "echo",
+  "note": "last byte A3 only",
+  "name": "LINEAR B SYLLABLE B016 QA"
+ },
+ {
+  "char": "𓉣",
+  "bytes": "F0 93 89 A3",
+  "group": "echo",
+  "note": "last byte A3 only",
+  "name": "EGYPTIAN HIEROGLYPH O010B"
+ },
+ {
+  "char": "𘫊",
+  "bytes": "F0 98 AB 8A",
+  "group": "echo",
+  "note": "last byte 8A only",
+  "name": "TANGUT COMPONENT-715"
+ },
+ {
+  "char": "𛉊",
+  "bytes": "F0 9B 89 8A",
+  "group": "echo",
+  "note": "last byte 8A only",
+  "name": "NUSHU CHARACTER-1B24A"
+ },
+ {
+  "char": "𔓴",
+  "bytes": "F0 94 93 B4",
+  "group": "echo",
+  "note": "last byte B4 only",
+  "name": "ANATOLIAN HIEROGLYPH A213"
+ },
+ {
+  "char": "𘦴",
+  "bytes": "F0 98 A6 B4",
+  "group": "echo",
+  "note": "last byte B4 only",
+  "name": "TANGUT COMPONENT-437"
+ },
+ {
+  "char": "𓇁",
+  "bytes": "F0 93 87 81",
+  "group": "echo",
+  "note": "last byte 81 only",
+  "name": "EGYPTIAN HIEROGLYPH M012E"
+ },
+ {
+  "char": "𐌁",
+  "bytes": "F0 90 8C 81",
+  "group": "echo",
+  "note": "last byte 81 only",
+  "name": "OLD ITALIC LETTER BE"
+ },
+ {
+  "char": "𒂖",
+  "bytes": "F0 92 82 96",
+  "group": "echo",
+  "note": "last byte 96 only",
+  "name": "CUNEIFORM SIGN EL"
+ },
+ {
+  "char": "𐤖",
+  "bytes": "F0 90 A4 96",
+  "group": "echo",
+  "note": "last byte 96 only",
+  "name": "PHOENICIAN NUMBER ONE"
+ },
+ {
+  "char": "𝜵",
+  "bytes": "F0 9D 9C B5",
+  "group": "echo",
+  "note": "last byte B5 only",
+  "name": "MATHEMATICAL BOLD ITALIC NABLA"
+ },
+ {
+  "char": "𛰵",
+  "bytes": "F0 9B B0 B5",
+  "group": "echo",
+  "note": "last byte B5 only",
+  "name": "DUPLOYAN LETTER S P R"
+ }
+]

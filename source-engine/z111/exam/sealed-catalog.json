@@ -1,0 +1,107 @@
+{
+ "policy": "Every sealed exam file of this repo with its sha256 (Zeddybase Batch 01, R3). Lessons and accepted answers may never use a question of any listed exam. Exams join only on Zed's order (exam_catalog.py add). Answers may overlap.",
+ "exams": [
+  {
+   "file": "z111/curriculum/sets/old-s26/set10-exam.json",
+   "sha256": "364ecf46c5762c36cc95a3bbc49f44a37db54d9643b1114aca4acea78d712e78",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/curriculum/sets/old-s26/set11-exam.json",
+   "sha256": "57a97bc0ddb539612e41143346595b00e32d0c43687c45aede6a3c37345c0126",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/curriculum/sets/old-s26/set8-exam.json",
+   "sha256": "eb3b4eb56bd0e4300a5a548ca8ef08b7c47a290aa0616a4090231ccd82ee70c9",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/curriculum/sets/old-s26/set9-exam.json",
+   "sha256": "bd373df489c2e03fe765c2f2a80070ec9f0d70128eaded6ba4f93ed942761b34",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set1-exam.json",
+   "sha256": "550ef7991a1c431d91b191495e7d838c6d779b47fe6c3a6dc52e2086e922cd02",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set10-exam.json",
+   "sha256": "f3293de7e4b413e93bf899050b1654362182be4ec7defa8d716ea08ba3c49b14",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set11-exam.json",
+   "sha256": "7be3011c8ed693dfe8ee333d515d665ea5a35f4a036ca041867735ca7aa609a9",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set12-exam.json",
+   "sha256": "4ba80dcf60ee02bfe2cd19c67ccb5afe28b68dd7002817c1c4486791901066c7",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set2-exam.json",
+   "sha256": "1d1503c0680db9154535a03c5d59bb4e8bbaeee5b63e916a625e1a5ac047d5eb",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set3-exam.json",
+   "sha256": "6969112a242a490e83e390ca90cfffec75d2f69265cd4ccfda026ef18d81cb13",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set4-exam.json",
+   "sha256": "b9dfb0ff1b70ba65df8d87a02dc5a72c604c255565c5bb2ad11dbda403cffa13",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set5-exam.json",
+   "sha256": "83664dc7631013d10b1dbe8224e06da53fce3507f6bdc649e80453818f6eb023",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set6-exam.json",
+   "sha256": "62bf5a853d39673e854021a3cb0ca04c72b1d12be7029284bdcd9ff3e58807eb",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set7-exam.json",
+   "sha256": "f057404ba8f1e303cfad083057fbebb2a9956abfe3180f2969a0897a849cdea9",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set8-exam.json",
+   "sha256": "317b834a89fc46acc87ba4febf251bf3cf22e8c6e6b75bd1970dc784a66b0d92",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set9-exam.json",
+   "sha256": "6969112a242a490e83e390ca90cfffec75d2f69265cd4ccfda026ef18d81cb13",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  },
+  {
+   "file": "z111/exam/sets/set9-siblings-exam.json",
+   "sha256": "bd241ad36791f222759b20c63929a1c349d5208365f629534b2b54b944692762",
+   "added": "2026-12-26 19:28 UTC",
+   "added_by": "Zed (Batch 01 R3: inherited)"
+  }
+ ]
+}

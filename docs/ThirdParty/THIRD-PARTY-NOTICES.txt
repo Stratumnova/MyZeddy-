@@ -1,0 +1,13 @@
+MyZeddy and Zeddy Workshop — bundled component notices
+
+Chaquopy runtime 17.2.0: MIT; exact upstream license from https://github.com/chaquo/chaquopy/blob/17.2.0/LICENSE.txt
+CPython 3.13.16: PSF and component license notices, exact source tag https://github.com/python/cpython/blob/v3.13.16/LICENSE
+OpenSSL 3.5.9: Apache-2.0, identified from the packaged native library; https://github.com/openssl/openssl/blob/openssl-3.5.9/LICENSE.txt
+SQLite: core delivery is dedicated to the public domain by its authors; upstream explanation https://www.sqlite.org/copyright.html
+Certifi CA bundle 2026.10.23, as identified by Chaquopy 17.2.0 release notes: MPL-2.0 certificate data; exact vendored notice from https://github.com/chaquo/chaquopy/blob/17.2.0/product/gradle-plugin/src/main/python/pip/_vendor/certifi/LICENSE
+Mozilla MPL version 2.0: https://www.mozilla.org/MPL/2.0/
+NumPy 2.2.4 and the custom Android ARM64 wheel's NDK notices: extracted from the exact local wheel.
+pyelftools 0.26 and setuptools 68.2.2: extracted from the actual APK bootstrap asset.
+No project license or rights to third-party training materials are granted by these notices.
+This inventory records identified upstream notices, not legal clearance; any unlisted transitive or separately distributed content must be reviewed before public publication.
+Setuptools embedded vendored dependencies: importlib_resources 5.10.2, jaraco.context 4.3.0, jaraco.functools 3.6.0, jaraco.text 3.7.0, more_itertools 9.1.0, packaging 23.1, platformdirs 2.6.2, typing_extensions 4.4.0, zipp 3.7.0. Exact vendor metadata from https://github.com/pypa/setuptools/tree/v68.2.2/pkg_resources/_vendor

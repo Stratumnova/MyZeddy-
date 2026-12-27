@@ -1,0 +1,196 @@
+{
+ "packet": "set8",
+ "note": "sealed: the same commands addressed to two names never used in lessons (Crow, Ogre)",
+ "items": [
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, as",
+   "answer": "k."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, as",
+   "answer": "k."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, bu",
+   "answer": "rn!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, bu",
+   "answer": "rn!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, cr",
+   "answer": "y!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, cr",
+   "answer": "y!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, di",
+   "answer": "g."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, di",
+   "answer": "g."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, ea",
+   "answer": "t."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, ea",
+   "answer": "t."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, fi",
+   "answer": "x."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, fi",
+   "answer": "x."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, ge",
+   "answer": "t."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, ge",
+   "answer": "t."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, hi",
+   "answer": "de!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, hi",
+   "answer": "de!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, ki",
+   "answer": "ck!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, ki",
+   "answer": "ck!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, lo",
+   "answer": "ok."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, lo",
+   "answer": "ok."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, mo",
+   "answer": "ve."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, mo",
+   "answer": "ve."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, ob",
+   "answer": "ey!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, ob",
+   "answer": "ey!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, pr",
+   "answer": "ay."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, pr",
+   "answer": "ay."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, ru",
+   "answer": "n!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, ru",
+   "answer": "n!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, si",
+   "answer": "t."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, si",
+   "answer": "t."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, tu",
+   "answer": "rn."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, tu",
+   "answer": "rn."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, us",
+   "answer": "e."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, us",
+   "answer": "e."
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, wa",
+   "answer": "ke!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, wa",
+   "answer": "ke!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Crow, ye",
+   "answer": "lp!"
+  },
+  {
+   "subject": "cmd1-new-name",
+   "prompt": "Ogre, ye",
+   "answer": "lp!"
+  }
+ ]
+}

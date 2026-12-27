@@ -1,0 +1,191 @@
+{
+ "packet": "set11",
+ "note": "sealed: two-digit counting and the set 8 commands (three letters) addressed to Crow and Ogre",
+ "items": [
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Crow, 01",
+   "answer": "2."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Crow, 12",
+   "answer": "3."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Crow, 23",
+   "answer": "4."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Crow, 34",
+   "answer": "5."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Crow, 45",
+   "answer": "6."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Crow, 56",
+   "answer": "7."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Crow, 67",
+   "answer": "8."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Crow, 78",
+   "answer": "9."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Crow, 89",
+   "answer": "10."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Ogre, 01",
+   "answer": "2."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Ogre, 12",
+   "answer": "3."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Ogre, 23",
+   "answer": "4."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Ogre, 34",
+   "answer": "5."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Ogre, 45",
+   "answer": "6."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Ogre, 56",
+   "answer": "7."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Ogre, 67",
+   "answer": "8."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Ogre, 78",
+   "answer": "9."
+  },
+  {
+   "subject": "count-next-2-new-name",
+   "prompt": "Ogre, 89",
+   "answer": "10."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, ask",
+   "answer": "."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, bur",
+   "answer": "n!"
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, cry",
+   "answer": "!"
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, dig",
+   "answer": "."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, eat",
+   "answer": "."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, fix",
+   "answer": "."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, get",
+   "answer": "."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, hid",
+   "answer": "e!"
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, kic",
+   "answer": "k!"
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, loo",
+   "answer": "k."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, mov",
+   "answer": "e."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, obe",
+   "answer": "y!"
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, pra",
+   "answer": "y."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, run",
+   "answer": "!"
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, sit",
+   "answer": "."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, tur",
+   "answer": "n."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, use",
+   "answer": "."
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, wak",
+   "answer": "e!"
+  },
+  {
+   "subject": "cmd-3letter-new-name",
+   "prompt": "Crow, yel",
+   "answer": "p!"
+  }
+ ]
+}

@@ -1,0 +1,779 @@
+[
+ {
+  "char": "ɀ",
+  "bytes": "C9 80",
+  "group": "stranger",
+  "note": "alone in C9",
+  "name": "LATIN SMALL LETTER Z WITH SWASH TAIL"
+ },
+ {
+  "char": "ބ",
+  "bytes": "DE 84",
+  "group": "stranger",
+  "note": "alone in DE",
+  "name": "THAANA LETTER BAA"
+ },
+ {
+  "char": "Ҳ",
+  "bytes": "D2 B2",
+  "group": "stranger",
+  "note": "alone in D2",
+  "name": "CYRILLIC CAPITAL LETTER HA WITH DESCENDER"
+ },
+ {
+  "char": "ܖ",
+  "bytes": "DC 96",
+  "group": "stranger",
+  "note": "alone in DC",
+  "name": "SYRIAC LETTER DOTLESS DALATH RISH"
+ },
+ {
+  "char": "Ѽ",
+  "bytes": "D1 BC",
+  "group": "stranger",
+  "note": "alone in D1",
+  "name": "CYRILLIC CAPITAL LETTER OMEGA WITH TITLO"
+ },
+ {
+  "char": "؏",
+  "bytes": "D8 8F",
+  "group": "stranger",
+  "note": "alone in D8",
+  "name": "ARABIC SIGN MISRA"
+ },
+ {
+  "char": "ȿ",
+  "bytes": "C8 BF",
+  "group": "stranger",
+  "note": "alone in C8",
+  "name": "LATIN SMALL LETTER S WITH SWASH TAIL"
+ },
+ {
+  "char": "ڦ",
+  "bytes": "DA A6",
+  "group": "stranger",
+  "note": "alone in DA",
+  "name": "ARABIC LETTER PEHEH"
+ },
+ {
+  "char": "و",
+  "bytes": "D9 88",
+  "group": "stranger",
+  "note": "alone in D9",
+  "name": "ARABIC LETTER WAW"
+ },
+ {
+  "char": "ے",
+  "bytes": "DB 92",
+  "group": "stranger",
+  "note": "alone in DB",
+  "name": "ARABIC LETTER YEH BARREE"
+ },
+ {
+  "char": "͵",
+  "bytes": "CD B5",
+  "group": "sibling",
+  "note": "shares CD",
+  "name": "GREEK LOWER NUMERAL SIGN"
+ },
+ {
+  "char": "Ͷ",
+  "bytes": "CD B6",
+  "group": "sibling",
+  "note": "shares CD",
+  "name": "GREEK CAPITAL LETTER PAMPHYLIAN DIGAMMA"
+ },
+ {
+  "char": "Ͱ",
+  "bytes": "CD B0",
+  "group": "sibling",
+  "note": "shares CD",
+  "name": "GREEK CAPITAL LETTER HETA"
+ },
+ {
+  "char": "Ϳ",
+  "bytes": "CD BF",
+  "group": "sibling",
+  "note": "shares CD",
+  "name": "GREEK CAPITAL LETTER YOT"
+ },
+ {
+  "char": "Э",
+  "bytes": "D0 AD",
+  "group": "sibling",
+  "note": "shares D0",
+  "name": "CYRILLIC CAPITAL LETTER E"
+ },
+ {
+  "char": "О",
+  "bytes": "D0 9E",
+  "group": "sibling",
+  "note": "shares D0",
+  "name": "CYRILLIC CAPITAL LETTER O"
+ },
+ {
+  "char": "д",
+  "bytes": "D0 B4",
+  "group": "sibling",
+  "note": "shares D0",
+  "name": "CYRILLIC SMALL LETTER DE"
+ },
+ {
+  "char": "Ј",
+  "bytes": "D0 88",
+  "group": "sibling",
+  "note": "shares D0",
+  "name": "CYRILLIC CAPITAL LETTER JE"
+ },
+ {
+  "char": "ד",
+  "bytes": "D7 93",
+  "group": "sibling",
+  "note": "shares D7",
+  "name": "HEBREW LETTER DALET"
+ },
+ {
+  "char": "ל",
+  "bytes": "D7 9C",
+  "group": "sibling",
+  "note": "shares D7",
+  "name": "HEBREW LETTER LAMED"
+ },
+ {
+  "char": "כ",
+  "bytes": "D7 9B",
+  "group": "sibling",
+  "note": "shares D7",
+  "name": "HEBREW LETTER KAF"
+ },
+ {
+  "char": "ך",
+  "bytes": "D7 9A",
+  "group": "sibling",
+  "note": "shares D7",
+  "name": "HEBREW LETTER FINAL KAF"
+ },
+ {
+  "char": "ԃ",
+  "bytes": "D4 83",
+  "group": "sibling",
+  "note": "shares D4",
+  "name": "CYRILLIC SMALL LETTER KOMI DJE"
+ },
+ {
+  "char": "ԑ",
+  "bytes": "D4 91",
+  "group": "sibling",
+  "note": "shares D4",
+  "name": "CYRILLIC SMALL LETTER REVERSED ZE"
+ },
+ {
+  "char": "Ԗ",
+  "bytes": "D4 96",
+  "group": "sibling",
+  "note": "shares D4",
+  "name": "CYRILLIC CAPITAL LETTER RHA"
+ },
+ {
+  "char": "Ԝ",
+  "bytes": "D4 9C",
+  "group": "sibling",
+  "note": "shares D4",
+  "name": "CYRILLIC CAPITAL LETTER WE"
+ },
+ {
+  "char": "ߞ",
+  "bytes": "DF 9E",
+  "group": "sibling",
+  "note": "shares DF",
+  "name": "NKO LETTER KA"
+ },
+ {
+  "char": "ߧ",
+  "bytes": "DF A7",
+  "group": "sibling",
+  "note": "shares DF",
+  "name": "NKO LETTER NYA WOLOSO"
+ },
+ {
+  "char": "߂",
+  "bytes": "DF 82",
+  "group": "sibling",
+  "note": "shares DF",
+  "name": "NKO DIGIT TWO"
+ },
+ {
+  "char": "߆",
+  "bytes": "DF 86",
+  "group": "sibling",
+  "note": "shares DF",
+  "name": "NKO DIGIT SIX"
+ },
+ {
+  "char": "հ",
+  "bytes": "D5 B0",
+  "group": "sibling",
+  "note": "shares D5",
+  "name": "ARMENIAN SMALL LETTER HO"
+ },
+ {
+  "char": "Ղ",
+  "bytes": "D5 82",
+  "group": "sibling",
+  "note": "shares D5",
+  "name": "ARMENIAN CAPITAL LETTER GHAD"
+ },
+ {
+  "char": "Ք",
+  "bytes": "D5 94",
+  "group": "sibling",
+  "note": "shares D5",
+  "name": "ARMENIAN CAPITAL LETTER KEH"
+ },
+ {
+  "char": "Ս",
+  "bytes": "D5 8D",
+  "group": "sibling",
+  "note": "shares D5",
+  "name": "ARMENIAN CAPITAL LETTER SEH"
+ },
+ {
+  "char": "ݽ",
+  "bytes": "DD BD",
+  "group": "sibling",
+  "note": "shares DD",
+  "name": "ARABIC LETTER SEEN WITH EXTENDED ARABIC-INDIC DIGIT FOUR ABOVE"
+ },
+ {
+  "char": "ݲ",
+  "bytes": "DD B2",
+  "group": "sibling",
+  "note": "shares DD",
+  "name": "ARABIC LETTER HAH WITH SMALL ARABIC LETTER TAH ABOVE"
+ },
+ {
+  "char": "ݹ",
+  "bytes": "DD B9",
+  "group": "sibling",
+  "note": "shares DD",
+  "name": "ARABIC LETTER WAW WITH EXTENDED ARABIC-INDIC DIGIT THREE ABOVE"
+ },
+ {
+  "char": "ݴ",
+  "bytes": "DD B4",
+  "group": "sibling",
+  "note": "shares DD",
+  "name": "ARABIC LETTER ALEF WITH EXTENDED ARABIC-INDIC DIGIT THREE ABOVE"
+ },
+ {
+  "char": "ӑ",
+  "bytes": "D3 91",
+  "group": "sibling",
+  "note": "shares D3",
+  "name": "CYRILLIC SMALL LETTER A WITH BREVE"
+ },
+ {
+  "char": "Ӽ",
+  "bytes": "D3 BC",
+  "group": "sibling",
+  "note": "shares D3",
+  "name": "CYRILLIC CAPITAL LETTER HA WITH HOOK"
+ },
+ {
+  "char": "ӭ",
+  "bytes": "D3 AD",
+  "group": "sibling",
+  "note": "shares D3",
+  "name": "CYRILLIC SMALL LETTER E WITH DIAERESIS"
+ },
+ {
+  "char": "Ӛ",
+  "bytes": "D3 9A",
+  "group": "sibling",
+  "note": "shares D3",
+  "name": "CYRILLIC CAPITAL LETTER SCHWA WITH DIAERESIS"
+ },
+ {
+  "char": "ʯ",
+  "bytes": "CA AF",
+  "group": "sibling",
+  "note": "shares CA",
+  "name": "LATIN SMALL LETTER TURNED H WITH FISHHOOK AND TAIL"
+ },
+ {
+  "char": "ʝ",
+  "bytes": "CA 9D",
+  "group": "sibling",
+  "note": "shares CA",
+  "name": "LATIN SMALL LETTER J WITH CROSSED-TAIL"
+ },
+ {
+  "char": "ʶ",
+  "bytes": "CA B6",
+  "group": "sibling",
+  "note": "shares CA",
+  "name": "MODIFIER LETTER SMALL CAPITAL INVERTED R"
+ },
+ {
+  "char": "ʞ",
+  "bytes": "CA 9E",
+  "group": "sibling",
+  "note": "shares CA",
+  "name": "LATIN SMALL LETTER TURNED K"
+ },
+ {
+  "char": "΄",
+  "bytes": "CE 84",
+  "group": "sibling",
+  "note": "shares CE",
+  "name": "GREEK TONOS"
+ },
+ {
+  "char": "΅",
+  "bytes": "CE 85",
+  "group": "sibling",
+  "note": "shares CE",
+  "name": "GREEK DIALYTIKA TONOS"
+ },
+ {
+  "char": "Ϋ",
+  "bytes": "CE AB",
+  "group": "sibling",
+  "note": "shares CE",
+  "name": "GREEK CAPITAL LETTER UPSILON WITH DIALYTIKA"
+ },
+ {
+  "char": "Ϊ",
+  "bytes": "CE AA",
+  "group": "sibling",
+  "note": "shares CE",
+  "name": "GREEK CAPITAL LETTER IOTA WITH DIALYTIKA"
+ },
+ {
+  "char": "ݼ",
+  "bytes": "DD BC",
+  "group": "echo",
+  "note": "last byte BC only",
+  "name": "ARABIC LETTER HAH WITH EXTENDED ARABIC-INDIC DIGIT FOUR BELOW"
+ },
+ {
+  "char": "ټ",
+  "bytes": "D9 BC",
+  "group": "echo",
+  "note": "last byte BC only",
+  "name": "ARABIC LETTER TEH WITH RING"
+ },
+ {
+  "char": "և",
+  "bytes": "D6 87",
+  "group": "echo",
+  "note": "last byte 87 only",
+  "name": "ARMENIAN SMALL LIGATURE ECH YIWN"
+ },
+ {
+  "char": "Ї",
+  "bytes": "D0 87",
+  "group": "echo",
+  "note": "last byte 87 only",
+  "name": "CYRILLIC CAPITAL LETTER YI"
+ },
+ {
+  "char": "ۻ",
+  "bytes": "DB BB",
+  "group": "echo",
+  "note": "last byte BB only",
+  "name": "ARABIC LETTER DAD WITH DOT BELOW"
+ },
+ {
+  "char": "ѻ",
+  "bytes": "D1 BB",
+  "group": "echo",
+  "note": "last byte BB only",
+  "name": "CYRILLIC SMALL LETTER ROUND OMEGA"
+ },
+ {
+  "char": "ز",
+  "bytes": "D8 B2",
+  "group": "echo",
+  "note": "last byte B2 only",
+  "name": "ARABIC LETTER ZAIN"
+ },
+ {
+  "char": "в",
+  "bytes": "D0 B2",
+  "group": "echo",
+  "note": "last byte B2 only",
+  "name": "CYRILLIC SMALL LETTER VE"
+ },
+ {
+  "char": "ۮ",
+  "bytes": "DB AE",
+  "group": "echo",
+  "note": "last byte AE only",
+  "name": "ARABIC LETTER DAL WITH INVERTED V"
+ },
+ {
+  "char": "ݮ",
+  "bytes": "DD AE",
+  "group": "echo",
+  "note": "last byte AE only",
+  "name": "ARABIC LETTER HAH WITH SMALL ARABIC LETTER TAH BELOW"
+ },
+ {
+  "char": "ڶ",
+  "bytes": "DA B6",
+  "group": "echo",
+  "note": "last byte B6 only",
+  "name": "ARABIC LETTER LAM WITH DOT ABOVE"
+ },
+ {
+  "char": "߶",
+  "bytes": "DF B6",
+  "group": "echo",
+  "note": "last byte B6 only",
+  "name": "NKO SYMBOL OO DENNEN"
+ },
+ {
+  "char": "ң",
+  "bytes": "D2 A3",
+  "group": "echo",
+  "note": "last byte A3 only",
+  "name": "CYRILLIC SMALL LETTER EN WITH DESCENDER"
+ },
+ {
+  "char": "ڣ",
+  "bytes": "DA A3",
+  "group": "echo",
+  "note": "last byte A3 only",
+  "name": "ARABIC LETTER FEH WITH DOT BELOW"
+ },
+ {
+  "char": "Җ",
+  "bytes": "D2 96",
+  "group": "echo",
+  "note": "last byte 96 only",
+  "name": "CYRILLIC CAPITAL LETTER ZHE WITH DESCENDER"
+ },
+ {
+  "char": "ߖ",
+  "bytes": "DF 96",
+  "group": "echo",
+  "note": "last byte 96 only",
+  "name": "NKO LETTER JA"
+ },
+ {
+  "char": "ۑ",
+  "bytes": "DB 91",
+  "group": "echo",
+  "note": "last byte 91 only",
+  "name": "ARABIC LETTER YEH WITH THREE DOTS BELOW"
+ },
+ {
+  "char": "Б",
+  "bytes": "D0 91",
+  "group": "echo",
+  "note": "last byte 91 only",
+  "name": "CYRILLIC CAPITAL LETTER BE"
+ },
+ {
+  "char": "ފ",
+  "bytes": "DE 8A",
+  "group": "echo",
+  "note": "last byte 8A only",
+  "name": "THAANA LETTER FAAFU"
+ },
+ {
+  "char": "ӊ",
+  "bytes": "D3 8A",
+  "group": "echo",
+  "note": "last byte 8A only",
+  "name": "CYRILLIC SMALL LETTER EN WITH TAIL"
+ },
+ {
+  "char": "ֈ",
+  "bytes": "D6 88",
+  "group": "echo",
+  "note": "last byte 88 only",
+  "name": "ARMENIAN SMALL LETTER YI WITH STROKE"
+ },
+ {
+  "char": "Ո",
+  "bytes": "D5 88",
+  "group": "echo",
+  "note": "last byte 88 only",
+  "name": "ARMENIAN CAPITAL LETTER VO"
+ },
+ {
+  "char": "ޜ",
+  "bytes": "DE 9C",
+  "group": "echo",
+  "note": "last byte 9C only",
+  "name": "THAANA LETTER ZAA"
+ },
+ {
+  "char": "Ӝ",
+  "bytes": "D3 9C",
+  "group": "echo",
+  "note": "last byte 9C only",
+  "name": "CYRILLIC CAPITAL LETTER ZHE WITH DIAERESIS"
+ },
+ {
+  "char": "ҝ",
+  "bytes": "D2 9D",
+  "group": "echo",
+  "note": "last byte 9D only",
+  "name": "CYRILLIC SMALL LETTER KA WITH VERTICAL STROKE"
+ },
+ {
+  "char": "ڝ",
+  "bytes": "DA 9D",
+  "group": "echo",
+  "note": "last byte 9D only",
+  "name": "ARABIC LETTER SAD WITH TWO DOTS BELOW"
+ },
+ {
+  "char": "۳",
+  "bytes": "DB B3",
+  "group": "echo",
+  "note": "last byte B3 only",
+  "name": "EXTENDED ARABIC-INDIC DIGIT THREE"
+ },
+ {
+  "char": "г",
+  "bytes": "D0 B3",
+  "group": "echo",
+  "note": "last byte B3 only",
+  "name": "CYRILLIC SMALL LETTER GHE"
+ },
+ {
+  "char": "Я",
+  "bytes": "D0 AF",
+  "group": "echo",
+  "note": "last byte AF only",
+  "name": "CYRILLIC CAPITAL LETTER YA"
+ },
+ {
+  "char": "ܯ",
+  "bytes": "DC AF",
+  "group": "echo",
+  "note": "last byte AF only",
+  "name": "SYRIAC LETTER PERSIAN DHALATH"
+ },
+ {
+  "char": "ו",
+  "bytes": "D7 95",
+  "group": "echo",
+  "note": "last byte 95 only",
+  "name": "HEBREW LETTER VAV"
+ },
+ {
+  "char": "ߕ",
+  "bytes": "DF 95",
+  "group": "echo",
+  "note": "last byte 95 only",
+  "name": "NKO LETTER TA"
+ },
+ {
+  "char": "ϔ",
+  "bytes": "CF 94",
+  "group": "echo",
+  "note": "last byte 94 only",
+  "name": "GREEK UPSILON WITH DIAERESIS AND HOOK SYMBOL"
+ },
+ {
+  "char": "є",
+  "bytes": "D1 94",
+  "group": "echo",
+  "note": "last byte 94 only",
+  "name": "CYRILLIC SMALL LETTER UKRAINIAN IE"
+ },
+ {
+  "char": "ӥ",
+  "bytes": "D3 A5",
+  "group": "echo",
+  "note": "last byte A5 only",
+  "name": "CYRILLIC SMALL LETTER I WITH DIAERESIS"
+ },
+ {
+  "char": "ڥ",
+  "bytes": "DA A5",
+  "group": "echo",
+  "note": "last byte A5 only",
+  "name": "ARABIC LETTER FEH WITH THREE DOTS BELOW"
+ },
+ {
+  "char": "މ",
+  "bytes": "DE 89",
+  "group": "echo",
+  "note": "last byte 89 only",
+  "name": "THAANA LETTER MEEMU"
+ },
+ {
+  "char": "ى",
+  "bytes": "D9 89",
+  "group": "echo",
+  "note": "last byte 89 only",
+  "name": "ARABIC LETTER ALEF MAKSURA"
+ },
+ {
+  "char": "ڭ",
+  "bytes": "DA AD",
+  "group": "echo",
+  "note": "last byte AD only",
+  "name": "ARABIC LETTER NG"
+ },
+ {
+  "char": "ܭ",
+  "bytes": "DC AD",
+  "group": "echo",
+  "note": "last byte AD only",
+  "name": "SYRIAC LETTER PERSIAN BHETH"
+ },
+ {
+  "char": "ޅ",
+  "bytes": "DE 85",
+  "group": "echo",
+  "note": "last byte 85 only",
+  "name": "THAANA LETTER LHAVIYANI"
+ },
+ {
+  "char": "ۅ",
+  "bytes": "DB 85",
+  "group": "echo",
+  "note": "last byte 85 only",
+  "name": "ARABIC LETTER KIRGHIZ OE"
+ },
+ {
+  "char": "ع",
+  "bytes": "D8 B9",
+  "group": "echo",
+  "note": "last byte B9 only",
+  "name": "ARABIC LETTER AIN"
+ },
+ {
+  "char": "ڹ",
+  "bytes": "DA B9",
+  "group": "echo",
+  "note": "last byte B9 only",
+  "name": "ARABIC LETTER NOON WITH DOT BELOW"
+ },
+ {
+  "char": "Ԃ",
+  "bytes": "D4 82",
+  "group": "echo",
+  "note": "last byte 82 only",
+  "name": "CYRILLIC CAPITAL LETTER KOMI DJE"
+ },
+ {
+  "char": "ڂ",
+  "bytes": "DA 82",
+  "group": "echo",
+  "note": "last byte 82 only",
+  "name": "ARABIC LETTER HAH WITH TWO DOTS VERTICAL ABOVE"
+ },
+ {
+  "char": "ތ",
+  "bytes": "DE 8C",
+  "group": "echo",
+  "note": "last byte 8C only",
+  "name": "THAANA LETTER THAA"
+ },
+ {
+  "char": "Ռ",
+  "bytes": "D5 8C",
+  "group": "echo",
+  "note": "last byte 8C only",
+  "name": "ARMENIAN CAPITAL LETTER RA"
+ },
+ {
+  "char": "ش",
+  "bytes": "D8 B4",
+  "group": "echo",
+  "note": "last byte B4 only",
+  "name": "ARABIC LETTER SHEEN"
+ },
+ {
+  "char": "Ҵ",
+  "bytes": "D2 B4",
+  "group": "echo",
+  "note": "last byte B4 only",
+  "name": "CYRILLIC CAPITAL LIGATURE TE TSE"
+ },
+ {
+  "char": "Տ",
+  "bytes": "D5 8F",
+  "group": "echo",
+  "note": "last byte 8F only",
+  "name": "ARMENIAN CAPITAL LETTER TIWN"
+ },
+ {
+  "char": "Џ",
+  "bytes": "D0 8F",
+  "group": "echo",
+  "note": "last byte 8F only",
+  "name": "CYRILLIC CAPITAL LETTER DZHE"
+ },
+ {
+  "char": "ڙ",
+  "bytes": "DA 99",
+  "group": "echo",
+  "note": "last byte 99 only",
+  "name": "ARABIC LETTER REH WITH FOUR DOTS ABOVE"
+ },
+ {
+  "char": "љ",
+  "bytes": "D1 99",
+  "group": "echo",
+  "note": "last byte 99 only",
+  "name": "CYRILLIC SMALL LETTER LJE"
+ },
+ {
+  "char": "ɋ",
+  "bytes": "C9 8B",
+  "group": "echo",
+  "note": "last byte 8B only",
+  "name": "LATIN SMALL LETTER Q WITH HOOK TAIL"
+ },
+ {
+  "char": "ҋ",
+  "bytes": "D2 8B",
+  "group": "echo",
+  "note": "last byte 8B only",
+  "name": "CYRILLIC SMALL LETTER SHORT I WITH TAIL"
+ },
+ {
+  "char": "Ϡ",
+  "bytes": "CF A0",
+  "group": "echo",
+  "note": "last byte A0 only",
+  "name": "GREEK LETTER SAMPI"
+ },
+ {
+  "char": "ޠ",
+  "bytes": "DE A0",
+  "group": "echo",
+  "note": "last byte A0 only",
+  "name": "THAANA LETTER TO"
+ },
+ {
+  "char": "Ϭ",
+  "bytes": "CF AC",
+  "group": "echo",
+  "note": "last byte AC only",
+  "name": "COPTIC CAPITAL LETTER SHIMA"
+ },
+ {
+  "char": "Ѭ",
+  "bytes": "D1 AC",
+  "group": "echo",
+  "note": "last byte AC only",
+  "name": "CYRILLIC CAPITAL LETTER IOTIFIED BIG YUS"
+ },
+ {
+  "char": "ك",
+  "bytes": "D9 83",
+  "group": "echo",
+  "note": "last byte 83 only",
+  "name": "ARABIC LETTER KAF"
+ }
+]

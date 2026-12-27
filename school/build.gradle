@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.thepit.zeddycompanion'
+    compileSdk 36
+    sourceSets { main { assets.srcDir('../docs/ThirdParty') } }
+    defaultConfig {
+        applicationId 'com.thepit.zeddybase.standalone.school'
+        testInstrumentationRunner 'com.thepit.zeddycompanion.StandaloneSmoke'
+        minSdk 26
+        targetSdk 34
+        versionCode Integer.parseInt(project.findProperty('zeddyVersionCode') ?: '12')
+        versionName (project.findProperty('zeddyVersionName') ?: '0.2.1')
+    }
+}

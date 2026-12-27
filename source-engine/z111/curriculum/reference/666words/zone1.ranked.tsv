@@ -1,0 +1,666 @@
+1	the	1706	the:None
+1	oven	1032	oven:None
+1	hood	1023	hood:None
+1	heat	1014	heat:None,heater:er
+1	touch	1004	touch:None
+1	mark	1003	mark:None,marks:s
+1	coal	1003	coal:None
+1	bright	1002	bright:None
+1	food	1001	food:None
+1	check	1001	check:None,checks:s
+1	need	1001	need:None
+1	anyway	1001	anyway:None
+1	cigarette	1000	
+1	shard	1000	
+1	sulfur	1000	
+1	scrap	1000	
+1	hem	1000	
+1	socket	1000	
+1	bald	1000	
+1	brown	1000	
+1	human	1000	
+1	century	1000	
+1	lift	1000	
+1	choose	1000	
+1	someone	1000	
+1	neither	1000	
+1	wherever	1000	
+1	crouch	1000	
+1	fix	1000	
+1	cost	1000	
+1	broad	1000	
+1	stoic	1000	
+1	irish	1000	
+1	log	1000	
+1	gore	1000	
+1	balance	1000	
+1	information	1000	
+1	a	595	a:None
+1	in	369	in:None
+1	is	328	is:None
+1	of	303	of:None
+1	his	273	his:None
+1	pit	270	pit:None
+1	and	228	and:None
+1	he	206	he:None
+1	will	176	will:None
+1	zed	149	zed:None
+1	demon	145	demon:None,demons:s
+1	sin	134	sin:None,sinner:er
+1	boss	130	boss:None
+1	no	123	no:None
+1	cell	111	cell:None,cells:s
+1	hell	102	hell:None
+1	cold	101	cold:None,coldest:est
+1	on	100	on:None
+1	dark	94	dark:None
+1	from	91	from:None
+1	to	86	to:None
+1	one	85	one:None
+1	ledger	84	ledger:None
+1	blood	79	blood:None,bloody:y
+1	bone	75	bone:None,bones:s
+1	mask	72	mask:None
+1	him	71	him:None
+1	robe	69	robe:None
+1	wall	69	wall:None,walls:s
+1	for	69	for:None
+1	dead	68	dead:None
+1	scream	66	scream:None,screaming:ing,screams:s
+1	has	64	has:None
+1	burn	63	burn:None,burning:ing,burns:s
+1	sinner	62	sinners:s
+1	with	61	with:None
+1	an	60	an:None
+1	black	57	black:None
+1	fill	53	fill:None,fills:s
+1	zone	52	zone:None,zones:s
+1	each	44	each:None
+1	hot	43	hot:None,hotter:er
+1	every	41	every:None
+1	old	39	old:None
+1	at	39	at:None
+1	guard	38	guard:None,guards:s
+1	floor	38	floor:None
+1	cage	37	cage:None,cages:s
+1	lie	37	lie:None,lies:s
+1	fall	35	fall:None,falls:s
+1	face	35	face:None
+1	eye	35	eye:None,eyes:s
+1	chain	34	chain:None,chained:ed,chains:s
+1	cannot	34	cannot:None
+1	never	34	never:None
+1	open	33	open:None,opened:ed,opens:s
+1	skin	32	skin:None
+1	out	31	out:None,outer:er
+1	red	30	red:None
+1	not	30	not:None
+1	long	30	long:None
+1	into	30	into:None
+1	hand	29	hand:None,hands:s
+1	it	28	it:None
+1	run	28	run:None,runs:s
+1	pain	27	pain:None
+1	hide	27	hide:None,hides:s
+1	smoke	26	smoke:None,smoked:ed
+1	only	26	only:None
+1	yard	25	yard:None
+1	come	25	come:None,comes:s
+1	name	25	name:None,names:s
+1	but	24	but:None
+1	cut	24	cut:None,cuts:s
+1	key	24	key:None,keys:s
+1	hang	24	hang:None,hangs:s
+1	through	24	through:None
+1	can	23	can:None
+1	beast	23	beast:None,beasts:s
+1	must	23	must:None
+1	down	23	down:None
+1	break	23	break:None,breaks:s
+1	hold	22	hold:None,holds:s
+1	freeze	22	freeze:None,freezer:er
+1	water	22	water:None
+1	line	22	line:None,lined:ed
+1	under	21	under:None
+1	crack	20	crack:None,cracked:ed,cracks:s
+1	walk	20	walk:None,walked:ed,walks:s
+1	carry	20	carried:ed,carries:s,carry:None
+1	who	20	who:None
+1	stone	20	stone:None,stones:s
+1	sit	20	sit:None,sits:s
+1	knife	20	knife:None
+1	that	19	that:None
+1	live	19	live:None,lived:ed,liver:er,lives:s
+1	end	19	end:None,ends:s
+1	are	19	are:None
+1	foot	19	foot:None
+1	wears	19	wears:None
+1	rat	19	rat:None,rats:s
+1	shake	18	shake:None,shakes:s
+1	covers	18	covers:None
+1	grave	18	grave:None,graves:s
+1	worm	18	worm:None,worms:s
+1	full	18	full:None
+1	iron	18	iron:None
+1	over	18	over:None
+1	oil	18	oil:None
+1	fire	18	fire:None
+1	grow	17	grow:None,grows:s
+1	body	17	body:None
+1	smell	17	smell:None,smells:s
+1	like	17	like:None
+1	stand	16	stand:None,stands:s
+1	eat	16	eat:None,eats:s
+1	rack	16	rack:None
+1	now	16	now:None
+1	deep	16	deep:None,deeper:er,deepest:est
+1	drink	16	drink:None,drinks:s
+1	begin	15	begin:None,begins:s
+1	rise	15	rise:None,rises:s
+1	drip	15	drip:None,dripping:ing,drips:s
+1	gold	15	gold:None
+1	goes	15	goes:None
+1	rot	15	rot:None
+1	neck	15	neck:None
+1	back	15	back:None
+1	loud	15	loud:None,louder:er
+1	small	15	small:None
+1	stop	14	stop:None,stopped:ed,stops:s
+1	arm	14	arm:None
+1	wait	14	wait:None,waits:s
+1	crawl	14	crawl:None,crawls:s
+1	show	14	show:None,shows:s
+1	do	14	do:None
+1	too	14	too:None
+1	turn	14	turn:None,turned:ed,turns:s
+1	light	14	light:None,lights:s
+1	whip	13	whip:None,whips:s
+1	hound	13	hound:None,hounds:s
+1	keep	13	keep:None,keeps:s
+1	night	13	night:None
+1	ice	13	ice:None
+1	because	13	because:None
+1	harm	13	harm:None
+1	beg	13	beg:None,begs:s
+1	was	13	was:None
+1	wake	12	wake:None,wakes:s
+1	death	12	death:None
+1	pray	12	pray:None,prayed:ed,prayer:er,prays:s
+1	cry	12	cries:s,cry:None
+1	than	12	than:None
+1	white	12	white:None
+1	bell	12	bell:None,bells:s
+1	much	12	much:None
+1	first	12	first:None
+1	all	12	all:None
+1	lists	12	lists:None
+1	nobody	12	nobody:None
+1	man	11	man:None
+1	mean	11	mean:None,meaning:ing,means:s
+1	lock	11	lock:None,locked:ed,locks:s,unlock:un
+1	inside	11	inside:None
+1	sleep	11	sleep:None,sleeps:s
+1	path	11	path:None
+1	what	11	what:None
+1	laugh	11	laugh:None,laughed:ed,laughs:s
+1	strong	11	strong:None
+1	meat	11	meat:None
+1	wet	11	wet:None
+1	blow	11	blow:None,blows:s
+1	pot	11	pot:None,pots:s
+1	by	11	by:None
+1	hurt	11	hurt:None
+1	damned	11	damned:None
+1	mud	11	mud:None
+1	them	11	them:None
+1	these	10	these:None
+1	rust	10	rust:None,rusty:y
+1	until	10	until:None
+1	make	10	make:None,makes:s
+1	bodies	10	bodies:None
+1	hear	10	hear:None
+1	gate	10	gate:None
+1	thick	10	thick:None
+1	know	10	know:None,knows:s
+1	watch	10	watch:None,watches:s
+1	behind	10	behind:None
+1	pierce	10	pierce:None
+1	before	10	before:None
+1	flame	10	flame:None,flames:s
+1	tongue	10	tongue:None
+1	lamp	10	lamp:None
+1	fear	10	fear:None
+1	heavy	10	heavy:None
+1	pull	9	pull:None,pulled:ed,pulls:s
+1	tall	9	tall:None
+1	leave	9	leave:None,leaves:s
+1	own	9	own:None,owner:er
+1	new	9	new:None
+1	dry	9	dry:None
+1	beat	9	beat:None,beats:s
+1	heart	9	heart:None
+1	when	9	when:None
+1	tower	9	tower:None
+1	lead	9	lead:None,leads:s
+1	here	9	here:None
+1	dawn	9	dawn:None
+1	flesh	9	flesh:None
+1	prison	9	prison:None
+1	weep	9	weep:None,weeps:s
+1	answer	9	answer:None
+1	year	9	year:None
+1	move	9	move:None,moves:s
+1	head	9	head:None
+1	up	9	up:None
+1	have	8	have:None
+1	nail	8	nail:None
+1	leg	8	leg:None,legs:s
+1	last	8	last:None,lasts:s
+1	word	8	word:None,words:s
+1	say	8	say:None,says:s
+1	day	8	day:None,days:s
+1	jar	8	jar:None
+1	bridge	8	bridge:None,bridges:s
+1	sharp	8	sharp:None
+1	tomb	8	tomb:None
+1	people	8	people:None
+1	cloud	8	cloud:None
+1	torment	8	torment:None
+1	sound	8	sound:None,sounds:s
+1	pay	8	pay:None,pays:s
+1	xavi	8	xavi:None,xavier:er
+1	share	8	share:None,shares:s
+1	mouth	8	mouth:None
+1	nothing	8	nothing:None
+1	door	8	door:None
+1	cruel	8	cruel:None
+1	i	8	i:None
+1	thorn	8	thorn:None,thorns:s
+1	cloak	8	cloak:None
+1	below	8	below:None
+1	alone	8	alone:None
+1	away	7	away:None
+1	kitchen	7	kitchen:None
+1	skull	7	skull:None,skulls:s
+1	as	7	as:None
+1	take	7	take:None,takes:s
+1	life	7	life:None
+1	see	7	see:None,sees:s
+1	howl	7	howl:None,howls:s
+1	kneel	7	kneel:None,kneels:s
+1	dust	7	dust:None
+1	you	7	you:None
+1	help	7	help:None
+1	more	7	more:None
+1	sinks	7	sinks:None
+1	boil	7	boil:None,boiling:ing,boils:s
+1	road	7	road:None
+1	chest	7	chest:None
+1	themselves	7	themselves:None
+1	there	7	there:None
+1	fog	7	fog:None
+1	soul	7	soul:None,souls:s
+1	let	7	let:None,lets:s
+1	freezer	7	freezers:s
+1	thing	7	thing:None
+1	grip	7	grip:None,grips:s
+1	hate	7	hate:None
+1	low	7	low:None,lower:er,lowest:est
+1	written	7	written:None
+1	ash	7	ash:None
+1	tries	7	tries:None
+1	circle	6	circle:None,circles:s
+1	outline	6	outline:None
+1	serve	6	serve:None,served:ed,serves:s
+1	drag	6	drag:None,drags:s
+1	west	6	west:None
+1	none	6	none:None
+1	bite	6	bite:None,bites:s
+1	knee	6	knee:None,knees:s
+1	off	6	off:None
+1	rage	6	rage:None,rages:s
+1	different	6	different:None
+1	queue	6	queue:None
+1	tell	6	tell:None,tells:s
+1	ask	6	ask:None,asked:ed,asks:s
+1	past	6	past:None
+1	die	6	die:None,dies:s
+1	so	6	so:None
+1	place	6	place:None
+1	tears	6	tears:None
+1	belly	6	belly:None
+1	yes	6	yes:None
+1	kick	6	kick:None,kicks:s
+1	east	6	east:None
+1	wine	6	wine:None
+1	book	6	book:None
+1	drank	6	drank:None
+1	wear	6	wear:None
+1	mind	6	mind:None
+1	wind	6	wind:None
+1	throat	6	throat:None
+1	dots	6	dots:None
+1	s	6	s:None
+1	reach	6	reach:None,reaches:s
+1	shine	6	shine:None,shines:s
+1	does	6	does:None
+1	fever	6	fever:None
+1	hammer	6	hammer:None
+1	wail	6	wail:None,wails:s
+1	weak	6	weak:None
+1	bad	6	bad:None
+1	broken	6	broken:None
+1	its	6	its:None
+1	yellow	6	yellow:None
+1	slow	6	slow:None,slowly:ly
+1	add	6	add:None
+1	golden	6	golden:None
+1	kin	6	kin:None
+1	air	6	air:None
+1	home	6	home:None
+1	dread	5	dread:None,dreads:s
+1	nose	5	nose:None
+1	close	5	close:None,closes:s
+1	climb	5	climb:None,climbed:ed,climbs:s
+1	ring	5	ring:None
+1	gnaws	5	gnaws:None
+1	rip	5	rip:None,rips:s
+1	quiet	5	quiet:None
+1	kind	5	kind:None
+1	easy	5	easy:None,uneasy:un
+1	lick	5	lick:None,licks:s
+1	pick	5	pick:None,picks:s
+1	crow	5	crow:None,crows:s
+1	use	5	use:None,uses:s
+1	well	5	unwell:un,well:None
+1	insect	5	insect:None,insects:s
+1	bat	5	bat:None,bats:s
+1	hears	5	hears:None
+1	needle	5	needle:None
+1	where	5	where:None
+1	axe	5	axe:None
+1	sticks	5	sticks:None
+1	feels	5	feels:None
+1	bind	5	bind:None,binds:s
+1	leak	5	leak:None,leaks:s
+1	empty	5	empty:None
+1	ache	5	ache:None
+1	god	5	god:None
+1	twist	5	twist:None,twists:s
+1	sweat	5	sweat:None
+1	rule	5	rule:None,ruled:ed,rules:s
+1	stay	5	stay:None,stayed:ed,stays:s
+1	melt	5	melt:None,melts:s
+1	step	5	step:None,steps:s
+1	narrow	5	narrow:None
+1	clean	5	clean:None,unclean:un
+1	bolt	5	bolt:None
+1	pour	5	pour:None,pours:s
+1	law	5	law:None
+1	tight	5	tight:None
+1	knot	5	knot:None
+1	warm	5	warm:None
+1	pus	5	pus:None
+1	ghost	5	ghost:None,ghosts:s
+1	time	5	time:None
+1	rest	5	rest:None
+1	steam	5	steam:None
+1	roar	5	roar:None,roars:s
+1	mercy	5	mercy:None
+1	ever	5	ever:None
+1	hall	5	hall:None
+1	way	5	way:None,ways:s
+1	quick	5	quick:None
+1	acid	5	acid:None
+1	dig	5	dig:None,digs:s
+1	river	5	river:None
+1	around	5	around:None
+1	obey	5	obey:None
+1	dirt	5	dirt:None
+1	find	5	find:None,finds:s
+1	glow	5	glow:None,glows:s
+1	horn	5	horn:None
+1	edge	5	edge:None
+1	voice	5	voice:None
+1	truth	5	truth:None
+1	moon	5	moon:None
+1	died	5	died:None
+1	claw	5	claw:None
+1	cup	5	cup:None
+1	jaw	5	jaw:None
+1	dream	5	dream:None
+1	egg	5	egg:None
+1	ember	5	ember:None
+1	spear	5	spear:None
+1	greed	5	greed:None
+1	fourteen	5	
+1	two	5	
+1	twenty	5	
+1	car	5	
+1	truck	5	
+1	bus	5	
+1	boat	5	
+1	plane	5	
+1	vehicle	5	
+1	poke	4	poke:None,pokes:s
+1	cross	4	cross:None,crosses:s
+1	zealot	4	zealot:None
+1	bend	4	bend:None,bends:s
+1	waste	4	waste:None
+1	quest	4	quest:None
+1	yearn	4	yearn:None
+1	whole	4	whole:None
+1	zest	4	zest:None
+1	yelp	4	yelp:None
+1	talk	4	talk:None,talks:s
+1	moan	4	moan:None,moans:s
+1	give	4	give:None,gives:s
+1	nerve	4	nerve:None
+1	cough	4	cough:None,coughs:s
+1	brain	4	brain:None
+1	chew	4	chew:None,chews:s
+1	arrive	4	arrive:None,arrives:s
+1	spreads	4	spreads:None
+1	echo	4	echo:None
+1	yarn	4	yarn:None
+1	apart	4	apart:None
+1	finger	4	finger:None
+1	ogre	4	ogre:None
+1	escape	4	escape:None,escapes:s
+1	tree	4	tree:None,trees:s
+1	mad	4	mad:None
+1	void	4	void:None
+1	call	4	call:None,calls:s
+1	free	4	free:None,freely:ly
+1	zodiac	4	zodiac:None
+1	bucket	4	bucket:None
+1	torture	4	torture:None
+1	teach	4	teach:None,teacher:er
+1	lash	4	lash:None
+1	shame	4	shame:None
+1	ooze	4	ooze:None
+1	anger	4	anger:None
+1	toll	4	toll:None,tolls:s
+1	rope	4	rope:None
+1	monster	4	monster:None
+1	ugly	4	ugly:None
+1	push	4	push:None,pushes:s
+1	snake	4	snake:None
+1	carve	4	carve:None,carved:ed
+1	sky	4	sky:None
+1	quilt	4	quilt:None
+1	ocean	4	ocean:None
+1	soft	4	soft:None
+1	maggot	4	maggot:None,maggots:s
+1	uncle	4	uncle:None
+1	ink	4	ink:None
+1	heal	4	heal:None
+1	same	4	same:None
+1	put	4	put:None,puts:s
+1	queen	4	queen:None
+2	her	78058	her:None
+2	had	71793	had:None
+2	she	64505	she:None
+2	be	48528	be:None
+2	my	48192	my:None
+2	they	42565	they:None
+2	me	40894	me:None
+2	this	35665	this:None
+2	were	32470	were:None
+2	which	30737	which:None
+2	if	26893	if:None
+2	would	26067	would:None
+2	or	25632	or:None
+2	little	23897	little:None
+2	very	23463	very:None
+2	look	23336	look:None,looked:ed,looks:s
+2	then	22864	then:None
+2	we	22800	we:None
+2	their	21364	their:None
+2	could	21083	could:None
+2	your	20591	your:None
+2	about	16527	about:None
+2	some	16130	some:None
+2	did	15704	did:None
+2	how	14400	how:None
+2	great	13298	great:None
+2	good	12945	good:None
+2	go	12724	go:None
+2	am	12695	am:None
+2	again	12668	again:None
+2	after	12121	after:None
+2	other	11876	other:None
+2	such	11672	
+2	think	11653	think:None
+2	any	11505	any:None
+2	himself	11318	himself:None
+2	should	11151	should:None
+2	get	9520	get:None,gets:s
+2	us	9404	us:None
+2	young	9374	
+2	our	9365	our:None
+2	seem	9023	
+2	house	8932	house:None
+2	just	8749	just:None
+2	room	8596	room:None
+2	being	8583	
+2	might	8475	
+2	love	8397	
+2	without	8355	without:None
+2	may	7910	may:None
+2	want	7685	want:None,wants:s
+2	still	7635	still:None
+2	once	7446	once:None
+2	while	7375	while:None
+2	though	7364	
+2	friend	7326	
+2	even	7315	even:None
+2	another	7086	another:None
+2	quite	7061	
+2	going	6858	
+2	soon	6745	soon:None
+2	right	6719	right:None
+2	why	6713	why:None
+2	most	6682	most:None
+2	many	6569	many:None
+2	always	6462	always:None
+2	something	6410	
+2	return	6344	return:None
+2	woman	6249	woman:None
+2	work	6065	work:None,works:s
+2	mother	6060	mother:None
+2	father	5988	
+2	round	5746	round:None
+2	men	5675	men:None
+2	side	5634	side:None
+2	those	5609	those:None
+2	pass	5360	
+2	try	5340	
+2	moment	5167	
+2	yet	5154	
+2	speak	5141	speak:None,speaks:s
+2	morning	5127	
+2	herself	5058	
+2	poor	4935	poor:None
+2	part	4909	
+2	myself	4876	
+2	wish	4837	
+2	things	4750	things:None
+2	world	4742	world:None
+2	anything	4704	
+2	real	4656	
+2	hard	4625	hard:None
+2	sure	4624	
+2	half	4557	half:None
+2	set	4528	set:None
+2	wife	4450	
+2	enough	4336	enough:None
+2	far	4328	far:None
+2	follow	4304	
+2	hope	4280	hope:None
+2	toward	4265	toward:None
+2	sudden	4256	
+2	high	4244	high:None
+2	next	4229	next:None
+2	smile	4215	smile:None,smiles:s
+2	years	4139	years:None
+2	both	4130	
+2	present	4124	
+2	hour	4111	
+2	certain	4092	
+2	believe	4000	
+2	together	3964	
+2	against	3943	against:None
+2	few	3896	few:None
+2	between	3864	
+2	large	3851	
+2	read	3778	read:None,reads:s
+2	window	3693	window:None
+2	table	3692	table:None
+2	happy	3590	
+2	strange	3548	strange:None
+2	money	3547	
+2	course	3516	
+2	near	3494	near:None
+2	bed	3492	bed:None
+2	along	3440	along:None
+2	evening	3413	evening:None
+2	almost	3398	
+2	everything	3384	
+2	play	3375	
+2	appear	3348	
+2	happen	3339	
+2	street	3290	
+2	best	3254	
+2	form	3240	
+2	point	3233	
+2	short	3230	short:None
+2	among	3209	
+2	change	3190	
+2	understand	3184	
+2	please	3166	please:None
+2	feet	3158	feet:None
+2	remember	3119	remember:None
+2	however	3085	
+2	minute	3082	
+2	late	3059	
+2	dog	3037	dog:None
+2	often	3012	
+2	hair	2988	hair:None
+2	country	2980	
+2	big	2970	big:None
+2	prince	2968	
+2	dress	2947	
+2	used	2945	
+2	suppose	2939	
+2	taken	2931	
+2	less	2920	less:None
+2	general	2894	
+2	feel	2893	
+2	remain	2873	
+2	family	2871	
+2	true	2862	
+2	town	2853	
+2	also	2850	also:None
+2	matter	2838	
+2	known	2838	known:None,unknown:un

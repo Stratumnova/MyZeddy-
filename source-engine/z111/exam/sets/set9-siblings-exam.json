@@ -1,0 +1,236 @@
+{
+ "packet": "set9",
+ "note": "sealed: sibling commands addressed to Crow (never used in lessons), and 6 sibling commands never taught, addressed to Ogre (three letters given)",
+ "items": [
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, bi",
+   "answer": "te!"
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, be",
+   "answer": "g."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, bl",
+   "answer": "ow."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, bo",
+   "answer": "il."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, ch",
+   "answer": "ew."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, cl",
+   "answer": "aw!"
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, ca",
+   "answer": "ll."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, du",
+   "answer": "st."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, dr",
+   "answer": "ag."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, en",
+   "answer": "d."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, fe",
+   "answer": "el."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, fa",
+   "answer": "ll."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, gi",
+   "answer": "ve."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, gr",
+   "answer": "ip!"
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, ho",
+   "answer": "wl!"
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, he",
+   "answer": "lp!"
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, ha",
+   "answer": "ng."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, ke",
+   "answer": "ep."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, li",
+   "answer": "ck."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, la",
+   "answer": "sh!"
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, le",
+   "answer": "ad."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, me",
+   "answer": "lt."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, ma",
+   "answer": "rk."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, op",
+   "answer": "en."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, oo",
+   "answer": "ze."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, pu",
+   "answer": "ll."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, po",
+   "answer": "ke."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, ro",
+   "answer": "t."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, ri",
+   "answer": "se!"
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, re",
+   "answer": "st."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, st",
+   "answer": "op!"
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, sa",
+   "answer": "y."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, se",
+   "answer": "e."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, sh",
+   "answer": "ow."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, ta",
+   "answer": "ke."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, te",
+   "answer": "ll."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, tr",
+   "answer": "y."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, wi",
+   "answer": "sh."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, we",
+   "answer": "ep."
+  },
+  {
+   "subject": "cmd-sibling-new-name",
+   "prompt": "Crow, wo",
+   "answer": "rk."
+  },
+  {
+   "subject": "cmd-sibling-held-back",
+   "prompt": "Ogre, bin",
+   "answer": "d."
+  },
+  {
+   "subject": "cmd-sibling-held-back",
+   "prompt": "Ogre, gro",
+   "answer": "w."
+  },
+  {
+   "subject": "cmd-sibling-held-back",
+   "prompt": "Ogre, hol",
+   "answer": "d."
+  },
+  {
+   "subject": "cmd-sibling-held-back",
+   "prompt": "Ogre, pus",
+   "answer": "h!"
+  },
+  {
+   "subject": "cmd-sibling-held-back",
+   "prompt": "Ogre, roa",
+   "answer": "r!"
+  },
+  {
+   "subject": "cmd-sibling-held-back",
+   "prompt": "Ogre, sta",
+   "answer": "y."
+  }
+ ]
+}

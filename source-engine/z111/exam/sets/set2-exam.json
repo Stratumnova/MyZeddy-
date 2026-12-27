@@ -1,0 +1,176 @@
+{
+ "packet": "set2",
+ "note": "sealed: cousin/echo characters never taught, and pairs of set2 characters joined (never taught as pairs)",
+ "items": [
+  {
+   "subject": "family-never-taught",
+   "prompt": "ᛨ",
+   "answer": "ᛨ"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "찟",
+   "answer": "찟"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𒉀",
+   "answer": "𒉀"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𒔫",
+   "answer": "𒔫"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𒇖",
+   "answer": "𒇖"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𒁗",
+   "answer": "𒁗"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𑁯",
+   "answer": "𑁯"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𑌸",
+   "answer": "𑌸"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𑵱",
+   "answer": "𑵱"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𘫪",
+   "answer": "𘫪"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𘦨",
+   "answer": "𘦨"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𘠿",
+   "answer": "𘠿"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𘢵",
+   "answer": "𘢵"
+  },
+  {
+   "subject": "family-never-taught",
+   "prompt": "𝡅",
+   "answer": "𝡅"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𒐽↧",
+   "answer": "𒐽↧"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "−𒐽",
+   "answer": "−𒐽"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "⛵⍟",
+   "answer": "⛵⍟"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "−⧉",
+   "answer": "−⧉"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "℆⍟",
+   "answer": "℆⍟"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "䡶┈",
+   "answer": "䡶┈"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "🫢므",
+   "answer": "🫢므"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𒐽𒐲",
+   "answer": "𒐽𒐲"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "🫢⁼",
+   "answer": "🫢⁼"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "䡴𒌽",
+   "answer": "䡴𒌽"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𔒧琕",
+   "answer": "𔒧琕"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𐦙䡦",
+   "answer": "𐦙䡦"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "琲𑀆",
+   "answer": "琲𑀆"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "℆⨌",
+   "answer": "℆⨌"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "Ꙭ𒌟",
+   "answer": "Ꙭ𒌟"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "⦎ܖ",
+   "answer": "⦎ܖ"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "ꝏ▦",
+   "answer": "ꝏ▦"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𘱶𐂅",
+   "answer": "𘱶𐂅"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𐂯쭞",
+   "answer": "𐂯쭞"
+  },
+  {
+   "subject": "two-taught-joined",
+   "prompt": "𐂎𐦘",
+   "answer": "𐂎𐦘"
+  }
+ ]
+}
