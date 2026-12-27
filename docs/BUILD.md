@@ -8,3 +8,5 @@ Run gradle :pet:assembleRelease :school:assembleRelease :pet:lintRelease :school
 No training is part of packaging or fixture verification. Do not claim a learning benchmark from the arithmetic tests.
 
 Version 0.2.5 uses atomic non-replacing rename for governance, joint checkpoint, pre-Sleep and approval publication. Android ARM64 uses the Linux renameat2 operation without hard links. Failure refuses publication; the commit marker remains the only resume authority. The exact four-file migration is hash-bound and archives the previous workspace.
+
+Version 0.2.6 changes presentation and Android worker status only. The runtime payload and research engine remain unchanged.

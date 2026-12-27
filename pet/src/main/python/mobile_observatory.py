@@ -1,6 +1,6 @@
 """Analysis-only local scan. No lesson text, sealed exams, raw checkpoints, secrets or executable files."""
 from pathlib import Path
-import json,math,re,zipfile,tempfile,os,hashlib
+import json,math,re,zipfile,tempfile,os,hashlib,datetime
 MAX_BYTES=24*1024*1024
 def create(base,root,include_answers=False):
     import exchange as ex, numpy as np, release_journal as rj
@@ -14,6 +14,10 @@ def create(base,root,include_answers=False):
         cfg=ex.load(ed/'r12-run.json')
         if Path(cfg['run_dir'])!=run:raise ValueError('Run changed; review again.')
         timeline=ex.checkpoint_reports(root,cfg);snapshots=[];total=0
+        import mobile_control as mc
+        state=mc.completion_status(root,cfg,mc.status(root))
+        if state['at_set_boundary'] and not state['run_complete']:
+            raise ValueError('Final checkpoint exists but Sleep/exam publication is not yet verified and idle. Wait or recover the exam, then export again.')
         for record in reversed(timeline[-25:]):
             j=ex.load(run/f"joint-{record['step']:05d}.json")
             p=run/j['checkpoint']
@@ -41,7 +45,7 @@ def create(base,root,include_answers=False):
                 outs={x['target'] for x in rows if x['family'] in 'do'}
                 xray=dict(families=dict(Counter(x['family'] for x in rows)),positive=sum(x['weight']>0 for x in rows),negative=sum(x['weight']<0 for x in rows),
                     bytes=[dict(byte=i,question_count=qb[i],answer_count=ab[i],input_connected=i in ins,output_connected=i in outs) for i in range(256)],
-                    characters=[dict(character=c,unicode=f'U+{ord(c):04X}',utf8=c.encode().hex(),question_count=qc[c],answer_count=ac[c],input_bytes=[b for b in c.encode() if b in ins],output_bytes=[b for b in c.encode() if b in outs]) for c in sorted(qc.keys()|ac.keys())],
+                    characters=[xr.character_row(c,qc[c],ac[c],ins,outs) for c in sorted(qc.keys()|ac.keys())],
                     presented=len(items),eos_connected=256 in outs)
                 if record['step'] and record['step']%100==0:
                     from mobile_exam import read
@@ -67,7 +71,14 @@ def create(base,root,include_answers=False):
             page=xr.inspect(root,'xray-sleep',dict(offset=offset));events.extend(page['events'])
             if page['next_offset'] is None:break
         data['sleep']=dict(events=events,more=page['next_offset'] is not None,scope='trial events, not committed weights')
-        data['details_version']=2
+        # Recheck the final boundary just before publication, so a newly completed
+        # checkpoint is never represented as complete with unverified exam evidence.
+        final_state=mc.completion_status(root,cfg,mc.status(root))
+        if final_state['at_set_boundary'] and (not final_state['run_complete'] or not timeline or timeline[-1]['step']!=cfg['lessons']):
+            raise ValueError('Set boundary changed during export. Refresh and export after verified completion.')
+        data['details_version']=3
+        data['captured_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+        data['run_completion']=final_state
         raw=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()
         if len(raw)>MAX_BYTES-1024:raise ValueError('Scan exceeds viewer limit.')
         dest=base/'observatory-export.zip'

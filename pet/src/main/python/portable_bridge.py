@@ -135,8 +135,10 @@ def _request(base,action,args):
             review=dict(current=current,recent_changes=changes,total_recorded_changes=len(st.get('changes',[])),scope='engine settings journal; newest first')
             draft_file=(state_dir or base/'companion')/'draft.json'
             hatched=released or j is not None or (draft_file.is_file() and bool(json.loads(draft_file.read_bytes()).get('hatched')))
+            completion=mc.completion_status(root,cfg,v)
             return dict(hatched=hatched,run=cfg['run_id'],seed=st['seed'] if released else None,planned_seed=0,unborn=j is None,released=released,
                 lessons=cfg['lessons'],saved=j,running=v['running'],unconfirmed=v['unconfirmed'],waiting_sleep=v['waiting_before_sleep'],
+                worker_active=v['worker_active'],launch_pending=v['launch_pending'],trainer_confirmed=v['trainer_confirmed'],**completion,
                 presleep_pause=v['presleep_pause'],growth_pause=bool(v['growth_pause']),stop_waiting=bool(v['stop_request']),stop_at=cfg['stop_at'],
                 share_mode=st['share_mode'],stop_share=st['stop_share'] if released else None,space_share=st['space_share'] if released else None,
                 planned_stop=.5,planned_space=.055,settings_review=review,sleeps=sleeps,weights=weights,appearance=__import__('mobile_preferences').appearance(base),training_enabled=engine.available('launch'),
@@ -213,7 +215,7 @@ def _request(base,action,args):
             import queue_plan as qp
             current=snapshot(root,c.STATE);draft=c.dispatch('draft',{},root,c.STATE);q=qp.queue(draft)
             info=qp.info(draft,root)
-            extra=dict(app='MyZeddy',version='0.2.4',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0].get('exam_file')),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
+            extra=dict(app='MyZeddy',version='0.2.6',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0].get('exam_file')),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
             import mobile_hardware as hw
             extra['hardware']=hw.get(base)
             extra['next_action']='Hatch when ready, choose any reviewed set and sealed exam, release locally, then separately confirm Start.' if current['unborn'] and not current['released'] else ('Confirm Start in MyZeddy when ready.' if current['unborn'] else 'Review committed checkpoint and intervention status.')

@@ -13,6 +13,14 @@ def clean(x):
     if isinstance(x,list):return [clean(v) for v in x[:500]]
     if isinstance(x,dict):return {k:clean(v) for k,v in x.items() if isinstance(k,str) and re.fullmatch(r'[A-Za-z0-9_:-]{1,70}',k)}
     return None
+def character_row(c,question_count,answer_count,inputs,outputs):
+    raw=list(c.encode('utf-8'))
+    ins=[b for b in raw if b in inputs];outs=[b for b in raw if b in outputs]
+    return dict(character=c,unicode=f'U+{ord(c):04X}',utf8=c.encode().hex(),utf8_bytes=raw,
+        question_count=question_count,answer_count=answer_count,input_bytes=ins,output_bytes=outs,
+        connected_input_bytes=ins,connected_output_bytes=outs,
+        missing_input_bytes=[b for b in raw if b not in inputs],missing_output_bytes=[b for b in raw if b not in outputs])
+
 def inspect(root,action,a):
     import exchange as ex,run_control as rc
     import numpy as np
@@ -67,8 +75,7 @@ def inspect(root,action,a):
             counts.update(bytes.fromhex(q).decode('utf-8','replace'));ans.update(bytes.fromhex(b).decode('utf-8','replace'))
         inputs={int(k.split(':')[1]) for k in params if k[0] in 'di'}
         outputs={int(k.split(':')[2]) for k in params if k[0] in 'do'}
-        o,n=page(a);rows=[dict(character=c,unicode=f'U+{ord(c):04X}',utf8=c.encode().hex(),question_count=counts[c],
-             answer_count=ans[c],input_bytes=[b for b in c.encode() if b in inputs],output_bytes=[b for b in c.encode() if b in outputs]) for c in sorted(counts.keys()|ans.keys())]
+        o,n=page(a);rows=[character_row(c,counts[c],ans[c],inputs,outputs) for c in sorted(counts.keys()|ans.keys())]
         return dict(step=step,inputs=sorted(inputs),outputs=sorted(outputs),characters=rows[o:o+n],next_offset=o+n if o+n<len(rows) else None,
             meaning='Exposure and byte connectivity, not proof of character mastery')
     if action=='xray-answers' or action=='talk':

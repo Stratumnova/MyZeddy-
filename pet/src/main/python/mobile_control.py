@@ -21,16 +21,44 @@ def status(root):
     if run != root/'runs'/cfg['run_id']:raise ValueError('Portable run path invalid.')
     ss=rc.joint_steps(run);active=busy(base);ticket=base/TICKET
     x=rc.read_started(run);confirmed=False
-    if active and x and ticket.is_file():
-        t=load(ticket)
+    try:t=load(ticket)
+    except FileNotFoundError:t=None
+    pending=t is not None
+    if active and x and pending:
         confirmed=(x.get('launch_nonce')==t.get('nonce') and x.get('run_id')==run.name and
                    type(x.get('pid')) is int and x.get('pid_start') is not None and pm.start_time(x['pid'])==x['pid_start'])
-    return dict(run=cfg['run_id'],lessons=cfg['lessons'],last_save=ss[-1] if ss else None,running=confirmed,
-      unconfirmed=int((active or ticket.exists()) and not confirmed),exam_watcher=False,
+    # The worker lock covers training, Sleep AND exam publication. Android may hide
+    # another app process's /proc stat; that must never make a busy worker look idle.
+    return dict(run=cfg['run_id'],lessons=cfg['lessons'],last_save=ss[-1] if ss else None,running=active,
+      worker_active=active,launch_pending=pending,trainer_confirmed=confirmed,
+      unconfirmed=int((active or pending) and not confirmed),exam_watcher=False,
       growth_pause=load(run/'owner-pause.json') if (run/'owner-pause.json').is_file() and not active else None,
       plan=cfg.get('curriculum_file'),stop_at=cfg['stop_at'],presleep_pause=rc.presleep_on(run),
       waiting_before_sleep=(rc.pending_presleep(run) or [None])[0],stop_request=rc.read_stop(run),
       trainer_started=x if confirmed else None)
+def completion_status(root,cfg,s,exam_read=None):
+    """Presentation-only completion gate, independent of learning and exam pass score."""
+    step=s.get('last_save'); released=bool(cfg.get('curriculum_file'))
+    boundary=released and step is not None and step==cfg['lessons'] and step>0 and step%100==0
+    active=bool(s.get('worker_active',s.get('running'))); pending=bool(s.get('launch_pending',s.get('unconfirmed')))
+    blocked=s.get('waiting_before_sleep') is not None or bool(s.get('stop_request') or s.get('growth_pause'))
+    phase='unreleased' if not released else 'paused'
+    ready=False;exam_state='not_due'
+    if active:phase='finalizing_exam' if boundary and not blocked else ('training' if s.get('trainer_confirmed') else 'worker_active')
+    elif pending:phase='launch_pending'
+    elif s.get('waiting_before_sleep') is not None:phase='waiting_sleep'
+    elif boundary and not blocked:
+        if exam_read is None:
+            from mobile_exam import read as exam_read
+        try:
+            evidence=exam_read(root,step)
+            ready=bool(evidence.get('available') and evidence.get('state')=='committed')
+            exam_state=evidence.get('state','unavailable')
+        except (OSError,ValueError):exam_state='verification_error'
+        phase='complete' if ready else 'exam_recovery_required'
+    if boundary and (active or pending):exam_state='pending'
+    return dict(run_phase=phase,run_complete=ready,exam_state=exam_state,at_set_boundary=boundary)
+
 def build_engine(root,state):
     import live_control as lc
     class MobileEngine(getattr(sys.modules[__name__], "BASE_ENGINE", lc.Engine)):
@@ -64,7 +92,7 @@ def command(engine,cmd):
             settings=rc.digest(ed/'z111-settings.json'),time=now()))
         return 'Android foreground launch requested; running only after engine checks pass.'
     if action=='stop' and '--clear' not in cmd:
-        if not s['running']:raise ValueError('No confirmed Android trainer.')
+        if not s.get('trainer_confirmed') or s.get('last_save')==engine.cfg()['lessons']:raise ValueError('No confirmed Android trainer that can be stopped; wait for publication.')
         x=s['trainer_started']
         if '--now' in cmd:
             rc.write_atomic(base/'android-immediate-stop.json',dict(nonce=x['launch_nonce']))

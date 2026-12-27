@@ -33,6 +33,15 @@ with tempfile.TemporaryDirectory(prefix='zb-transaction-fixture-') as d:
     original=saves()
     assert not req('engine-boundary')['ok']
     assert not ok('xray-exam',step=100)['available']
+    # A committed checkpoint without an exam is not complete. No final-boundary scan.
+    status=ok('status');assert status['run_phase']=='exam_recovery_required' and not status['run_complete']
+    assert not req('scan-create')['ok']
+    import fcntl
+    with (base/'android-worker.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        status=ok('status');assert status['running'] and status['worker_active'] and not status['trainer_confirmed'] and status['run_phase']=='finalizing_exam' and not status['run_complete']
+        assert not req('scan-create')['ok']
+        fcntl.flock(lock,fcntl.LOCK_UN)
     p=ok('exam-recovery-preview');assert p['authorized']
     assert not req('exam-recover',approval='stale',confirm=True)['ok']
     assert not req('exam-recover',approval=p['approval'])['ok']
@@ -40,6 +49,12 @@ with tempfile.TemporaryDirectory(prefix='zb-transaction-fixture-') as d:
     assert ok('exam-recover',approval=p['approval'],confirm=True)['ok']
     v=ok('engine-boundary');assert v['exam_ready'] and v['state']=='committed'
     assert not v['passed'] and ok('xray-exam',step=100)['available']
+    status=ok('status');assert status['run_complete'] and status['run_phase']=='complete'
+    import zipfile
+    ok('scan-create')
+    with zipfile.ZipFile(base/'observatory-export.zip') as z:
+        scan=json.loads(z.read('scan.json'));assert scan['details_version']==3 and scan['captured_utc'] and scan['run_completion']['run_complete']
+        assert scan['snapshots'][-1]['xray']['exam']['available']
     assert solves_no_private(v)
     out=run.with_name(run.name+'-exam');marker=out/'admin-00100.json'
     m=json.loads(marker.read_bytes());m['state']='prepared';marker.write_text(json.dumps(m))

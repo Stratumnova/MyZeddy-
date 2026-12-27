@@ -68,3 +68,6 @@ See RELEASE-0.2.4.md and HARDWARE-GUARDS.md. Android 10+ ARM64; signed in-place 
 
 ## 0.2.5 — Android atomic checkpoint publication
 See RELEASE-0.2.5.md. Exact four-file migration, no-overwrite foreground diagnostic and private first-run completion verified.
+
+## 0.2.6 — Byte connectivity and verified completion
+See RELEASE-0.2.6.md. No engine math, learning policy or runtime payload changes.

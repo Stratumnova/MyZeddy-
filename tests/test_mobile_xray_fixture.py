@@ -4,6 +4,10 @@ from pathlib import Path
 import numpy as np
 root=Path(__file__).resolve().parents[1];sys.path.insert(0,str(root/'pet/src/main/python'))
 import mobile_control as mc,portable_bridge as pb
+from mobile_xray import character_row
+v=character_row('😁',1,1,{240,159,152},{240,159,152,129})
+assert v['utf8_bytes']==[240,159,152,129] and v['connected_input_bytes']==[240,159,152] and v['missing_input_bytes']==[129]
+assert v['connected_output_bytes']==v['utf8_bytes'] and not v['missing_output_bytes']
 with tempfile.TemporaryDirectory(prefix='zb-xray-fixture-') as d:
     base=Path(d)
     for f in ('runtime.zip','runtime.sha256'):shutil.copyfile(root/'pet/src/main/assets'/f,base/f)
