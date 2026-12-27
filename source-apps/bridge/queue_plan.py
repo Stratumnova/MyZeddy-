@@ -46,8 +46,6 @@ def apply(action,args,v,root,first_preview):
     if action=='queue-info':return info(v,root),False
     if action=='queue-preview':
         result=check(v,root,True)
-        if not q and not anchor(root)['base'] and anchor(root)['run']=='zeddybase' and v['rows']!=first_preview(root):
-            raise ValueError('Official Seed 0 must queue the exact approved Set 1 first.')
         result.update(rows=v['rows'],title=v['title'],queue_count=len(q))
         return result,False
     if action=='queue-add':
@@ -56,7 +54,7 @@ def apply(action,args,v,root,first_preview):
         a=anchor(root)
         if not q:v['queue_anchor']=a
         exam='Set 1 sealed exam' if a['base']==0 and not q and v['rows']==first_preview(root) else None
-        q.append(dict(id=uuid.uuid4().hex,title=v.get('title') or 'Lesson set',rows=v['rows'],sha256=digest(v['rows']),exam=exam,created_utc=time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())))
+        q.append(dict(id=uuid.uuid4().hex,title=v.get('title') or 'Lesson set',rows=v['rows'],sha256=digest(v['rows']),exam=exam,exam_file='z111/exam/sets/set1-exam.json' if exam else None,created_utc=time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())))
         v.update(rows=[],title='My next set',queue_held=True)
     elif action=='queue-check':
         return dict(**check(v,root),queue=info(v,root)),False
@@ -67,7 +65,6 @@ def apply(action,args,v,root,first_preview):
     elif action=='queue-remove':
         if args.get('confirm') is not True:raise ValueError('Confirm removing the planned set.')
         i=pos(q,args.get('id'))
-        if i==0 and len(q)>1 and anchor(root)['base']==0 and anchor(root)['run']=='zeddybase':raise ValueError('Remove later sets before removing the approved birth set.')
         if args.get('restore') is True:
             if v['rows']:raise ValueError('The current draft is not empty. Export or finish it first.')
             e=q[i];v.update(rows=e['rows'],title=e['title'])
@@ -81,8 +78,6 @@ def apply(action,args,v,root,first_preview):
         if type(direction) is not int or direction not in (-1,1):raise ValueError('Choose up or down.')
         j=i+direction
         if not 0<=j<len(q):raise ValueError('Already at the end of the queue.')
-        # The official birth set is pinned at position one.
-        if anchor(root)['base']==0 and anchor(root)['run']=='zeddybase' and (i==0 or j==0):raise ValueError('Approved birth Set 1 must remain first.')
         q[i],q[j]=q[j],q[i];v['queue_held']=True
     elif action=='queue-mode':
         mode=args.get('mode')

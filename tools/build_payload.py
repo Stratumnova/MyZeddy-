@@ -6,7 +6,7 @@ target=ROOT/'pet/src/main/assets/runtime.zip'
 with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
  for base,prefix in [(ROOT/'source-engine',''),(ROOT/'source-apps/bridge','bridge/')]:
   for p in sorted(base.rglob('*')):
-   if not p.is_file() or p.is_symlink():continue
+   if not p.is_file() or p.is_symlink() or '__pycache__' in p.parts or p.suffix=='.pyc':continue
    name=prefix+p.relative_to(base).as_posix()
    if name=='bridge/companion.py':
     s=p.read_text()

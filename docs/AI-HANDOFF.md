@@ -6,7 +6,7 @@ See ENGINE-ORIGIN and APPS-ORIGIN. The exact research engine source is in source
 
 ## Pedagogy and controls
 - Start from zero learned weights; UTF-8 byte-level training, learned EOS action 256. Four 25-question packets per 100-lesson set, every 25 a committed save, every 100 a Sleep and sealed exam. User chooses the next set after review with a reviewed queue of up to four sets; automatic progression remains held in 0.1.8.
-- The approved first set uses identical question/answer character copies, original 100-character order: first 50 unchanged, next 40 add period, last 10 add space then period. STOP .500, space .055, owner mode. No literal stop emoji in answer.
+- The optional suggested starter set uses identical question/answer character copies, original 100-character order: first 50 unchanged, next 40 add period, last 10 add space then period. STOP .500, space .055, owner mode. No literal stop emoji in answer.
 - Repeated identical Q/A allowed. Different valid answers may require accepted-answer policy; no wrong-answer substitution. No sealed exam prompt in any training or assisted generation. Do not reveal sealed exam items in reports.
 - Source rules and exact settings: source-engine/RULES.md, z111/engine/settings-policy.json, z111-settings.json. Preserve all fixed caps, policy-fixed values, newborn protection and growth/Sleep acceptance.
 - Seed follows material lineage: append new lessons or exact replay keeps seed; changed established material when restarting from zero requires next seed.

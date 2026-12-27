@@ -14,7 +14,6 @@ with tempfile.TemporaryDirectory(prefix='zb-queue-test-') as d:
     refuse(lambda:a('queue-add',approved_sha256='stale'))
     a('queue-add',approved_sha256=j['sha256'])
     first=a('queue-info')['sets'][0];assert first['start']==1 and first['end']==100
-    refuse(lambda:a('draft-first'))
     for _ in range(3):
         g=a('generate-check',count=100,bytes='all',style='plain')
         a('draft-generate',count=100,bytes='all',style='plain',approved_sha256=g['sha256'])
@@ -23,8 +22,9 @@ with tempfile.TemporaryDirectory(prefix='zb-queue-test-') as d:
     assert a('queue-check')['count']==400
     ids=[e['id'] for e in q['sets']]
     assert len({r[1] for e in a('draft')['queue'] for r in e['rows']})==400
-    refuse(lambda:a('queue-move',id=ids[1],direction=-1))
-    refuse(lambda:a('queue-remove',id=ids[0],confirm=True,restore=False))
+    a('queue-move',id=ids[1],direction=-1)
+    assert a('queue-info')['sets'][0]['id']==ids[1]
+    a('queue-move',id=ids[0],direction=-1)
     a('queue-move',id=ids[2],direction=-1)
     assert a('queue-info')['sets'][1]['id']==ids[2]
     g=a('generate-check',count=100,bytes='all',style='plain')
@@ -41,4 +41,4 @@ with tempfile.TemporaryDirectory(prefix='zb-queue-test-') as d:
     assert a('queue-info')['count']==3 and a('queue-info')['held']
     refuse(lambda:a('rollback',step=25))
     refuse(lambda:a('start'))
-    print('PASS four sets/400 unique questions, queue digest, pinned Set 1, reorder, fifth refusal, mode confirmation, hold, archive preservation, export, no launch/rollback')
+    print('PASS four sets/400 unique questions, queue digest, optional starter set, reorder, fifth refusal, mode confirmation, hold, archive preservation, export, no launch/rollback')

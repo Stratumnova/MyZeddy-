@@ -20,7 +20,7 @@ tags:
 
 **Evaluation:** measure autonomous exact answer plus STOP, first-byte correctness, teacher-forced byte matches, STOP margin, exposure, connectivity, per-save weight survival, and independently administered exams. A connected byte is not proof of learned character or word mastery. Synthetic fixtures are not performance results. See research history for preceding experiments and their limitations.
 
-**Zeddybase:** coming soon, no trained foundation is included. STOP and space mastery are goals of the future Zeddybase; neither is a prerequisite for personal Seed 0 learning or Talk.
+**Zeddybase:** coming soon, no trained foundation is included. STOP and space mastery are goals of the future Zeddybase; neither is a prerequisite for personal Seed 0 learning or Chat.
 
 **Intended use:** educational experimentation and transparent small-model research. Do not assume fluent dialogue, factuality or generalization. Not validated for consequential decisions. No claimed benchmark accuracy for Seed 0.
 

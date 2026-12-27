@@ -30,7 +30,7 @@ public class StandaloneSmoke extends Instrumentation {
                 JSONObject restored=request("backup-restore",new JSONObject().put("approval",preview.getString("approval")).put("confirm",true));
                 if(!restored.optBoolean("ok"))throw new Exception("Staged backup restoration failed: "+restored.optString("error"));
             }
-            JSONObject s=ok("status"),e=ok("runtime-selfcheck");
+            JSONObject s=ok("status"),e=ok("runtime-selfcheck");if(ok("exam-library").optJSONArray("exams")==null)throw new Exception("Exam library unavailable");if(s.optBoolean("hatched"))throw new Exception("Existing hatch changed unexpectedly");
             if(!s.optBoolean("unborn")||s.optBoolean("training_enabled")||s.optBoolean("released"))throw new Exception("Existing nonempty or released workspace; refused");
             if(!"2.2.4".equals(e.optString("numpy"))||e.optInt("weights",-1)!=0||e.optInt("step",-1)!=0||e.optInt("seed",-1)!=0)throw new Exception("Invalid runtime selfcheck");
             if(ok("rollback-list").getJSONArray("saves").length()!=0)throw new Exception("Unexpected saves");
@@ -39,7 +39,7 @@ public class StandaloneSmoke extends Instrumentation {
             // Actual activity navigation; no model state changes.
             Intent ui=new Intent(getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             MainActivity activity=(MainActivity)startActivitySync(ui);waitForIdleSync();
-            runOnMainSync(()->{activity.navigate(1,0);activity.onBackPressed();if(activity.tab!=0)throw new AssertionError("Back navigation failed");activity.openHelp();if(!activity.helpOpen||!activity.body.getChildAt(0).toString().contains("TextView"))throw new AssertionError("Zeddy101 page unavailable");activity.onBackPressed();if(activity.helpOpen||activity.tab!=0)throw new AssertionError("Help back navigation failed");activity.navigate(activity.school?4:3,0);if(activity.status.optJSONObject("settings_review")==null)throw new AssertionError("Settings journal unavailable");activity.onBackPressed();});
+            runOnMainSync(()->{activity.navigate(1,0);activity.onBackPressed();if(activity.tab!=0)throw new AssertionError("Back navigation failed");activity.openHelp();if(!activity.helpOpen||!activity.body.getChildAt(0).toString().contains("TextView"))throw new AssertionError("Zeddy101 page unavailable");activity.onBackPressed();if(activity.helpOpen||activity.tab!=0)throw new AssertionError("Help back navigation failed");activity.examOpen=true;activity.render();if(!activity.examOpen)throw new AssertionError("Exam screen unavailable");activity.onBackPressed();if(activity.examOpen)throw new AssertionError("Exam back navigation failed");activity.navigate(activity.school?4:3,0);if(activity.status.optJSONObject("settings_review")==null)throw new AssertionError("Settings journal unavailable");activity.onBackPressed();});
             runOnMainSync(()->{android.graphics.Bitmap art=activity.emojiBitmap("🐣","💚");if(art.getWidth()!=512||art.getHeight()!=512)throw new AssertionError("Emoji kitchen bitmap dimensions");boolean seen=false;for(int y=0;y<512;y+=8)for(int x=0;x<512;x+=8)if(android.graphics.Color.alpha(art.getPixel(x,y))!=0)seen=true;if(!seen)throw new AssertionError("Emoji kitchen blank art");art.recycle();});
             if(getTargetContext().getPackageName().endsWith(".pet")){
                 JSONObject scan=ok("scan-create");if(scan.optInt("snapshots")!=1)throw new Exception("Unborn scan incorrect");

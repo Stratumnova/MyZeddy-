@@ -24,13 +24,14 @@ public class MainActivity extends Activity {
 
     final ExecutorService io=Executors.newSingleThreadExecutor();
     LinearLayout root, body, nav; TextView notice; ScrollView scroll;
-    JSONObject status=new JSONObject(),draft=new JSONObject(); boolean school, online=false,busy=false,helpOpen=false; int tab=0,packet=0; final ScreenHistory history=new ScreenHistory();
+    JSONObject status=new JSONObject(),draft=new JSONObject(); boolean school, online=false,busy=false,helpOpen=false,examOpen=false; int tab=0,packet=0; final ScreenHistory history=new ScreenHistory();
     String fail="";
-    static final int PICK_MD=40,SAVE_MD=41,PICK_WORKSPACE=42,SAVE_BACKUP=43,PICK_BACKUP=44,SAVE_SCAN=45,SAVE_EMOJI=46; boolean documentPending=false; String pendingMd="",pendingBackupHash="",pendingScanHash="",emojiA="🐣",emojiB="💚";
+    static final int PICK_MD=40,SAVE_MD=41,PICK_WORKSPACE=42,SAVE_BACKUP=43,PICK_BACKUP=44,SAVE_SCAN=45,SAVE_EMOJI=46,PICK_EXAM=47; boolean documentPending=false; String pendingMd="",pendingBackupHash="",pendingScanHash="",emojiA="🐣",emojiB="💚";
     interface Result {void run(JSONObject data);}
     int dp(float v){return Math.round(v*getResources().getDisplayMetrics().density);}
     @Override public void onCreate(Bundle b){super.onCreate(b);school=getPackageName().equals(SCHOOL);
-        if(b!=null){pendingBackupHash=b.getString("backup.hash","");pendingScanHash=b.getString("scan.hash","");emojiA=b.getString("emoji.a","🐣");emojiB=b.getString("emoji.b","💚");tab=b.getInt("nav.tab",0);packet=b.getInt("nav.packet",0);helpOpen=b.getBoolean("nav.help",false);history.restore(b.getIntArray("nav.history"));}
+        if(b!=null){pendingBackupHash=b.getString("backup.hash","");pendingScanHash=b.getString("scan.hash","");emojiA=b.getString("emoji.a","🐣");emojiB=b.getString("emoji.b","💚");tab=b.getInt("nav.tab",0);packet=b.getInt("nav.packet",0);helpOpen=b.getBoolean("nav.help",false);examOpen=b.getBoolean("nav.exam",false);history.restore(b.getIntArray("nav.history"));}
+        if(b==null&&school&&getIntent().getBooleanExtra("open_queue",false))tab=3;
         getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);refresh();}
     @Override protected void onResume(){super.onResume(); if(root!=null&&!busy&&!documentPending)refresh();}
     @Override protected void onDestroy(){io.shutdownNow();super.onDestroy();}
@@ -61,18 +62,20 @@ public class MainActivity extends Activity {
     void label(LinearLayout p,String s){text(p,s,13,MUTED,true);}
     void centered(LinearLayout p,String s,int size,int color){text(p,s,size,color,true).setGravity(Gravity.CENTER);}
     void openOther(){String target=school?PET:SCHOOL;try{Intent i=new Intent();i.setComponent(new ComponentName(target,CLASS));startActivity(i);}catch(Exception e){toast("Install the companion application to open it.");}}
+    void openQueue(){if(school){gotoTab(3);return;}try{Intent i=new Intent();i.setComponent(new ComponentName(SCHOOL,CLASS));i.putExtra("open_queue",true);startActivity(i);}catch(Exception e){toast("Install Zeddy Workshop first.");}}
     void navigate(int n,int p){if(n==tab&&p==packet)return;history.push(tab,packet);tab=n;packet=p;render();}
-    void gotoTab(int n){if(helpOpen){helpOpen=false;if(n==tab){render();return;}}navigate(n,packet);}
+    void gotoTab(int n){if(examOpen){examOpen=false;if(n==tab){render();return;}}if(helpOpen){helpOpen=false;if(n==tab){render();return;}}navigate(n,packet);}
     void openHelp(){helpOpen=true;render();}
     @Override public void onBackPressed(){
         if(helpOpen){helpOpen=false;render();return;}
+        if(examOpen){examOpen=false;render();return;}
         int previous=history.pop();
         if(previous>=0){tab=previous/4;packet=previous%4;render();}
         else if(tab!=0){tab=0;render();}
         else super.onBackPressed();
     }
     @Override protected void onSaveInstanceState(Bundle b){
-        super.onSaveInstanceState(b);b.putString("backup.hash",pendingBackupHash);b.putString("scan.hash",pendingScanHash);b.putString("emoji.a",emojiA);b.putString("emoji.b",emojiB);b.putInt("nav.tab",tab);b.putInt("nav.packet",packet);b.putBoolean("nav.help",helpOpen);b.putIntArray("nav.history",history.snapshot());
+        super.onSaveInstanceState(b);b.putString("backup.hash",pendingBackupHash);b.putString("scan.hash",pendingScanHash);b.putString("emoji.a",emojiA);b.putString("emoji.b",emojiB);b.putInt("nav.tab",tab);b.putInt("nav.packet",packet);b.putBoolean("nav.help",helpOpen);b.putBoolean("nav.exam",examOpen);b.putIntArray("nav.history",history.snapshot());
     }
     JSONArray rows(){JSONArray r=draft.optJSONArray("rows");return r==null?new JSONArray():r;}
     int val(String k){return status.optInt(k,0);}
@@ -88,16 +91,17 @@ public class MainActivity extends Activity {
         if(helpOpen){helpPage();setContentView(root);return;}
         notice=text(body,busy?"Connecting to your Zeddy…":online?"Zeddy ready":"Not connected",12,online?GREEN:MUTED,false);
         if(!online){if(!busy){text(body,fail==null?"Zeddy is unavailable. Open MyZeddy and try again.":fail,16,ERROR,false);btn(body,"Try again",true,()->refresh());}}
+        else if(examOpen){examHome();}
         else if(school){
             if(tab==0)schoolHome();else if(tab==1)editor();else if(tab==2)review();else if(tab==3)queueHome();else settings();
         } else {if(tab==0)petHome();else if(tab==1)talk();else if(tab==2)brain();else settings();}
         nav=row(root);nav.setBackgroundColor(PANEL);
-        String[] names=school?new String[]{emoji("school","🏫")+"\nSchool",emoji("lessons","✏️")+"\nLessons",emoji("review","📋")+"\nReview",emoji("queue","🗂️")+"\nQueue",emoji("workshop_settings","⚙️")+"\nSettings"}:new String[]{emoji("home","🏠")+"\nHome",emoji("talk","💬")+"\nTalk",emoji("brain","🧠")+"\nBrain",emoji("settings","⚙️")+"\nSettings"};
+        String[] names=school?new String[]{emoji("school","🏫")+"\nSchool",emoji("lessons","✏️")+"\nLessons",emoji("review","📋")+"\nReview",emoji("queue","🗂️")+"\nQueue",emoji("workshop_settings","⚙️")+"\nSettings"}:new String[]{emoji("home","🏠")+"\nHome",emoji("talk","💬")+"\nChat",emoji("brain","🧠")+"\nBrain",emoji("settings","⚙️")+"\nSettings"};
         for(int i=0;i<names.length;i++){final int k=i;TextView v=new TextView(this);v.setText(names[i]);v.setTextColor(tab==i?ACCENT:MUTED);v.setTextSize(13);v.setGravity(Gravity.CENTER);v.setPadding(0,dp(12),0,dp(12));nav.addView(v,new LinearLayout.LayoutParams(0,dp(65),1));v.setOnClickListener(w->gotoTab(k));}
         setContentView(root);
     }
     void helpPage(){
-        headline("Zeddy101","Your guide from the QR code to your first conversation. No outside assistant required.");
+        headline("Zeddy101","From birth to lifelong learning. No outside assistant required.");
         LinearLayout section=null;
         try(BufferedReader in=new BufferedReader(new InputStreamReader(getAssets().open("zeddy101.txt"),StandardCharsets.UTF_8))){
             String line;while((line=in.readLine())!=null){if(line.startsWith("# ")||line.trim().isEmpty())continue;
@@ -131,9 +135,10 @@ public class MainActivity extends Activity {
     void releaseNext(){act("release-preview",new JSONObject(),p->{
         if(!p.optBoolean("authorized")){toast("Owner authorization required. No release made.");return;}
         String m="Release exactly the reviewed 100 lessons. No training starts. ";
-        if(p.optBoolean("birth"))m+="Seed 0 · STOP 0.500 · Space 0.055.";
+        if(p.optBoolean("birth"))m+="Your selected Seed 0 lessons and sealed exam.";
         else if(!p.optBoolean("exam_passed"))m+="Previous exam did not pass. Continuing can weaken prior learning. Review the result before choosing.";
-        new AlertDialog.Builder(this).setTitle(p.optBoolean("birth")?"Prepare Zeddy’s birth?":"Release next set?").setMessage(m).setNegativeButton("Cancel",null).setPositiveButton(p.optBoolean("birth")?"Hatch preparation":"Release",(d,w)->{
+        JSONArray rr=p.optJSONArray("rows");StringBuilder reviewed=new StringBuilder(m+"\nExam: "+p.optString("exam")+"\n\n");for(int i=0;rr!=null&&i<rr.length();i++){JSONArray row=rr.optJSONArray(i);if(row!=null)reviewed.append(i+1).append(". ").append(row.optString(1)).append(" → ").append(row.optString(2)).append("\n");}
+        new AlertDialog.Builder(this).setTitle("Release reviewed set?").setMessage(reviewed.toString()).setNegativeButton("Cancel",null).setPositiveButton("Release",(d,w)->{
             JSONObject a=obj("approval",p.optString("approval"));try{a.put("accept_failed_exam",!p.optBoolean("birth")&&!p.optBoolean("exam_passed"));}catch(Exception ignored){}
             act("release-execute",a,r->{toast("Set released. Training has not started.");refresh();});
         }).show();
@@ -143,49 +148,46 @@ public class MainActivity extends Activity {
         if(!status.optBoolean("manual_controls_available")){toast("Manual launch is not available in this build.");return;}
         new AlertDialog.Builder(this).setTitle("Authorize your local controls").setMessage("Allow this app to prepare, release and control your Zeddy for eight hours. Nothing starts automatically. You must separately confirm Start.").setNegativeButton("Cancel",null).setPositiveButton("Authorize",(d,w)->act("owner-authorize",obj("confirm",true),r->next.run())).show();
     }
-    void reviewBirth(){
-        act("first-preview",new JSONObject(),v->{
-            JSONArray rows=v.optJSONArray("rows");if(rows==null||rows.length()!=100){toast("Approved first set unavailable.");return;}
-            StringBuilder message=new StringBuilder("Seed 0 · 100 lessons in four packets of 25.\nFirst 50 exact copies, next 40 with a period, last 10 with space + period.\nSTOP 0.500 · Space 0.055.\n\n");
-            for(int i=0;i<rows.length();i++){JSONArray row=rows.optJSONArray(i);if(row!=null)message.append(i+1).append(". ").append(row.optString(1)).append(" → ").append(row.optString(2)).append("\n");}
-            new AlertDialog.Builder(this).setTitle("Review the approved first set").setMessage(message.toString()).setNegativeButton("Cancel",null).setPositiveButton("Prepare Set 1",(d,w)->act("birth-prepare",new JSONObject(),r->{if(status.optBoolean("release_enabled"))releaseNext();else authorizeOwner(this::releaseNext);})).show();
-        });
-    }
+    boolean hatched(){return status.optBoolean("hatched")||status.optBoolean("released")||!status.optBoolean("unborn",true);}
+    void reviewBirth(){new AlertDialog.Builder(this).setTitle("Hatch Zeddy?").setMessage("Create your personal zero-weight Zeddy. No lessons are selected, released or trained by hatching. Your existing draft and queue stay unchanged.").setNegativeButton("Cancel",null).setPositiveButton("Hatch",(d,w)->act("hatch",obj("confirm",true),r->refresh())).show();}
+    void reviewCurrent(){act("current-set",new JSONObject(),r->{JSONArray rs=r.optJSONArray("rows");StringBuilder msg=new StringBuilder(r.optString("exam")+"\n\n");for(int i=0;rs!=null&&i<rs.length();i++){JSONArray x=rs.optJSONArray(i);msg.append(i+1).append(". ").append(x.optString(1)).append(" → ").append(x.optString(2)).append("\n");}new AlertDialog.Builder(this).setTitle("Current set").setMessage(msg.toString()).setPositiveButton("Close",null).show();});}
     void petHome(){
-        headline("Meet your Zeddy","");btn(body,"📖 Zeddy101 · Start here",false,()->openHelp());
+        boolean born=hatched(), released=status.optBoolean("released"), running=status.optBoolean("running"), complete=released&&!status.isNull("saved")&&status.optInt("saved")>=status.optInt("lessons")&&status.isNull("waiting_sleep");
+        headline(born?"Zeddy":"Meet your Zeddy","");btn(body,born?"📖 Zeddy101 · Help":"📖 Zeddy101 · Start here",false,()->openHelp());
         LinearLayout c=col(body,PANEL);
-        String look=status.optBoolean("unborn")?emoji("egg","🥚"):status.optBoolean("running")?emoji("learning","📚"):!status.isNull("waiting_sleep")?emoji("sleep","💤"):emoji("hatched","🐣"); if(look.contains("|")){String[] pair=look.split("\\|",2);ImageView art=new ImageView(this);art.setImageBitmap(emojiBitmap(pair[0],pair[1]));art.setScaleType(ImageView.ScaleType.FIT_CENTER);c.addView(art,new LinearLayout.LayoutParams(-1,dp(140)));}else centered(c,look,92,ACCENT);
-        centered(c,"Zeddy",26,TEXT);centered(c,status.optBoolean("unborn")?(status.optBoolean("released")?"Birth prepared · waiting for Start":"Waiting for birth"):status.optBoolean("running")?"Learning":!status.isNull("waiting_sleep")?"Waiting for Sleep":"Ready to review",17,GREEN);
-        centered(c,"Seed "+(status.isNull("seed")?"0":stat("seed")),14,MUTED);if(status.optBoolean("unborn"))text(c,"Born with zero learned weights. No pretrained brain, no tokenizer.",14,MUTED,false);
+        String look=!born?emoji("egg","🥚"):running?emoji("learning","📚"):!status.isNull("waiting_sleep")?emoji("sleep","💤"):emoji("hatched","🐣"); if(look.contains("|")){String[] pair=look.split("\\|",2);ImageView art=new ImageView(this);art.setImageBitmap(emojiBitmap(pair[0],pair[1]));art.setScaleType(ImageView.ScaleType.FIT_CENTER);c.addView(art,new LinearLayout.LayoutParams(-1,dp(140)));}else centered(c,look,92,ACCENT);
+        centered(c,"Zeddy",26,TEXT);text(c,"Brain status",14,MUTED,true);centered(c,!born?"Waiting for birth":running?"Learning":!status.isNull("waiting_sleep")?"Waiting for Sleep":complete?"Set complete · review results":released?(status.isNull("saved")?"Ready to start":"Paused · ready to resume"):"Hatched · choose lessons",17,GREEN);
+        centered(c,"Seed "+(status.isNull("seed")?"0":stat("seed")),14,MUTED);if(!born)text(c,"Born with zero learned weights. No pretrained brain, no tokenizer.",14,MUTED,false);
         LinearLayout numbers=row(c);metric(numbers,"Lessons",status.isNull("saved")?"0":stat("saved"));metric(numbers,"Pathways",stat("weights"));metric(numbers,"Sleeps",stat("sleeps"));
-        if(status.optBoolean("unborn")&&!status.optBoolean("released")&&status.optBoolean("manual_controls_available")){
-            text(body,"Your first 100 lessons are the approved Seed 0 character set. Review the set, authorize locally, and prepare Zeddy’s birth. Training starts only when you press Start.",15,MUTED,false);
-            btn(body,"🐣 Hatch Zeddy",true,()->reviewBirth());
-            if(queued().length()>0)btn(body,"Review prepared first set in Workshop",false,()->openOther());
+        if(!born){text(body,"Hatch when ready. Choose your own lessons, import them, or use the optional starter set. Training only starts when you press Start.",15,MUTED,false);btn(body,"🐣 Hatch Zeddy",true,()->reviewBirth());}
+        if(released)btn(body,"📋 Review current set",false,()->reviewCurrent());
+        if(running)btn(body,"🛑 Stop + save",false,()->control("stop",new JSONObject(),"Stops at the next committed 25-lesson save."));
+        else if(released&&!complete){
+            if(!status.isNull("waiting_sleep"))btn(body,"💤 Review waiting Sleep",true,()->control("sleep",new JSONObject(),"Approves exactly this saved Sleep. Start separately to run it."));
+            btn(body,status.isNull("saved")?"▶ Start training":"▶ Resume training",true,()->{if(!status.optBoolean("training_enabled"))authorizeOwner(()->control("start",new JSONObject(),"Start the released lessons only. Engine limits remain enabled."));else control("start",new JSONObject(),"Start the released lessons only. Engine limits remain enabled.");});
         }
-        if(status.optBoolean("running"))btn(body,"🛑 Stop + save",false,()->control("stop",new JSONObject(),"Stops at the next committed 25-lesson save."));
-        else if(status.optBoolean("released")){
-            if(!status.isNull("waiting_sleep"))btn(body,"💤 Approve waiting Sleep",true,()->control("sleep",new JSONObject(),"Approves exactly this saved Sleep. Start separately to run it."));
-            btn(body,status.optBoolean("unborn")?"▶ Start first training run":"▶ Start / resume",true,()->{if(!status.optBoolean("training_enabled"))authorizeOwner(()->control("start",new JSONObject(),"Start the released lessons only. Engine limits remain enabled."));else control("start",new JSONObject(),"Start the released lessons only. Engine limits remain enabled.");});
-        }
+        if(born&&complete)btn(body,"📊 Review exam results",true,()->act("xray-exam",new JSONObject(),r->new AlertDialog.Builder(this).setTitle("Sealed exam results").setMessage(r.optBoolean("available")?r.toString():r.optString("reason","Awaiting verified exam")).setPositiveButton("Close",null).show()));
+        if(queued().length()>0){btn(body,"📋 Review next set in Workshop",false,()->openQueue());if(born&&!running&&(!released||complete))btn(body,"Release next reviewed set",true,()->{if(status.optBoolean("release_enabled"))releaseNext();else authorizeOwner(this::releaseNext);});}
+        else if(!released||complete)btn(body,"📚 Create or import lessons",true,()->openOther());
         btn(body,"🔄 Refresh brain status",false,()->refresh());
         JSONObject sequence=status.optJSONObject("sequence");
         if(sequence!=null&&sequence.optBoolean("armed"))btn(body,"🛑 Hold next queued run",false,()->act("sequence-hold",new JSONObject(),r->refresh()));
         JSONObject last=status.optJSONObject("last_launch_result");
         if(status.optInt("unconfirmed")>0)text(body,"Launch pending or interrupted. Refresh; if inactive, cancel it in Developer Options.",15,ACCENT,false);
         if(last!=null&&last.optString("status").equals("refused_or_stopped"))text(body,"Last run held: "+last.optString("reason"),14,MUTED,false);
-        btn(body,"📚  Teach Zeddy",true,()->openOther());
-        btn(body,"🧠  Explore brain",false,()->gotoTab(2));
-        btn(body,"📤  Save run report",false,()->reportPicker());
+        btn(body,"📚 Teach Zeddy",true,()->openOther());
+        btn(body,"🧠 Explore brain",false,()->gotoTab(2));
+        btn(body,"📋 Sealed exams",false,()->{examOpen=true;render();});
+        btn(body,"📤 Save run report",false,()->reportPicker());
         btn(body,"🔬 Export Observatory brain scan",false,()->scanReview());
         LinearLayout j=col(body,PANEL);text(j,"📖 Life journal",20,TEXT,true);
-        text(j,status.optBoolean("unborn")?"No learning events yet. The first real milestone will appear after birth.":"Recorded save: "+stat("saved"),15,MUTED,false);
-        LinearLayout ref=col(body,PANEL);text(ref,"🤖 Reference Zeddy",19,TEXT,true);text(ref,"A verified pretrained reference is not available yet.",14,MUTED,false);
+        text(j,status.isNull("saved")?"No learning events yet.":"Recorded save: "+stat("saved"),15,MUTED,false);
+        LinearLayout ref=col(body,PANEL);text(ref,"🤖 Zeddybase",19,TEXT,true);text(ref,"Coming soon · trained foundation edition.",14,MUTED,false);
     }
     void metric(LinearLayout r,String label,String v){LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);c.setGravity(Gravity.CENTER);r.addView(c,new LinearLayout.LayoutParams(0,-2,1));centered(c,v,23,ACCENT);centered(c,label,12,MUTED);}
-    void talk(){headline("Talk to Zeddy","Ask the latest committed brain.");
+    void talk(){headline("Chat with Zeddy","Ask the latest committed brain.");
         LinearLayout c=col(body,PANEL);centered(c,"💬",52,TEXT);
-        if(status.optBoolean("unborn")){text(c,"Talk becomes available after the first committed save. Hatch and start training when ready.",19,TEXT,true);btn(c,"Read Zeddy101",false,()->openHelp());}
+        if(status.optBoolean("unborn")){text(c,"Chat becomes available after the first committed save. Hatch and start training when ready.",19,TEXT,true);btn(c,"Read Zeddy101",false,()->openHelp());}
         else {EditText q=input(c,"Ask Zeddy");btn(c,"Ask",true,()->act("talk",obj("question",q.getText().toString()),r->new AlertDialog.Builder(this).setTitle("Zeddy · save "+r.optInt("step")).setMessage(r.optString("answer")+"\n\n"+(r.optBoolean("eos")?"Learned STOP":"Observation cutoff — no learned STOP")+"\nBytes: "+r.optString("hex")).setPositiveButton("Close",null).show()));}
     }
     void brain(){headline("Inside the brain","Measured development, not pretend milestones.");LinearLayout c=col(body,PANEL);centered(c,"🧠",64,TEXT);
@@ -193,17 +195,18 @@ public class MainActivity extends Activity {
         btn(body,"🔬 Export Observatory scan ZIP",true,()->scanReview());btn(body,"🌐 Open Zeddy Observatory",false,()->openObservatory());
     }
     void brainPage(int offset){act("brain",obj("offset",offset),r->{StringBuilder b=new StringBuilder("Save "+r.optInt("step")+" · "+r.optInt("weights")+" pathways\n"+r.optString("families")+"\n\n");JSONArray a=r.optJSONArray("pathways");for(int i=0;a!=null&&i<a.length();i++){JSONObject x=a.optJSONObject(i);b.append(x.optString("key")).append("  ").append(x.optString("weight")).append("\n");}AlertDialog.Builder d=new AlertDialog.Builder(this).setTitle("Pathway map").setMessage(b.toString()).setNegativeButton("Close",null);if(!r.isNull("next_offset"))d.setPositiveButton("Next 100",(x,y)->brainPage(r.optInt("next_offset")));d.show();});}
-    void schoolHome(){headline("Zeddy's school","One set at a time, then we review.");btn(body,"📖 Zeddy101 · Start here",false,()->openHelp());
+    void schoolHome(){headline("Zeddy's school","One set at a time, then we review.");btn(body,hatched()?"📖 Zeddy101 · Help":"📖 Zeddy101 · Start here",false,()->openHelp());
         LinearLayout c=col(body,PANEL);text(c,"📚  "+draft.optString("title","My next set"),22,TEXT,true);int n=rows().length();text(c,n+" / 100 lessons drafted",18,ACCENT,true);
         ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);bar.setMax(100);bar.setProgress(n);bar.setProgressTintList(android.content.res.ColorStateList.valueOf(ACCENT));c.addView(bar,new LinearLayout.LayoutParams(-1,dp(12)));
         for(int i=0;i<4;i++)text(c,(n>=(i+1)*25?"✅":"📖")+" Packet "+(i+1)+"   "+Math.max(0,Math.min(25,n-i*25))+" / 25",15,MUTED,false);
         btn(c,"Review lessons",true,()->gotoTab(2));
-        btn(body,"🐣  Load the approved first character set",false,()->new AlertDialog.Builder(this).setTitle("Load Set 1 draft?").setMessage("Replaces the current draft only. The engine will not release or train it.").setNegativeButton("Cancel",null).setPositiveButton("Load",(d,w)->act("draft-first",obj("replace",true),this::update)).show());
+        btn(body,"🐣  Load optional starter character set",false,()->new AlertDialog.Builder(this).setTitle("Load optional starter draft?").setMessage("Replaces the current draft only. The engine will not release or train it.").setNegativeButton("Cancel",null).setPositiveButton("Load",(d,w)->act("draft-first",obj("replace",true),this::update)).show());
         btn(body,"✏️  Write a question and answer",false,()->gotoTab(1));
         btn(body,"🎲  Generate checked questions",false,()->generator());
         btn(body,"📥  Import Markdown lesson pack",false,()->importPack());
         btn(body,"📤  Export draft as Markdown",false,()->act("draft-export",new JSONObject(),this::saveDocument));
         btn(body,"🗂️  Plan up to four runs",false,()->gotoTab(3));
+        btn(body,"📋 Sealed exams",true,()->{examOpen=true;render();});
         btn(body,"🏠  Return to Zeddy",false,()->openOther());}
     EditText input(LinearLayout p,String hint){EditText e=new EditText(this);e.setTextColor(TEXT);e.setHintTextColor(MUTED);e.setTextSize(18);e.setHint(hint);e.setBackground(bg(PANEL2,12));e.setPadding(dp(12),dp(12),dp(12),dp(12));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(8);p.addView(e,lp);return e;}
     void editor(){headline("Teach a lesson","The engine checks each draft against its curriculum rules.");
@@ -227,7 +230,7 @@ public class MainActivity extends Activity {
         text(c,"🐣  Model: "+status.optString("run"),18,TEXT,true);text(c,"Seed 0 · Your own Zeddy",14,MUTED,false);
         showSettingsReview(c);btn(c,"📖 Zeddy101 help",false,()->openHelp());
 
-        if(status.optBoolean("unborn")&&!status.optBoolean("running")&&status.optInt("unconfirmed")==0){LinearLayout look=col(body,PANEL);text(look,"Personalize Zeddy",19,TEXT,true);text(look,"Choose Zeddy’s appearance and menu icons before birth. These are cosmetic only.",14,MUTED,false);btn(look,school?"Personalize in MyZeddy":"Choose emojis",false,()->{if(school)openOther();else personalize();});}
+        if(!hatched()&&!status.optBoolean("running")&&status.optInt("unconfirmed")==0){LinearLayout look=col(body,PANEL);text(look,"Personalize Zeddy",19,TEXT,true);text(look,"Choose Zeddy’s appearance and menu icons before birth. These are cosmetic only.",14,MUTED,false);btn(look,school?"Personalize in MyZeddy":"Choose emojis",false,()->{if(school)openOther();else personalize();});}
         btn(body,"🧩 Emoji kitchen",false,()->emojiKitchen());
         LinearLayout storage=col(body,PANEL);text(storage,"📁 Shared folder",19,TEXT,true);text(storage,"Select or create Documents/MyZeddy in MyZeddy. Both apps export here; live weights stay private.",14,MUTED,false);btn(storage,"Choose shared folder",false,()->chooseWorkspace());
         if(!school){
@@ -264,7 +267,7 @@ public class MainActivity extends Activity {
             btn(d,"Review use-rule pruning",false,()->control("prune",new JSONObject(),"Orders checked use-rule pruning at the committed save on next start. This can change pathways; newborn/frozen protection and retention checks remain."));
             for(String method:new String[]{"add","remove"})btn(d,"Watch pathway: "+method,false,()->{EditText v=new EditText(this);v.setHint("d:65:65");new AlertDialog.Builder(this).setTitle("Pathway watch").setView(v).setNegativeButton("Cancel",null).setPositiveButton("Review",(x,y)->{JSONObject a=obj("method",method);try{a.put("key",v.getText().toString());}catch(Exception ignored){}control("watch",a,"Change the watch list only at a committed pause.");}).show();});
         }}
-        LinearLayout about=col(body,PANEL);text(about,"About MyZeddy",19,TEXT,true);text(about,"Version 0.2.2 · Seed 0 edition",14,MUTED,false);text(about,"Zeddybase · Coming soon",16,ACCENT,true);text(about,"A future edition with trained foundational abilities. Not included in this release.",14,MUTED,false);btn(about,"Check for updates",false,()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://myzeddy.neocities.org/downloads.html")));}catch(Exception ex){toast("Visit myzeddy.neocities.org/downloads.html.");}});btn(body,"Third-party notices",false,()->notices());
+        LinearLayout about=col(body,PANEL);text(about,"About MyZeddy",19,TEXT,true);text(about,"Version 0.2.3 · Seed 0 edition",14,MUTED,false);text(about,"Zeddybase · Coming soon",16,ACCENT,true);text(about,"A future edition with trained foundational abilities. Not included in this release.",14,MUTED,false);btn(about,"Check for updates",false,()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://myzeddy.neocities.org/downloads.html")));}catch(Exception ex){toast("Visit myzeddy.neocities.org/downloads.html.");}});btn(body,"Third-party notices",false,()->notices());
         btn(body,"📤  Save pre/during/post report",false,()->reportPicker());
         btn(body,school?"🏠 Open MyZeddy":"📚 Open Workshop",false,()->openOther());
     }
@@ -298,7 +301,7 @@ public class MainActivity extends Activity {
     void personalize(){
         act("appearance-get",new JSONObject(),v->{
             String[] keys={"egg","hatched","learning","sleep","home","talk","brain","settings","school","lessons","review","queue","workshop_settings"};
-            String[] labels={"Before birth","Hatched Zeddy","Learning","Sleep","MyZeddy: Home","MyZeddy: Talk","MyZeddy: Brain","MyZeddy: Settings","Workshop: School","Workshop: Lessons","Workshop: Review","Workshop: Queue","Workshop: Settings"};
+            String[] labels={"Before birth","Hatched Zeddy","Learning","Sleep","MyZeddy: Home","MyZeddy: Chat","MyZeddy: Brain","MyZeddy: Settings","Workshop: School","Workshop: Lessons","Workshop: Review","Workshop: Queue","Workshop: Settings"};
             String[] choices={"🥚","🐣","🐥","🐉","🦊","🐱","🐶","🤖","👾","🦉","🦋","🦄","🐙","🌱","🌟","⚡","🔥","💎","🌙","💤","📚","🏠","💬","🧠","⚙️","🏫","✏️","📋","🗂️","🧪","🔬","🛠️","🎯","💡","🧩","❤️","🚀","🎨","🌈","🛸"};
             ScrollView sc=new ScrollView(this);LinearLayout form=new LinearLayout(this);form.setOrientation(LinearLayout.VERTICAL);form.setPadding(dp(16),dp(8),dp(16),dp(8));sc.addView(form);
             EditText[] editors=new EditText[keys.length];
@@ -392,9 +395,9 @@ public class MainActivity extends Activity {
         if(req==SAVE_BACKUP){JSONObject a=obj("uri",uri.toString());try{a.put("sha256",pendingBackupHash);}catch(Exception ignored){}pendingBackupHash="";documentCall("backup-save-uri",a,r->toast("Backup saved and verified. Keep it private."));return;}
         if(req==PICK_BACKUP){documentCall("backup-open-uri",obj("uri",uri.toString()),this::reviewBackup);return;}
         if(req==PICK_WORKSPACE){try{int flags=data.getFlags()&(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);if(flags!=(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION))throw new SecurityException("Read and write folder access required.");getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);act("workspace-configure",obj("uri",uri.toString()),r->toast("Shared MyZeddy workspace created."));}catch(Exception e){toast("Folder permission failed: "+e.getMessage());}return;}
-        if(req==SAVE_MD){final String md=pendingMd;pendingMd="";busy=true;io.execute(()->{try(OutputStream o=getContentResolver().openOutputStream(uri,"wt")){if(o==null)throw new IOException("Cannot open file");o.write(md.getBytes(StandardCharsets.UTF_8));o.flush();runOnUiThread(()->{busy=false;toast("Markdown saved. You can upload it to GPT or Claude.");});}catch(Exception e){runOnUiThread(()->{busy=false;toast("Save failed: "+e.getMessage());});}});return;}
-        if(req!=PICK_MD)return;busy=true;io.execute(()->{try(InputStream in=getContentResolver().openInputStream(uri)){if(in==null)throw new IOException("Cannot open file");ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){if(b.size()+n>65536)throw new IOException("Markdown exceeds 64 KiB");b.write(buf,0,n);}String md=StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(b.toByteArray())).toString();
-            runOnUiThread(()->{busy=false;JSONObject args=obj("markdown",md);act("import-check",args,r->previewDialog("Import checked lessons",r,()->{try{args.put("approved_sha256",r.optString("sha256"));}catch(Exception ignored){}act("draft-import",args,this::update);}));});
+        if(req==SAVE_MD){final String md=pendingMd;pendingMd="";busy=true;io.execute(()->{try(OutputStream o=getContentResolver().openOutputStream(uri,"wt")){if(o==null)throw new IOException("Cannot open file");o.write(md.getBytes(StandardCharsets.UTF_8));o.flush();runOnUiThread(()->{busy=false;toast("Document saved.");});}catch(Exception e){runOnUiThread(()->{busy=false;toast("Save failed: "+e.getMessage());});}});return;}
+        if(req!=PICK_MD&&req!=PICK_EXAM)return;busy=true;io.execute(()->{try(InputStream in=getContentResolver().openInputStream(uri)){if(in==null)throw new IOException("Cannot open file");ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){if(b.size()+n>(req==PICK_EXAM?400000:65536))throw new IOException("File too large");b.write(buf,0,n);}String md=StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(b.toByteArray())).toString();
+            runOnUiThread(()->{busy=false;if(req==PICK_EXAM){JSONObject e=obj("text",md);try{e.put("format","json");}catch(Exception ex){}act("exam-preview",e,r->examReview(r.optJSONObject("doc"),r.optString("approval"),false));return;}JSONObject args=obj("markdown",md);act("import-check",args,r->previewDialog("Import checked lessons",r,()->{try{args.put("approved_sha256",r.optString("sha256"));}catch(Exception ignored){}act("draft-import",args,this::update);}));});
         }catch(Exception e){runOnUiThread(()->{busy=false;toast("Import failed: "+e.getMessage());});}});
     }
     void previewDialog(String title,JSONObject checked,Runnable accept){JSONArray rows=checked.optJSONArray("rows");if(rows==null||rows.length()==0){toast("No eligible lessons.");return;}StringBuilder text=new StringBuilder(rows.length()+" checked lessons. "+(title.startsWith("Queue")?"This saves a planned run, not a released set.":"This only adds to the draft.")+"\n\n");
@@ -412,6 +415,38 @@ public class MainActivity extends Activity {
         }catch(Exception e){toast("Enter a valid question count.");}}).show();
     }
 
+    void examHome(){
+        headline("Sealed exams","Lessons teach. Exams measure learning using unseen prompts. Exam questions never enter training.");
+        text(body,"Make a separate exam, review all questions and answers privately, save a draft, then seal it. Assign it to a queued set. Exams are immutable once sealed; results are aggregates.",15,MUTED,false);
+        btn(body,"➕ Add one exam question",true,()->act("exam-draft",new JSONObject(),r->examAddOne(r.optJSONObject("draft"))));
+        btn(body,"✏️ Make / edit exam in bulk",false,()->act("exam-draft",new JSONObject(),r->{JSONObject d=r.optJSONObject("draft");examEditor(d);}));
+        btn(body,"📥 Import exam JSON",false,()->{documentPending=true;Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK_EXAM);});
+        btn(body,"🎲 Generate exam · RNG + rules",false,()->examGenerator());
+        btn(body,"📋 Review private draft / seal",true,()->act("exam-draft",new JSONObject(),r->{JSONObject d=r.optJSONObject("draft");if(d==null){toast("Create an exam draft first.");return;}examReview(d,null,true);}));
+        btn(body,"🔒 Sealed exam library",false,()->act("exam-library",new JSONObject(),r->{JSONArray a=r.optJSONArray("exams");StringBuilder b=new StringBuilder();for(int i=0;a!=null&&i<a.length();i++){JSONObject e=a.optJSONObject(i);b.append(e.optString("label")).append(" · ").append(e.optInt("items")).append(" items\n").append(e.optString("subjects")).append("\n").append(e.optString("sha256")).append("\n\n");}new AlertDialog.Builder(this).setTitle("Sealed catalog · counts only").setMessage(b.toString()).setPositiveButton("Close",null).show();}));
+        btn(body,"📚 Assign exam in Workshop queue",false,()->{examOpen=false;openQueue();});
+        btn(body,"📖 Zeddy101 · exam help",false,()->openHelp());
+        btn(body,"Back",false,()->{examOpen=false;render();});
+    }
+    LinearLayout examForm(){LinearLayout f=new LinearLayout(this);f.setOrientation(LinearLayout.VERTICAL);f.setPadding(dp(20),dp(8),dp(20),dp(8));return f;}
+    void examAddOne(JSONObject existing){
+        LinearLayout f=examForm();label(f,"Exam name");EditText title=input(f,"My independent exam");if(existing!=null)title.setText(existing.optString("title"));label(f,"Subject");EditText subject=input(f,"Arithmetic");label(f,"Unseen question");EditText question=input(f,"3 + 9 =");label(f,"Correct answer");EditText answer=input(f,"12");ScrollView sc=new ScrollView(this);sc.addView(f);
+        new AlertDialog.Builder(this).setTitle("Add one exam question").setView(sc).setNegativeButton("Cancel",null).setPositiveButton("Check preview",(a,b)->{try{JSONObject doc=new JSONObject();doc.put("title",title.getText().toString());JSONArray list=existing==null?new JSONArray():new JSONArray(existing.optJSONArray("items").toString());JSONObject item=obj("subject",subject.getText().toString());item.put("prompt",question.getText().toString());item.put("answer",answer.getText().toString());list.put(item);doc.put("items",list);JSONObject args=obj("text",doc.toString());args.put("format","json");act("exam-preview",args,r->examReview(r.optJSONObject("doc"),r.optString("approval"),false));}catch(Exception e){toast("Enter the exam fields.");}}).show();
+    }
+    void examEditor(JSONObject d){
+        LinearLayout f=examForm();label(f,"Exam name");EditText name=input(f,"My independent exam");label(f,"One line per question: subject TAB prompt TAB expected answer");EditText items=input(f,"Arithmetic\t3 + 9 =\t12");items.setSingleLine(false);items.setMinLines(4);
+        if(d!=null){name.setText(d.optString("title"));JSONArray a=d.optJSONArray("items");StringBuilder b=new StringBuilder();for(int i=0;a!=null&&i<a.length();i++){JSONObject x=a.optJSONObject(i);b.append(x.optString("subject")).append("\t").append(x.optString("prompt")).append("\t").append(x.optString("answer")).append("\n");}items.setText(b.toString());}
+        ScrollView scroll=new ScrollView(this);scroll.addView(f);
+        new AlertDialog.Builder(this).setTitle("Author exam questions").setView(scroll).setNegativeButton("Cancel",null).setPositiveButton("Check preview",(a,b)->{JSONObject req=obj("title",name.getText().toString());try{req.put("text",items.getText().toString());req.put("format","tsv");}catch(Exception e){}act("exam-preview",req,r->examReview(r.optJSONObject("doc"),r.optString("approval"),false));}).show();
+    }
+    void examGenerator(){
+        LinearLayout f=examForm();label(f,"Exam name");EditText name=input(f,"My independent exam");label(f,"Number of questions (1–250)");EditText count=input(f,"25");count.setText("25");label(f,"RNG seed (blank = random)");EditText seed=input(f,"Optional");label(f,"Rule");Spinner rule=new Spinner(this);rule.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"Addition","Subtraction","Mixed arithmetic","Exact copy from candidates"}));f.addView(rule);label(f,"Arithmetic min / max");EditText lo=input(f,"0");lo.setText("0");EditText hi=input(f,"99");hi.setText("99");label(f,"Copy candidates (one per line; only used for copy)");EditText pool=input(f,"Candidate prompts");pool.setSingleLine(false);pool.setMinLines(2);ScrollView sc=new ScrollView(this);sc.addView(f);
+        new AlertDialog.Builder(this).setTitle("RNG + rules").setView(sc).setNegativeButton("Cancel",null).setPositiveButton("Check preview",(a,b)->{try{JSONObject req=obj("title",name.getText().toString());req.put("mode","rng");req.put("count",Integer.parseInt(count.getText().toString()));if(!seed.getText().toString().trim().isEmpty())req.put("seed",Long.parseLong(seed.getText().toString()));req.put("rule",new String[]{"addition","subtraction","mixed","copy"}[rule.getSelectedItemPosition()]);req.put("min",Integer.parseInt(lo.getText().toString()));req.put("max",Integer.parseInt(hi.getText().toString()));JSONArray candidates=new JSONArray();for(String line:pool.getText().toString().split("\n"))if(!line.isEmpty())candidates.put(line);req.put("candidates",candidates);act("exam-preview",req,r->examReview(r.optJSONObject("doc"),r.optString("approval"),false));}catch(Exception e){toast("Enter valid exam rules and numbers.");}}).show();
+    }
+    void examReview(JSONObject d,String approval,boolean saved){
+        if(d==null)return;JSONArray a=d.optJSONArray("items");StringBuilder b=new StringBuilder(d.optString("title")+" · "+(a==null?0:a.length())+" independent questions\n");if(d.has("rule"))b.append("Rules: ").append(d.optString("rule")).append("\n");b.append("\n");for(int i=0;a!=null&&i<a.length();i++){JSONObject x=a.optJSONObject(i);b.append(i+1).append(". [").append(x.optString("subject")).append("] ").append(x.optString("prompt")).append(" → ").append(x.optString("answer")).append("\n");}
+        new AlertDialog.Builder(this).setTitle(saved?"Private exam draft":"Review independent exam").setMessage(b.toString()).setNegativeButton("Cancel",null).setNeutralButton("Edit",(x,y)->examEditor(d)).setPositiveButton(saved?"Review seal":"Save private draft",(x,y)->{if(saved){act("exam-seal-preview",new JSONObject(),r->new AlertDialog.Builder(this).setTitle("Seal this exam permanently?").setMessage("This locks its exact questions and answers. It cannot be edited or used as lessons. No training starts.\n"+r.optString("file")+"\nSHA-256: "+r.optString("sha256")).setNegativeButton("Cancel",null).setPositiveButton("Seal",(z,w)->{JSONObject req=obj("approval",r.optString("approval"));try{req.put("confirm",true);}catch(Exception e){}act("exam-seal",req,res->{toast("Exam sealed. Assign it in the run queue.");refresh();});}).show());}else{JSONObject req=obj("doc",d);try{req.put("approval",approval);}catch(Exception e){}act("exam-save-draft",req,r->toast("Private exam draft saved. Review and seal when ready."));}}).show();
+    }
     JSONArray queued(){JSONArray q=draft.optJSONArray("queue");return q==null?new JSONArray():q;}
     void queueHome(){headline("Run queue","Plan up to four sequential 100-question sets for the same Zeddy.");
         JSONArray q=queued();LinearLayout summary=col(body,PANEL);text(summary,q.length()+" / 4 runs planned",24,ACCENT,true);
@@ -437,7 +472,7 @@ public class MainActivity extends Activity {
         if(q.length()==0)text(body,"No queued runs yet. Complete a 100-question draft and add it from Review.",16,MUTED,false);
         btn(body,"📋 Add from Review",true,()->gotoTab(2));
         if(q.length()>0)btn(body,"✅ Recheck entire queue",false,()->act("queue-check",new JSONObject(),d->new AlertDialog.Builder(this).setTitle("Queue validation passed").setMessage(d.optInt("count")+" planned questions\n"+d.optInt("exams_checked")+" sealed exams checked. No release or training occurred.").setPositiveButton("OK",null).show()));
-        if(q.length()>0)btn(body,"Release next reviewed set",true,()->releaseNext());
+        if(q.length()>0)btn(body,"Release next reviewed set",true,()->{if(school){openOther();return;}if(status.optBoolean("release_enabled"))releaseNext();else authorizeOwner(this::releaseNext);});
         btn(body,"Review automatic sequence",false,()->act("sequence-preview",new JSONObject(),p->{
             JSONObject plan=p.optJSONObject("plan");JSONArray remaining=plan==null?null:plan.optJSONArray("remaining");
             String msg="Current released set + "+(remaining==null?0:remaining.length())+" reviewed queued sets. "+p.optString("explanation");

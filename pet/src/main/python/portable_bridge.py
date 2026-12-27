@@ -129,7 +129,9 @@ def _request(base,action,args):
                 changes.append(record)
                 if len(changes)>=10:break
             review=dict(current=current,recent_changes=changes,total_recorded_changes=len(st.get('changes',[])),scope='engine settings journal; newest first')
-            return dict(run=cfg['run_id'],seed=st['seed'] if released else None,planned_seed=0,unborn=j is None,released=released,
+            draft_file=(state_dir or base/'companion')/'draft.json'
+            hatched=released or j is not None or (draft_file.is_file() and bool(json.loads(draft_file.read_bytes()).get('hatched')))
+            return dict(hatched=hatched,run=cfg['run_id'],seed=st['seed'] if released else None,planned_seed=0,unborn=j is None,released=released,
                 lessons=cfg['lessons'],saved=j,running=v['running'],unconfirmed=v['unconfirmed'],waiting_sleep=v['waiting_before_sleep'],
                 presleep_pause=v['presleep_pause'],growth_pause=bool(v['growth_pause']),stop_waiting=bool(v['stop_request']),stop_at=cfg['stop_at'],
                 share_mode=st['share_mode'],stop_share=st['stop_share'] if released else None,space_share=st['space_share'] if released else None,
@@ -145,6 +147,22 @@ def _request(base,action,args):
             elif action=='sequence-hold':result=seq.hold(base)
             else:raise ValueError('Unknown sequence action.')
             return json.dumps(dict(ok=True,data=result),ensure_ascii=False)
+        if action=='current-set':
+            engine=mc.build_engine(root,c.STATE);cfg=engine.cfg()
+            if not cfg.get('curriculum_file'):raise ValueError('No released set.')
+            rows=c.load(root/cfg['curriculum_file']);current=cfg['sets'][-1]
+            return json.dumps(dict(ok=True,data=dict(rows=rows[current['start']-1:current['end']],exam=current.get('exam'))),ensure_ascii=False)
+        if action=='hatch':
+            if a.get('confirm') is not True:raise ValueError('Confirm hatching a zero-weight Zeddy.')
+            c.STATE.mkdir(exist_ok=True,mode=0o700)
+            with (c.STATE/'draft.lock').open('a') as lock:
+                fcntl.flock(lock,fcntl.LOCK_EX)
+                p=c.STATE/'draft.json';v=c.load(p) if p.is_file() else dict(rows=[],developer=False,title='My next set')
+                v['hatched']=True;c.atomic(p,v)
+            return json.dumps(dict(ok=True,data=dict(hatched=True,training_started=False)))
+        if action in ('exam-library','exam-draft','exam-preview','exam-save-draft','exam-seal-preview','exam-seal'):
+            import mobile_exam_builder as eb
+            return json.dumps(dict(ok=True,data=eb.handle(base,root,c.STATE,action,a)),ensure_ascii=False)
         if action=='birth-prepare':
             # The exact approved Set 1 may be queued, but never released or launched by preparation.
             import queue_plan as qp
@@ -191,8 +209,8 @@ def _request(base,action,args):
             import queue_plan as qp
             current=snapshot(root,c.STATE);draft=c.dispatch('draft',{},root,c.STATE);q=qp.queue(draft)
             info=qp.info(draft,root)
-            extra=dict(app='MyZeddy',version='0.2.2',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0]['rows']==c.preview(root)),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
-            extra['next_action']='Review Hatch Zeddy on MyZeddy Home, authorize locally, then separately confirm Start.' if current['unborn'] and not current['released'] else ('Confirm Start in MyZeddy when ready.' if current['unborn'] else 'Review committed checkpoint and intervention status.')
+            extra=dict(app='MyZeddy',version='0.2.3',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0]['rows']==c.preview(root)),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
+            extra['next_action']='Hatch when ready, choose any reviewed set and sealed exam, release locally, then separately confirm Start.' if current['unborn'] and not current['released'] else ('Confirm Start in MyZeddy when ready.' if current['unborn'] else 'Review committed checkpoint and intervention status.')
             result['markdown']+='\n## Application handoff\n\n```json\n'+json.dumps(extra,ensure_ascii=False,indent=2)+'\n```\n'
         if seq.status(base).get('armed') and (action in ('queue-add','queue-remove','queue-move','queue-assign-exam','queue-mode','queue-hold') or
                 (action=='engine-execute' and a.get('action')!='start')):

@@ -50,7 +50,7 @@ def idle(base,root):
     if rj.pending(root/'z111/engine') or rc.rollback_problem(rd):raise ValueError('Resolve unfinished engine transactions before backup or restore.')
 def entries(root,companion):
     out={f'workspace/{n}':p for n,p in files(root)}
-    for name in ('draft.json','appearance.json'):
+    for name in ('draft.json','appearance.json','exam-draft.json'):
         p=companion/name
         if p.is_symlink():raise ValueError('Unsafe companion state.')
         if p.is_file():out['companion/'+name]=p
@@ -80,7 +80,7 @@ def verify_archive(p,stage=None):
         m=json.loads(z.read('MANIFEST.json'))
         if m.get('schema')!='zeddybase-local-backup-v1' or not isinstance(m.get('source_root'),str) or not isinstance(m.get('members'),dict) or set(names)!={'MANIFEST.json',*m['members']}:raise ValueError('Backup manifest does not match members.')
         for n,e in m['members'].items():
-            if not(n.startswith('workspace/') or n in ('companion/draft.json','companion/appearance.json')) or type(e.get('size')) is not int or z.getinfo(n).file_size!=e['size']:raise ValueError('Unexpected backup member.')
+            if not(n.startswith('workspace/') or n in ('companion/draft.json','companion/appearance.json','companion/exam-draft.json')) or type(e.get('size')) is not int or z.getinfo(n).file_size!=e['size']:raise ValueError('Unexpected backup member.')
             h=hashlib.sha256();dest=(Path(stage)/n) if stage else None
             if dest:dest.parent.mkdir(parents=True,exist_ok=True)
             with z.open(n) as src:
@@ -226,7 +226,10 @@ def migrate(base):
         recover(base)
         old=base/'runtime.zip';new=base/'runtime-next.zip';oldsum=(base/'runtime.sha256').read_text().strip();newsum=(base/'runtime-next.sha256').read_text().strip()
         if sha(old)!=oldsum or sha(new)!=newsum:raise ValueError('Migration payload digest mismatch.')
-        if asset_members(old)!=asset_members(new):raise ValueError('Different engine or materials; reviewed version-specific migration required. Existing state preserved.')
+        old_members,new_members=asset_members(old),asset_members(new)
+        delta={n:(old_members[n],new_members[n]) for n in old_members.keys()&new_members.keys() if old_members[n]!=new_members[n]}
+        approved=[{'bridge/companion.py': ('1d677adef0fcbfefa4c865658ad19c60a508f7458d17278913c03057df45b23b', '56a24b88aeeb3f4d54578f764aaf28ae6a52905e74989e7bd8104a307cfa9029'), 'bridge/engine_release.py': ('dcf32598e21cf6c49c3d4b79e6467cc199fc6a0dd19af6fb3eb643793385530d', 'e8361ba9dd8e1d206df55eaf6bc0cbe578fac0982ab42a37140ae9193d76ac60'), 'bridge/exchange.py': ('da4c0b8e116d8472f89f94abf4bf5b6a2ad2b666981c3d26a4c75dc214e08e7b', 'f0ab75380d622636597ddb6a5f208f96529540917ec51e0fd02f337319bd1d51'), 'bridge/queue_plan.py': ('eeeda4b0d394c1639a2e5cac2e0eadc10140b19ccf3b8abbdef200d3e89f6fd6', 'e40b1b8704946f0b68b2c36f130d09874728c36ca67e217b7dec7ad0bdd7402a')}, {'bridge/companion.py': ('39c61a1f7b8b7eed1df35dd1071865ba0e3b51f358daf9a195d097873f2dd1af', '56a24b88aeeb3f4d54578f764aaf28ae6a52905e74989e7bd8104a307cfa9029'), 'bridge/exchange.py': ('da4c0b8e116d8472f89f94abf4bf5b6a2ad2b666981c3d26a4c75dc214e08e7b', 'f0ab75380d622636597ddb6a5f208f96529540917ec51e0fd02f337319bd1d51')}]
+        if old_members.keys()!=new_members.keys() or (delta and delta not in approved):raise ValueError('Different engine or materials; reviewed version-specific migration required. Existing state preserved.')
         for n,h in asset_members(old).items():
             f=root/n
             if not f.is_file() or f.is_symlink() or (n not in MUTABLE and sha(f)!=h):raise ValueError('Existing immutable source changed.')
@@ -236,6 +239,8 @@ def migrate(base):
         check_tree(root,old,str(root))
         d=new_archive(base);shutil.copytree(root,d/'new-workspace',ignore=shutil.ignore_patterns('__pycache__','*.pyc','*.lock'))
         (d/'new-companion').mkdir()
+        with zipfile.ZipFile(new) as nz:
+            for n in delta:write(d/'new-workspace'/n,nz.read(n))
         draft=base/'companion/draft.json'
         if draft.is_file():
             v=json.loads(draft.read_bytes());v['queue_held']=True;v['queue_mode']='review';write(d/'new-companion/draft.json',canonical(v))
@@ -243,11 +248,15 @@ def migrate(base):
         if appearance.is_file():
             from mobile_preferences import validate
             write(d/'new-companion/appearance.json',canonical(validate(json.loads(appearance.read_bytes()))))
+        exam=base/'companion/exam-draft.json'
+        if exam.is_file():write(d/'new-companion/exam-draft.json',exam.read_bytes())
         relocate(d/'new-workspace',root,newsum)
         shutil.copyfile(new,d/'new-runtime.zip');shutil.copyfile(base/'runtime-next.sha256',d/'new-runtime.sha256')
         import mobile_sequence as seq
         seq.hold(base,'Compatible payload migration; manual review required.')
         result=prepare(base,d,SLOTS)
+        from portable_bridge import reset_modules
+        reset_modules(root)
         return result
 
 def recover_provider(base):

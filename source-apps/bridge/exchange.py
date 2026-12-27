@@ -28,14 +28,12 @@ def pack_md(rows):
     return md
 
 def history(root):
-    """Active line only: all published plans + original curriculum reference reserved for this line.
+    """Active line only: all published plans. Optional unselected starter lessons are not learning history.
     The archived S26–28 lessons are not treated as Zeddybase learning history.
     """
     cfg=load(root/'z111/engine/r12-run.json')
     files=sorted((root/'z111/curriculum/plans').glob('*.json'))
     if cfg.get('curriculum_file'): files.append(root/cfg['curriculum_file'])
-    first=root/'z111/curriculum/sets/set1.json'
-    if first.exists(): files.append(first)
     out=[];seen=set()
     for f in dict.fromkeys(files):
         if not f.is_file() or f.is_symlink() or root.resolve() not in f.resolve().parents: raise ValueError('Invalid active plan history.')

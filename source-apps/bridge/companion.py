@@ -16,7 +16,6 @@ def preview(root=ROOT):
     rows=load(root/'z111/curriculum/sets/set1.json')
     if len(rows)!=100 or any(q!=a for _,q,a in rows): raise ValueError('Original Set 1 changed; review required.')
     out=[[k,q+('' if i<50 else '.' if i<90 else ' .'),a+('' if i<50 else '.' if i<90 else ' .')] for i,(k,q,a) in enumerate(rows)]
-    cp.validate(out,root,['z111/exam/sets/set1-exam.json'])
     return out
 def atomic(path,obj):
     with tempfile.NamedTemporaryFile(dir=path.parent,delete=False,mode='w',encoding='utf-8') as f:
@@ -65,7 +64,7 @@ def dispatch(action,args,root=ROOT,state_dir=STATE):
             if s.get('running') or s.get('unconfirmed') or s.get('waiting_before_sleep') is not None or s.get('stop_request') or s.get('growth_pause'):raise ValueError('Resolve the current trainer intervention before release.')
             birth=not cfg.get('curriculum_file')
             if not birth and s.get('last_save')!=cfg['lessons']:raise ValueError('Finish the current set before releasing another.')
-            exam=e.get('exam_file') or ('z111/exam/sets/set1-exam.json' if birth else None)
+            exam=e.get('exam_file') or ('z111/exam/sets/set1-exam.json' if birth and e.get('exam')=='Set 1 sealed exam' and e['rows']==preview(root) else None)
             if exam not in [x['id'] for x in engine.exams()]:raise ValueError('Choose a catalogued sealed exam.')
             e=dict(e,exam_file=exam)
             evidence=engine.evidence(s)
@@ -83,7 +82,6 @@ def dispatch(action,args,root=ROOT,state_dir=STATE):
         if action=='queue-assign-exam':
             e=qp.queue(v)[qp.pos(qp.queue(v),args.get('id'))];exam=args.get('exam')
             if exam not in [x['id'] for x in engine.exams()]:raise ValueError('Unknown sealed exam.')
-            if qp.anchor(root)['base']==0 and e is qp.queue(v)[0] and exam!='z111/exam/sets/set1-exam.json':raise ValueError('Birth exam is fixed.')
             e.update(exam_file=exam,exam=Path(exam).name);atomic(p,v);return v
         if action.startswith('queue-'):
             result,changed=qp.apply(action,args,v,root,preview)
@@ -115,9 +113,8 @@ def dispatch(action,args,root=ROOT,state_dir=STATE):
             v['developer']=args['enabled']
         elif action=='draft-first':
             if v['rows'] and args.get('replace') is not True: raise ValueError('Confirm replacing the existing draft.')
-            if load(root/'z111/engine/r12-run.json').get('curriculum_file'): raise ValueError('Set 1 preview is only for a fresh unreleased model.')
-            if qp.queue(v): raise ValueError('The first set is already queued. Restore it from the queue if needed.')
-            v.update(rows=preview(root),title='First characters')
+            optional=preview(root);validate(optional,root,queued)
+            v.update(rows=optional,title='Optional starter characters')
         elif action=='draft-add':
             if len(v['rows'])>=100: raise ValueError('Set already has 100 lessons. Review it first.')
             q,a,k=args.get('question'),args.get('answer'),args.get('kind')

@@ -19,9 +19,8 @@ def release(root,rows,entry,expected,birth,first_preview):
         name='app-'+entry['id']
         if birth:
             if cfg['lessons']!=0 or cfg.get('curriculum_file') or cfg.get('birth_from') or run.exists():raise ValueError('Birth requires untouched, unreleased zero state.')
-            if rows!=first_preview(root) or entry['exam_file']!='z111/exam/sets/set1-exam.json':raise ValueError('Approved Set 1 order or exam changed.')
             old=[];c2=copy.deepcopy(cfg)
-            st.update(seed=0,share_mode='owner',stop_share=.5,space_share=.055,watch_keys=[],changes=[],revision='zeddybase-seed0',set_by='Zed: approved Seed 0 curriculum settings',meaning='Zeddybase clean birth; no prior model state inherited.')
+            st.update(seed=0,share_mode='owner',stop_share=.5,space_share=.055,watch_keys=[],changes=[],revision='zeddybase-seed0',set_by='Owner: Seed 0 curriculum settings',meaning='Personal Zeddy clean birth; no prior model state inherited.')
             st['changes']=[dict(time=time.strftime('%Y-%m-%d %H:%M:%S UTC',time.gmtime()),operator='Zed',name='birth',seed=0,stop_share=.5,space_share=.055)]
             c2['lineage']=[];c2['growth_groups']=[dict(group=1,start=1,end=100,allowances=cfg['growth_groups'][0]['allowances'])]
             c2['birth']='Seed 0, zero inherited weights; release prepared, not launched.'

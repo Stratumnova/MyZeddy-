@@ -13,7 +13,7 @@ for name in ('MyZeddy.apk','ZeddyWorkshop.apk'):
     add(path,name)
 add(a.public_cert,'Zeddybase-release-public.der')
 add(root/'tools/assistant_client.py','Tools/assistant_client.py')
-for name in ('START-HERE.md','START-HERE.pdf','CONNECT-AN-AI.md','CONNECT-AN-AI.pdf','SIGNING.md','AI-HANDOFF.md','WEB-TOOLS.md','ARCHITECTURE.md','BUILD.md','RESEARCH-HISTORY.md','UNICODE-LICENSE.txt','Zeddy101.md','Zeddy101.pdf'):
+for name in ('START-HERE.md','START-HERE.pdf','CONNECT-AN-AI.md','CONNECT-AN-AI.pdf','SIGNING.md','AI-HANDOFF.md','WEB-TOOLS.md','ARCHITECTURE.md','BUILD.md','RESEARCH-HISTORY.md','UNICODE-LICENSE.txt','Zeddy101.md','Zeddy101.pdf','SEALED-EXAMS.md','SEALED-EXAMS.pdf','exam-template.json'):
     add(root/'docs'/name,name)
 for path in (root/'source-engine/z111/curriculum/reference').rglob('*'):
     if path.is_file():add(path,'Materials/'+path.relative_to(root/'source-engine/z111/curriculum/reference').as_posix())
