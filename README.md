@@ -8,6 +8,8 @@
 
 [Website and Observatory](https://myzeddy.neocities.org/) · [Download Seed 0](https://myzeddy.neocities.org/downloads.html) · [Zeddy101 — beginner walkthrough](docs/Zeddy101.md) · [Beginner guide](docs/START-HERE.md) · [Model card](MODEL_CARD.md) · [Architecture](docs/ARCHITECTURE.md) · [Research history](docs/RESEARCH-HISTORY.md) · [AI assistance](docs/CONNECT-AN-AI.md)
 
+**Crawler and AI documentation:** [Project map (`llms.txt`)](llms.txt) · [Website crawler map](https://myzeddy.neocities.org/llms.txt) · [Sitemap](https://myzeddy.neocities.org/sitemap.xml)
+
 ## Get started
 Install both matching ARM64 Android 10+ APKs from the signed release archive. Open MyZeddy, review appearance, seed and settings, prepare lessons with Workshop, then authorize release and start yourself. Install updates over existing apps with the same certificate. Export a private backup before updating; Observatory scans are for analysis, not restoration. No terminal, root, cloud model or PIT account is needed for the standalone apps. Optional device-local hardware guards are off by default; see [Hardware guards](docs/HARDWARE-GUARDS.md).
 
