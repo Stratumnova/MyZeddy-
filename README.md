@@ -25,6 +25,9 @@ Install both matching ARM64 Android 10+ APKs from the signed release archive. Op
 | tests/ | Isolated non-training app fixtures |
 | tools/ | Build, runtime verification, release packaging, optional assistant client |
 
+## Zeddybase checkpoint update and optional patch
+The owner reference run reached committed checkpoint 600 with 1,206 total weights. See the [checkpoint-only journal](docs/ZEDDYBASE-CHECKPOINTS-2026-12-27.md) and [Seed 1 training materials](Materials/Seed-1/README.md) (six completed sets, 600 lessons). The source-visible 0.2.6 base remains available. [Optional 0.2.7 scoring and shared-pathway patch](releases/0.2.7-optional.md) was applied after checkpoint 600, before Set 7; it preserves existing checkpoints and is not required to start. No trained Zeddybase is distributed.
+
 ## Release status
 Version 0.2.6 is the Seed 0 edition. The 17 bit-exact arithmetic fixtures establish numeric parity for those operations only, not equivalent learning trajectories. The published Seed 0 template contains zero learned weights; private user runs are never embedded in the APK or source distribution. Historical research seeds are not shipped as pretrained brains. The included exam bank is isolated from training by protocol, not encrypted against a person extracting the APK. Use independently authored unseen tests for external evaluation.
 

@@ -1,0 +1,587 @@
+diff --git a/pet/src/main/python/mobile_backup.py b/pet/src/main/python/mobile_backup.py
+index e8bdadd..1961ce7 100644
+--- a/pet/src/main/python/mobile_backup.py
++++ b/pet/src/main/python/mobile_backup.py
+@@ -230,7 +230,14 @@ def migrate(base):
+         delta={n:(old_members[n],new_members[n]) for n in old_members.keys()&new_members.keys() if old_members[n]!=new_members[n]}
+         approved=[{'bridge/companion.py': ('1d677adef0fcbfefa4c865658ad19c60a508f7458d17278913c03057df45b23b', '56a24b88aeeb3f4d54578f764aaf28ae6a52905e74989e7bd8104a307cfa9029'), 'bridge/engine_release.py': ('dcf32598e21cf6c49c3d4b79e6467cc199fc6a0dd19af6fb3eb643793385530d', 'e8361ba9dd8e1d206df55eaf6bc0cbe578fac0982ab42a37140ae9193d76ac60'), 'bridge/exchange.py': ('da4c0b8e116d8472f89f94abf4bf5b6a2ad2b666981c3d26a4c75dc214e08e7b', 'f0ab75380d622636597ddb6a5f208f96529540917ec51e0fd02f337319bd1d51'), 'bridge/queue_plan.py': ('eeeda4b0d394c1639a2e5cac2e0eadc10140b19ccf3b8abbdef200d3e89f6fd6', 'e40b1b8704946f0b68b2c36f130d09874728c36ca67e217b7dec7ad0bdd7402a')}, {'bridge/companion.py': ('39c61a1f7b8b7eed1df35dd1071865ba0e3b51f358daf9a195d097873f2dd1af', '56a24b88aeeb3f4d54578f764aaf28ae6a52905e74989e7bd8104a307cfa9029'), 'bridge/exchange.py': ('da4c0b8e116d8472f89f94abf4bf5b6a2ad2b666981c3d26a4c75dc214e08e7b', 'f0ab75380d622636597ddb6a5f208f96529540917ec51e0fd02f337319bd1d51')}]
+         approved.append({'z111/engine/approval_journal_candidate.py': ('26726dbeb5d59123ee174f49d5d959d8c421310b433aa9dc29481632c088ca8b', '63009ef5e8d740a6fe13de3046d509cf523af068a65a28fbbcf9ca3180c2939b'), 'z111/engine/governance_checkpoint.py': ('c09d807a64f65f8f611f27217b85f9f9826a824fc2513a727a0cb6d155ff5dae', '169b9b14fecd922e9b5a2a79ae25c483970bc425b2126509a7d41855aa78c686'), 'z111/engine/joint_commit.py': ('3bbdee0ce7e9b62714ff1362461603352b709eeb9d21fda3f8144188ed1388f0', 'ad94ca10f56f7a9ffd48ee96dfb0eade91bd74047bd563d801a36777cdc8e641'), 'z111/engine/trainer_candidate.py': ('f764b30621237323f8d60fd69f05274774590b8fd9e95d22789390274f64f05a', 'f126fb256ccc69a01ea5b9886b8cf3b19dda0c955db2f0161b992add4c4d5645')})
+-        if old_members.keys()!=new_members.keys() or (delta and delta not in approved):raise ValueError('Different engine or materials; reviewed version-specific migration required. Existing state preserved.')
++        # Reviewed exact 0.2.6 -> scoring-v2 payload, including three new diagnostic/test modules.
++        reviewed_scoring_pair = (oldsum,newsum)==('19dc0a10c64b0d497ebf2a208b811c030a64c4197e330c4cdfabc54a1c919540','56c7d70d0aadb2415376c87eefcbabd3ea03ac6aa36250ba8895f8b273bc3dda')
++        scoring_delta = {'z111/engine/behavior_audit.py': ('be865ed9ce7e0762d67c9d99cf5f6a89b6377ca7f388a111b9182c5666ab6a18', 'f77284e72b73404f5a9c4e3fe8321b6a1a2436e3174f17901b1d02bc4f32bca6'), 'z111/engine/byte_tracking.py': (None, '3e843f89ff510f4a59e1ea486a2a45ff0eb938ff5dbc45d956a98921f073961a'), 'z111/engine/connected_governance.py': ('dd17a08d75b83a26559be646537f76255c58d87b3d572e10409c3b8c3c914dc9', 'c6e69013f9d22fff2d48281366da81d24f2407bb9e8442cd02af58404480562f'), 'z111/engine/release-audit.json': ('216a331317a4bc862b7ba157d78b4fb0c8d3fd786cb85060f1c249501ca0fe03', 'a2ba5ccbcfbf82a0ad182ac6779903915429de3e061d60f879690b20539adf65'), 'z111/engine/reward_v2.py': ('efc402aa3b882e3e7024aa1c9e6bf7a61f9f8c0bf2e07c279332db39416a8728', 'ab05b451f969542f4c2ff37dec2209a4c63ba29e800c17012e3ca8eaa6d2ea58'), 'z111/engine/shared_pathways.py': (None, '34a9751915e3b17e7c2117f78df9fdb13d43b917ca5026c3e3145b5424d57824'), 'z111/engine/sleep_transaction.py': ('8cdb3992b4d5ec180853ff31a7d46374efd68307ea66fa4bbee898bbffad4a2f', '2313e2eeb4ad908da6e9e52aba9dbf69b3bb004c5bde96403213d5e5ce3d8d2e'), 'z111/engine/test_byte_tracking.py': (None, '198237e143c1d0581fbe34b5d25788ac1ab3fdc34e6c750808b92f5d79163a30'), 'z111/engine/test_reward_v2.py': ('fca63df6b51c01f939a02df0e3e5f08fa47120c08ec130c4ba52d3c227dc8afb', '3715ea1cbd6cecefe5ea69b27e998a4b50d4a615ae19822689db7071cce57a7f'), 'z111/engine/trainer_candidate.py': ('f126fb256ccc69a01ea5b9886b8cf3b19dda0c955db2f0161b992add4c4d5645', '1d2aec4381bf7db156c52b64eef6e4f24f4fcfb30ab565964d7ebc796be6b293'), 'z111/exam/exam_bytes.py': ('291dc5f9a9716641fa7dc3598ed6ec01d9e4f9bf5a3f5917079a1d0f599d7756', '4a4f558577dd4ad3ecdb27ac1b7c50579466d188e4ac8b12ced7a409b97b4c64')}
++        actual_delta={n:(old_members.get(n),new_members.get(n)) for n in old_members.keys()|new_members.keys() if old_members.get(n)!=new_members.get(n)}
++        if reviewed_scoring_pair:
++            if actual_delta!=scoring_delta:raise ValueError('Scoring migration member digest mismatch.')
++        elif old_members.keys()!=new_members.keys() or (delta and delta not in approved):
++            raise ValueError('Different engine or materials; reviewed version-specific migration required. Existing state preserved.')
+         for n,h in asset_members(old).items():
+             f=root/n
+             if not f.is_file() or f.is_symlink() or (n not in MUTABLE and sha(f)!=h):raise ValueError('Existing immutable source changed.')
+@@ -241,7 +248,8 @@ def migrate(base):
+         d=new_archive(base);shutil.copytree(root,d/'new-workspace',ignore=shutil.ignore_patterns('__pycache__','*.pyc','*.lock'))
+         (d/'new-companion').mkdir()
+         with zipfile.ZipFile(new) as nz:
+-            for n in delta:write(d/'new-workspace'/n,nz.read(n))
++            for n in (actual_delta if reviewed_scoring_pair else delta):
++                if n not in MUTABLE:write(d/'new-workspace'/n,nz.read(n))
+         draft=base/'companion/draft.json'
+         if draft.is_file():
+             v=json.loads(draft.read_bytes());v['queue_held']=True;v['queue_mode']='review';write(d/'new-companion/draft.json',canonical(v))
+@@ -252,6 +260,11 @@ def migrate(base):
+         exam=base/'companion/exam-draft.json'
+         if exam.is_file():write(d/'new-companion/exam-draft.json',exam.read_bytes())
+         relocate(d/'new-workspace',root,newsum)
++        if reviewed_scoring_pair:
++            # Staged verification before publication: every historical state file stays byte-identical.
++            protected=lambda r:{n:sha(p) for n,p in files(r) if n.startswith(('runs/','records/','z111/curriculum/','z111/exam/sets/'))}
++            if protected(root)!=protected(d/'new-workspace'):raise ValueError('Migration changed protected training or exam history.')
++            check_tree(d/'new-workspace',new,str(root))
+         shutil.copyfile(new,d/'new-runtime.zip');shutil.copyfile(base/'runtime-next.sha256',d/'new-runtime.sha256')
+         import mobile_sequence as seq
+         seq.hold(base,'Compatible payload migration; manual review required.')
+diff --git a/pet/src/main/python/mobile_xray.py b/pet/src/main/python/mobile_xray.py
+index 72ee1d9..03f75da 100644
+--- a/pet/src/main/python/mobile_xray.py
++++ b/pet/src/main/python/mobile_xray.py
+@@ -81,6 +81,7 @@ def inspect(root,action,a):
+     if action=='xray-answers' or action=='talk':
+         from engine_candidate import CompletionBranch
+         from completion_candidate import observe
++        from byte_tracking import score
+         import curriculum_policy as cp
+         sealed,_,_=cp.load_catalog(root);m=CompletionBranch(meta['width']);m.params=params
+         if action=='talk':
+@@ -98,7 +99,8 @@ def inspect(root,action,a):
+             for target in b:
+                 right.append(max(range(257),key=lambda i:logits.get(i,0.))==target);h,logits=m.tick(target,h,edges)
+             margin=logits.get(256,0.)-max(logits.get(i,0.) for i in range(256))
+-            rows.append(dict(lesson=k,question=q.decode('utf-8','replace'),target=b.decode('utf-8','replace'),answer=v.raw.decode('utf-8','replace'),
++            bs=score(v,b)
++            rows.append(dict(byte_positions=bs["positions"],ordered_prefix_bytes=bs["prefix"],exact_bytes=bs["exact_bytes"],premature_stop=bs["premature_stop"],empty_stop=bs["empty_stop"],overrun=bs["overrun"],lesson=k,question=q.decode('utf-8','replace'),target=b.decode('utf-8','replace'),answer=v.raw.decode('utf-8','replace'),
+                 answer_hex=v.raw.hex(),eos=v.terminated,truncated=v.budget_exhausted,exact=v.raw==b and v.terminated,forced_bytes=right,forced_eos_margin=margin))
+         return dict(step=step,answers=rows,next_offset=o+n if o+n<len(items) else None)
+     if action=='xray-exam':
+diff --git a/source-engine/z111/engine/behavior_audit.py b/source-engine/z111/engine/behavior_audit.py
+index dc044f5..2980b6e 100644
+--- a/source-engine/z111/engine/behavior_audit.py
++++ b/source-engine/z111/engine/behavior_audit.py
+@@ -1,7 +1,8 @@
+ """Training-development contrasts only; no sealed exam access."""
+ from collections import Counter
+ import math
+-def audit(items, observations):
++from byte_tracking import premature_stop, summarize
++def audit(items, observations, track_bytes=False):
+     if not items or set(items)!=set(observations):raise ValueError("coverage")
+     groups={}
+     for k,(prompt,target,group) in items.items():
+@@ -18,11 +19,16 @@ def audit(items, observations):
+             collapse+=observations[a].raw==observations[b].raw
+             joint+=a in correct and b in correct
+     n=len(items)
+-    return dict(complete=len(correct)/n,runaway=sum(o.budget_exhausted for o in observations.values())/n,
+-        premature_eos=sum(o.terminated and not o.raw for o in observations.values())/n,same_ending_pairs=eligible,collapse=collapse/eligible if eligible else None,
++    result=dict(complete=len(correct)/n,runaway=sum(o.budget_exhausted for o in observations.values())/n,
++        premature_eos=sum(premature_stop(observations[k], a) for k,(_,a,_) in items.items())/n,same_ending_pairs=eligible,collapse=collapse/eligible if eligible else None,
+         joint=joint/eligible if eligible else None,
+         top_output_mass=max(Counter(o.raw for o in observations.values()).values())/n,
+         retained=sorted(correct))
++    if track_bytes:
++        result["byte_tracking"]=summarize(items, observations)
++        current={k:v for k,v in items.items() if (k-1)//100==(max(items)-1)//100}
++        result["current_set_byte_tracking"]=summarize(current,{k:observations[k] for k in current})
++    return result
+ def adapt_rate(rate,history):
+     if not .005<=rate<=.04:raise ValueError("rate")
+     if len(history)<50:return rate
+diff --git a/source-engine/z111/engine/connected_governance.py b/source-engine/z111/engine/connected_governance.py
+index 1acd418..c8fe6d4 100644
+--- a/source-engine/z111/engine/connected_governance.py
++++ b/source-engine/z111/engine/connected_governance.py
+@@ -23,6 +23,8 @@ class Controller:
+         decay=event["decay"] if event["earned"]<0 else 0.0
+         rows=reward_adam.step(self.opt,g,scale,decay)
+         if active():emit("reward_update",lesson=lesson,skill=skill,expected=answer.hex(),generated=obs.raw.hex(),terminated=obs.terminated,reward=event,scale=scale,loss=loss,weights=[dict(key=k,before=b.tolist(),after=self.model.params[k].tolist(),applied_scale=s.tolist(),decay=(e.tolist() if hasattr(e,"tolist") else e),gradient=g[k].tolist()) for k,(b,d,s,e) in rows.items()])
++        from byte_tracking import score
++        event["attempt_bytes"]=score(obs,answer)
+         return event,loss
+     def replay(self,skill,lesson,prompt,answer):
+         # Sleep replay: same reward-scaled Adam step using the lesson's stored multiplier; no new reward event.
+@@ -31,9 +33,9 @@ class Controller:
+         reward_adam.step(self.opt,g,scale,0.0)
+         if active():emit("reward_replay",lesson=lesson,skill=skill,scale=scale,loss=loss)
+         return scale,loss
+-    def assess(self,items,model=None):
++    def assess(self,items,model=None,track_bytes=False):
+         m=self.model if model is None else model
+-        return audit(items,{k:observe(m,q) for k,(q,a,group) in items.items()})
++        return audit(items,{k:observe(m,q) for k,(q,a,group) in items.items()},track_bytes=track_bytes)
+     def correct(self,gradients,items,tags,checkpoint,step,history,behavior,cohort=None):
+         if behavior not in ("runaway","context_collapse","premature_eos"):raise ValueError("unsupported diagnosis")
+         metric={"runaway":"runaway","context_collapse":"collapse","premature_eos":"premature_eos"}[behavior]
+diff --git a/source-engine/z111/engine/release-audit.json b/source-engine/z111/engine/release-audit.json
+index e6b3041..cb14ede 100644
+--- a/source-engine/z111/engine/release-audit.json
++++ b/source-engine/z111/engine/release-audit.json
+@@ -3,18 +3,19 @@
+   "locked_sha256": {
+     "adam-policy.json": "e953a40b7628b954ff971fabde14335f11efd0417adfe66f1dc6150008258aa1",
+     "adam_trial.py": "6967755f86fe9a23f4ebf535c5fe8dfe560f757c179a617b9ac5c4dcdb046342",
+-    "approval_journal_candidate.py": "26726dbeb5d59123ee174f49d5d959d8c421310b433aa9dc29481632c088ca8b",
++    "approval_journal_candidate.py": "63009ef5e8d740a6fe13de3046d509cf523af068a65a28fbbcf9ca3180c2939b",
+     "approval_reconcile_candidate.py": "6bf564fe41ba5f52c50a032d17f3c742127883f6b6fe3cf0c8f721b9daeb5d68",
+-    "behavior_audit.py": "be865ed9ce7e0762d67c9d99cf5f6a89b6377ca7f388a111b9182c5666ab6a18",
++    "behavior_audit.py": "f77284e72b73404f5a9c4e3fe8321b6a1a2436e3174f17901b1d02bc4f32bca6",
++    "byte_tracking.py": "3e843f89ff510f4a59e1ea486a2a45ff0eb938ff5dbc45d956a98921f073961a",
+     "checkpoint_adapter_candidate.py": "8970f0b8c8308fcb1c2ab3deecea2cfee49eec5d0a309754eb7fdc980a7cdb1f",
+     "completion_candidate.py": "daff62fa0ff50ac87e788ebf4213f941e534a3ad338b0f21902fb6a356795f9f",
+-    "connected_governance.py": "dd17a08d75b83a26559be646537f76255c58d87b3d572e10409c3b8c3c914dc9",
++    "connected_governance.py": "c6e69013f9d22fff2d48281366da81d24f2407bb9e8442cd02af58404480562f",
+     "continue_pack.py": "f0a980388f1e608b654e4744c6f12be78300b939f6bbfcfc2338806d3931caa4",
+     "curriculum_policy.py": "904059c5700e62a4cf83e93d779a5ec35426b5d21c15266d2a2cce2e600400ed",
+     "engine_candidate.py": "9812fbc1c0ebfa68e778cf9f8f8a5b31cf0818e62ac08fa8a042a3ec7cb0a79c",
+     "exam_catalog.py": "617b06c3d881e74f29d43a00dbfeed7edeb5fd7e09c667e2b3163faa0512643a",
+-    "governance_checkpoint.py": "c09d807a64f65f8f611f27217b85f9f9826a824fc2513a727a0cb6d155ff5dae",
+-    "joint_commit.py": "3bbdee0ce7e9b62714ff1362461603352b709eeb9d21fda3f8144188ed1388f0",
++    "governance_checkpoint.py": "169b9b14fecd922e9b5a2a79ae25c483970bc425b2126509a7d41855aa78c686",
++    "joint_commit.py": "ad94ca10f56f7a9ffd48ee96dfb0eade91bd74047bd563d801a36777cdc8e641",
+     "maintenance_candidate.py": "c507290c7e8e46c7d757c76d40d28512d34a71f4dab72b86e967b450df7c0e97",
+     "make_release_audit.py": "6b1f1b3b6257e9aff42cf5b0b566ea3c241e895df0c79524691b0f265ad4f15a",
+     "owner.py": "71160d3232c0916975bb156d30775ef4fd88c2d51014f9e18793833c4855d908",
+@@ -32,16 +33,17 @@
+     "retention_trial.py": "8c0ce2b128418eafb08a2f88095efad567a828252c32a3b1ffaf5ee2e56f720d",
+     "reward_adam.py": "5b3a37ff9a7fcb3c853324d38d255f047bff2f45b86c625e6e00f5836ffe0580",
+     "reward_tags.py": "36fc7a6cb5bcf315b91b09389f45af1efa261099cf6239ac8d701826b5d11bc2",
+-    "reward_v2.py": "efc402aa3b882e3e7024aa1c9e6bf7a61f9f8c0bf2e07c279332db39416a8728",
++    "reward_v2.py": "ab05b451f969542f4c2ff37dec2209a4c63ba29e800c17012e3ca8eaa6d2ea58",
+     "rollback.py": "8419244cdeeed53ce399137bda87a017a6d8fca3be0213501ac5191d9a0c06db",
+     "run_control.py": "9b79b5793f169d7e96cd70f52fa858008935548172773024af12ed12c99feecf",
+     "settings-policy.json": "77d65ed7e3b8de2fb6b7437cde0cca616ae14d57bbb46fbc04dfd4a62061fbd9",
+     "settings_policy.py": "8f3268fde205691585affca898bd543e51dd7532269f923625d207024b97cab3",
+     "share_policy.py": "a18e4e5e9e369fcddafc60c80a8a2c8b758881aa7d198ae183c22424217d192e",
++    "shared_pathways.py": "34a9751915e3b17e7c2117f78df9fdb13d43b917ca5026c3e3145b5424d57824",
+     "sleep_connected.py": "2d6b4f5f1720e9ae9f86bbfe9b8305380c258131fe9d31edff307663a62d6269",
+     "sleep_diagnostics.py": "efbbbd9ad0bf291d05faa4e16ecd097eb1a42fcd1e49b8fac8fa4e7b9bf4fae8",
+     "sleep_rehabilitation.py": "7b2e43efae034eeb48ba02e04b5db0c1a7208583e42c8c0bf30ab36e744e831a",
+-    "sleep_transaction.py": "8cdb3992b4d5ec180853ff31a7d46374efd68307ea66fa4bbee898bbffad4a2f",
++    "sleep_transaction.py": "2313e2eeb4ad908da6e9e52aba9dbf69b3bb004c5bde96403213d5e5ce3d8d2e",
+     "sleep_xray.py": "6934ceb1a4ddbd209b9fe40f7a07c43d919cbae33d99a585d2c060130e493746",
+     "structural_candidate.py": "6dc93ebb87e0609efa4006e12cc34f490f1f373fd3e65f9d100fa13853338458",
+     "test_adam_trial.py": "974355e32057a6818788f6a3233cc3c3794efe48c4b92d6cf748479c53f16518",
+@@ -52,6 +54,7 @@
+     "test_behavior_audit.py": "135345cacf039e253fe362811f3d7e37a984b3eb9d2592f886ff0554fb34c45c",
+     "test_birth_protection.py": "50f98b95fe4a94216a4f80e11ad928a8c66cfe5e233d8c2e390f3fa5a6e1c366",
+     "test_boundary_surgery.py": "dfa913dd0faeb5a505fdc8b615739ac9819aa393d76bd8a5c1731757e6b566c8",
++    "test_byte_tracking.py": "198237e143c1d0581fbe34b5d25788ac1ab3fdc34e6c750808b92f5d79163a30",
+     "test_completion_candidate.py": "2b3c1e7183db723e5186e88725868631fb3fbe312596aeb005b8d5dec88cf53b",
+     "test_connected_governance.py": "69196c3a4c2dc7224553e1dd999c392a68cd94b1e2997e114b84b984c36b7672",
+     "test_engine_candidate.py": "fa5fbe8c02cf23d33f75abb575b26ee62a9c94ba371bda2c1e78f4169aab58da",
+@@ -68,7 +71,7 @@
+     "test_retention_trial.py": "916710d0233d498eb0227538914d522d54d4421c1062ec160664ecb946e1143a",
+     "test_reward_adam.py": "b7fc5b6d456488d9628b52901316de168cefcfa38f0c811633cd61a4d36e65ff",
+     "test_reward_tags.py": "7e62dc9feaaf287a61f740bd0ed82bdd801f378f54a83ef33d2631c3612b6d49",
+-    "test_reward_v2.py": "fca63df6b51c01f939a02df0e3e5f08fa47120c08ec130c4ba52d3c227dc8afb",
++    "test_reward_v2.py": "3715ea1cbd6cecefe5ea69b27e998a4b50d4a615ae19822689db7071cce57a7f",
+     "test_rollback.py": "0099ad278ed8512a1cd1ae1913ad5f7cf04f11e327c26e842a97e67456187596",
+     "test_rollback_recovery.py": "09835b351e812c48ac7e9ffb03bde2861c96986b228f88fe3d7c40bdcb4c4234",
+     "test_s28.py": "0c57d3100d88927a9f0a84bf66928325578bd654fb2ff58ee93f313cab2721f8",
+@@ -80,7 +83,7 @@
+     "test_trainer_candidate.py": "d5ffca6c1cbe1b0444c48245729c4b4aa99b0c5c494b71a9991b42e26598107c",
+     "test_z111_settings.py": "a172a16a1bff555c1e639bded784523c47bfc359624b28aadd3ecabf648a681d",
+     "test_zeddybase_isolation.py": "257c57f4bf2b8bb435c7764de47cda48a5e0c1878f14706b548db8545786ec78",
+-    "trainer_candidate.py": "f764b30621237323f8d60fd69f05274774590b8fd9e95d22789390274f64f05a",
++    "trainer_candidate.py": "1d2aec4381bf7db156c52b64eef6e4f24f4fcfb30ab565964d7ebc796be6b293",
+     "use_prune.py": "efbdc6ba8580bae1f4a9eae4081e370b2dec589d66b7b1ac249caa0922ca65d4",
+     "z111-settings.json": "e75cc7777f41a666c084eba4f5b9b988b9120058c130b7e865e80f0a714905cd"
+   },
+diff --git a/source-engine/z111/engine/reward_v2.py b/source-engine/z111/engine/reward_v2.py
+index 6369974..41e4471 100644
+--- a/source-engine/z111/engine/reward_v2.py
++++ b/source-engine/z111/engine/reward_v2.py
+@@ -7,6 +7,7 @@ from dataclasses import dataclass
+ import json
+ from pathlib import Path
+ from behavior_audit import adapt_rate
++from byte_tracking import premature_stop
+ SETTINGS=json.loads(Path(__file__).with_name("z111-settings.json").read_text())
+ def _check():
+     s=SETTINGS
+@@ -27,7 +28,7 @@ def classify(obs, target):
+     if not target: raise ValueError("empty target")
+     if obs.terminated and obs.budget_exhausted: raise ValueError("inconsistent observation")
+     if obs.terminated and obs.raw==target: return "complete"
+-    if obs.terminated and not obs.raw: return "premature_eos"
++    if premature_stop(obs, target): return "premature_eos"
+     if obs.budget_exhausted: return "runaway"
+     if obs.raw.startswith(target): return "overrun" if len(obs.raw)>len(target) else "unterminated"
+     if obs.raw and target.startswith(obs.raw): return "partial"
+diff --git a/source-engine/z111/engine/sleep_transaction.py b/source-engine/z111/engine/sleep_transaction.py
+index f471b65..88b89ad 100644
+--- a/source-engine/z111/engine/sleep_transaction.py
++++ b/source-engine/z111/engine/sleep_transaction.py
+@@ -5,6 +5,7 @@ from sleep_connected import sleep
+ from structural_candidate import reorganize
+ from regulated_growth_candidate import GrowthAudit
+ from completion_candidate import training_targets
++from byte_tracking import premature_stop, STOP_METRIC_VERSION
+ def anchor(m,o,step):
+     state=dict(step=step,width=m.width,clock=o.step,params={k:v.tolist() for k,v in m.params.items()},moments={k:v.tolist() for k,v in o.m.items()},variance={k:v.tolist() for k,v in o.v.items()})
+     return hashlib.sha256(json.dumps(state,sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+@@ -108,6 +109,8 @@ def automatic_correction(c,items,meta,step,committed=None):
+     cohorts.setdefault("premature_eos",sorted(items))
+     if pairs:cohorts.setdefault("context_collapse",sorted(k for ks in pairs for k in ks))
+     history=meta.setdefault("intervention_history",[])
++    if not any(x.get("behavior")=="premature_eos" and x.get("metric_version")==STOP_METRIC_VERSION for x in history):
++        cohorts["premature_eos"]=sorted(items)  # new metric, fresh fixed cohort including vocabulary lessons
+     observation_anchor=anchor(observed.model,observed.opt,step)
+     def population(behavior):
+         ids=cohorts.get(behavior,[])
+@@ -117,9 +120,9 @@ def automatic_correction(c,items,meta,step,committed=None):
+         if not cohort:continue
+         rate=observed.assess(cohort)[metric]
+         if rate is None:continue
+-        history.append(dict(checkpoint=observation_anchor,step=step,behavior=behavior,rate=rate,confirmed=rate>0))
++        history.append(dict(checkpoint=observation_anchor,step=step,behavior=behavior,rate=rate,confirmed=rate>0,**({"metric_version":STOP_METRIC_VERSION} if behavior=="premature_eos" else {})))
+     for behavior,metric in (("premature_eos","premature_eos"),("runaway","runaway"),("context_collapse","collapse")):
+-        h=[x for x in history if x["behavior"]==behavior]
++        h=[x for x in history if x["behavior"]==behavior and (behavior!="premature_eos" or x.get("metric_version")==STOP_METRIC_VERSION)]
+         if not intervention_gate(h,{"candidate":True}):continue
+         cohort=population(behavior)
+         if not cohort:continue
+@@ -153,5 +156,5 @@ def debt_failures(c,cohort,metric):
+     if metric=="collapse":
+         for ks in pairs:
+             if all(k in cohort for k in ks) and observations[ks[0]].raw==observations[ks[1]].raw:collapsed.update(ks)
+-    bad=[k for k in cohort if any(lesson==k and v["debt"]>0 for (_,lesson),v in c.reward.state.items()) and (observations[k].budget_exhausted if metric=="runaway" else (observations[k].terminated and not observations[k].raw) if metric=="premature_eos" else k in collapsed)]
++    bad=[k for k in cohort if any(lesson==k and v["debt"]>0 for (_,lesson),v in c.reward.state.items()) and (observations[k].budget_exhausted if metric=="runaway" else premature_stop(observations[k], cohort[k][1]) if metric=="premature_eos" else k in collapsed)]
+     return bad
+diff --git a/source-engine/z111/engine/test_reward_v2.py b/source-engine/z111/engine/test_reward_v2.py
+index 625ae20..5f24c27 100644
+--- a/source-engine/z111/engine/test_reward_v2.py
++++ b/source-engine/z111/engine/test_reward_v2.py
+@@ -3,7 +3,8 @@ from reward_v2 import RewardV2, Observation, classify, steep, scale_of, CAP, STE
+ assert (STEP, CAP, SPECIAL, STEEP, STEEP_CAP) == (1., 25., 33., 1., 5)
+ assert classify(Observation(b"a", True), b"a") == "complete"
+ assert classify(Observation(b"aaaa", False, True), b"a") == "runaway"
+-assert classify(Observation(b"ca", True), b"cat") == "partial"
++assert classify(Observation(b"ca", True), b"cat") == "premature_eos"
++assert classify(Observation(b"ca", False), b"cat") == "partial"
+ assert steep(Observation(b"", True)) and steep(Observation(b"  ", True)) and not steep(Observation(b"a b", True))
+ r = RewardV2()
+ # a wrong answer moves 1%, a right one moves back 1%
+diff --git a/source-engine/z111/engine/trainer_candidate.py b/source-engine/z111/engine/trainer_candidate.py
+index 0389ebb..09aba0f 100644
+--- a/source-engine/z111/engine/trainer_candidate.py
++++ b/source-engine/z111/engine/trainer_candidate.py
+@@ -121,6 +121,8 @@ class Trainer:
+         self.opt.step+=self.meta["sleep_updates"]
+         try:event,loss=self.c.wake(skill,k,q,a,step)
+         finally:self.opt.step-=self.meta["sleep_updates"]
++        if (step-1)%100==0:self.meta["awake_attempts"]=[]
++        self.meta.setdefault("awake_attempts",[]).append(dict(lesson=k,step=step,**event["attempt_bytes"]))
+         if event.get("intervene"):self.meta.setdefault("intervene",[]).append(dict(step=step,lesson=k,steep_in_set=event["steep_in_set"]))
+         self.items[k]=(q,a,None);self.recent.append(k)
+         partner=self.contrasts.get(k)
+@@ -162,7 +164,8 @@ class Trainer:
+         if len(self.tags)!=1:raise PermissionError("single attributed tag required")
+         tag=self.tags[0]
+         if tag.reason not in ("runaway","context_collapse","premature_eos"):raise PermissionError("unsupported restored diagnosis")
+-        history=[x for x in self.meta.get("intervention_history",[]) if x["behavior"]==tag.reason]
++        from byte_tracking import STOP_METRIC_VERSION
++        history=[x for x in self.meta.get("intervention_history",[]) if x["behavior"]==tag.reason and (tag.reason!="premature_eos" or x.get("metric_version")==STOP_METRIC_VERSION)]
+         actual=anchor(self.model,self.opt,step)
+         rebound=replace(tag,checkpoint=actual)
+         from sleep_transaction import debt_failures
+@@ -185,12 +188,25 @@ class Trainer:
+     def measurements(self):
+         from recurrent_behavior import compare
+         from collections import Counter
+-        stats=self.c.assess(self.items)
++        stats=self.c.assess(self.items,track_bytes=True)
+         pairs={}
+         for q,a,g in self.items.values():
+             if g is not None:pairs.setdefault(g,[]).append(q)
+         rr=compare(self.model,[tuple(v) for v in pairs.values() if len(v)==2])
+-        return dict(reward_positive=sum(v["positive"] for v in self.c.reward.state.values()),reward_debt=sum(v["debt"] for v in self.c.reward.state.values()),reward_lessons=len(self.c.reward.state),complete=stats["complete"],runaway=stats["runaway"],collapse=stats["collapse"],matched_pairs=stats["same_ending_pairs"],recurrent_normal_same=sum(x["same_output"] for x in rr["normal"]),recurrent_ablated_same=sum(x["same_output"] for x in rr["ablated"]),recurrent_logit_distance=sum(x["logits"] for x in rr["normal"]),ablated_logit_distance=sum(x["logits"] for x in rr["ablated"]),edges=dict(Counter(k.split(":")[0] for k in self.model.params)),low_weights=sum(int(abs(v[0])<.01) for v in self.model.params.values()),protected_weights=len(birth_protected(self.meta)&set(self.model.params)),sleep_cycles=self.meta.get("sleep_cycles",0),saturation=self.meta["sat"],rehabilitation_attempts=len(self.meta.get("rehabilitation",[])))
++        bt=stats["current_set_byte_tracking"]; positions=bt["position_accuracy"]
++        attempts=self.meta.get("awake_attempts",[])
++        return dict(awake_attempts=len(attempts),awake_attempts_exact=sum(x["complete"] for x in attempts),
++                    awake_attempts_early_stops=sum(x["premature_stop"] for x in attempts),
++                    awake_attempts_prefix_bytes=sum(x["prefix"] for x in attempts),
++                    awake_attempts_positional_bytes=sum(sum(x["positions"]) for x in attempts),
++                    awake_attempts_target_bytes=sum(len(x["positions"]) for x in attempts),
++                    current_set_exact=bt["complete"],current_set_attempts=bt["lessons"],
++                    current_set_early_stops=bt["premature_stop"],current_set_empty_stops=bt["empty_stop"],
++                    current_set_prefix_bytes=bt["ordered_prefix_bytes"],current_set_positional_bytes=bt["positional_bytes_correct"],
++                    current_set_target_bytes=bt["answer_bytes"],current_set_overruns=bt["overrun"],
++                    **{f"current_set_{role}_right":v[0] for role,v in positions.items()},
++                    **{f"current_set_{role}_total":v[1] for role,v in positions.items()},
++                    reward_positive=sum(v["positive"] for v in self.c.reward.state.values()),reward_debt=sum(v["debt"] for v in self.c.reward.state.values()),reward_lessons=len(self.c.reward.state),complete=stats["complete"],premature_eos=stats["premature_eos"],byte_tracking=stats["byte_tracking"],current_set_byte_tracking=stats["current_set_byte_tracking"],runaway=stats["runaway"],collapse=stats["collapse"],matched_pairs=stats["same_ending_pairs"],recurrent_normal_same=sum(x["same_output"] for x in rr["normal"]),recurrent_ablated_same=sum(x["same_output"] for x in rr["ablated"]),recurrent_logit_distance=sum(x["logits"] for x in rr["normal"]),ablated_logit_distance=sum(x["logits"] for x in rr["ablated"]),edges=dict(Counter(k.split(":")[0] for k in self.model.params)),low_weights=sum(int(abs(v[0])<.01) for v in self.model.params.values()),protected_weights=len(birth_protected(self.meta)&set(self.model.params)),sleep_cycles=self.meta.get("sleep_cycles",0),saturation=self.meta["sat"],rehabilitation_attempts=len(self.meta.get("rehabilitation",[])))
+     def save(self,root,parent=None):
+         step=self.meta["step"];f=Path(root)/f"neural-{step:05d}.npz"
+         if self.meta["data_hash"]!="fixture":
+diff --git a/source-engine/z111/exam/exam_bytes.py b/source-engine/z111/exam/exam_bytes.py
+index e3ce70f..080a35f 100644
+--- a/source-engine/z111/exam/exam_bytes.py
++++ b/source-engine/z111/exam/exam_bytes.py
+@@ -1,70 +1,40 @@
+-"""R12 W001 byte exam (read-only on the run). Scores byte usage, not answers: EOS and anything after the
+-character's bytes are ignored. Exam prompts ('echo: X') never appear in W001 (release checks this).
+-  per character : how many of its bytes come out in the right place, in order
+-  per byte value: how often it is produced where it is expected (lead bytes and second/third bytes separately)
+-  utf-8         : for multi-byte characters, whether the lead byte is followed by a valid continuation byte
+-  map           : weights whose output is each byte; weights shared across characters (removal hurts 2+)
+-Usage: python3 -I exam_bytes.py <step> [--ablate]   -> writes exam-<step>.json / .md in live-runs/<run>-exam/"""
+-import sys, json, collections
++"""Autonomous byte X-ray of a verified committed training checkpoint; optional exhaustive shared-weight ablation.
++Usage: python3 -I exam_bytes.py STEP [--start LESSON] [--end LESSON] [--ablate]
++No sealed exam material, neural writes, or training. Reports go in the existing run's exam-report directory.
++"""
++import argparse,hashlib,json,sys
+ from pathlib import Path
+-REPO = Path(__file__).resolve().parents[2]
+-sys.path[:0] = [str(REPO / "z111/engine"), str(REPO)]
+-import trainer_candidate as tc
++REPO=Path(__file__).resolve().parents[2]
++sys.path[:0]=[str(REPO/'z111/engine'),str(REPO)]
++from byte_tracking import score,summarize
+ from completion_candidate import observe
+-step = int(sys.argv[1]); ABLATE = "--ablate" in sys.argv
+-root = Path(tc.RUN["run_dir"]); out_dir = root.parent / (root.name + "-exam"); out_dir.mkdir(exist_ok=True)   # outside the run folder
+-items = json.loads((REPO / tc.RUN["sealed_exam_file"]).read_text())["items"]
+-m, _, _ = tc.Trainer.load_neural(root / f"neural-{step:05d}.npz")
+-
+-def run(model, it, budget=8):
+-    o = observe(model, it["prompt"].encode(), budget); want = it["answer"].encode(); got = o.raw
+-    inplace = 0
+-    for i, b in enumerate(want):
+-        if i < len(got) and got[i] == b: inplace += 1
+-        else: break
+-    lead_ok = len(got) > 0 and got[0] == want[0]
+-    cont_valid = len(want) == 1 or (len(got) > 1 and 0x80 <= got[1] <= 0xBF)
+-    return dict(c=it["answer"], bytes=len(want), inplace=inplace, all_bytes=inplace == len(want), lead=lead_ok,
+-                cont_valid=cont_valid, got=got[:4].hex())
+-res = [run(m, it) for it in items]
+-by_byte = collections.defaultdict(lambda: [0, 0])          # (byte, role) -> [right, asked]
+-for r, it in zip(res, items):
+-    want = it["answer"].encode()
+-    for i, b in enumerate(want):
+-        key = (b, "lead" if i == 0 else "cont")
+-        by_byte[key][1] += 1; by_byte[key][0] += int(r["inplace"] > i)
+-into = collections.Counter(int(k.split(":")[2]) for k in m.params if k[0] in "do")
+-need = sorted({b for it in items for b in it["answer"].encode()})
+-single = [r for r in res if r["bytes"] == 1]; multi = [r for r in res if r["bytes"] > 1]
+-summary = dict(step=step, weights=len(m.params),
+-    single_byte=dict(n=len(single), right=sum(r["all_bytes"] for r in single)),
+-    multi_byte=dict(n=len(multi), all_bytes=sum(r["all_bytes"] for r in multi), lead_right=sum(r["lead"] for r in multi),
+-                    second_byte_valid=sum(r["cont_valid"] for r in multi)),
+-    bytes_in_place=f"{sum(r['inplace'] for r in res)} of {sum(r['bytes'] for r in res)}",
+-    distinct_bytes=dict(needed=len(need), produced_somewhere=sum(1 for k, v in by_byte.items() if v[0] > 0),
+-                        with_a_weight=sum(1 for b in need if into[b] > 0)),
+-    byte_table={f"0x{b:02x}:{role}": f"{v[0]}/{v[1]}" for (b, role), v in sorted(by_byte.items())})
+-if ABLATE:
+-    hits = [it for it, r in zip(items, res) if r["inplace"] > 0]
+-    base = {it["answer"]: r["inplace"] for it, r in zip(items, res)}
+-    serves = {}
+-    for k in list(m.params):
+-        keep = m.params.pop(k)
+-        try: broke = [it["answer"] for it in hits if run(m, it)["inplace"] < base[it["answer"]]]
+-        finally: m.params[k] = keep
+-        if broke: serves[k] = broke
+-    kind = {"d": "direct", "i": "into hidden", "o": "hidden out", "r": "memory"}
+-    shared = {k: v for k, v in serves.items() if len(v) >= 2}
+-    summary["weights_carrying_bytes"] = len(serves)
+-    summary["shared_2plus"] = dict(n=len(shared), kinds=dict(collections.Counter(kind[k[0]] for k in shared)),
+-                                   top={k: "".join(v)[:40] for k, v in sorted(shared.items(), key=lambda x: -len(x[1]))[:10]})
+-(out_dir / f"exam-{step:05d}.json").write_text(json.dumps(dict(summary=summary, items=res), ensure_ascii=False, indent=1))
+-md = [f"# W001 byte exam at lesson {step}", "", f"weights {summary['weights']}",
+-      f"- single-byte characters right: {summary['single_byte']['right']} of {summary['single_byte']['n']}",
+-      f"- multi-byte: all bytes {summary['multi_byte']['all_bytes']}, lead byte right {summary['multi_byte']['lead_right']}, "
+-      f"valid second byte {summary['multi_byte']['second_byte_valid']} (of {summary['multi_byte']['n']})",
+-      f"- bytes in place: {summary['bytes_in_place']}",
+-      f"- distinct bytes: {summary['distinct_bytes']}"]
+-if ABLATE: md.append(f"- weights carrying bytes {summary['weights_carrying_bytes']}, shared by 2+: {summary['shared_2plus']}")
+-(out_dir / f"exam-{step:05d}.md").write_text("\n".join(md) + "\n")
+-print("\n".join(md))
++from shared_pathways import map_shared
++def main():
++    import trainer_candidate as tc
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('step',type=int);p.add_argument('--start',type=int,default=1);p.add_argument('--end',type=int);p.add_argument('--ablate',action='store_true');p.add_argument('--run-dir',type=Path);args=p.parse_args()
++    root=args.run_dir or Path(tc.RUN['run_dir']);
++    if root.name!=tc.RUN['run_id']:raise ValueError('run identity')
++    step=args.step; end=args.end if args.end is not None else step
++    if not 1<=args.start<=end<=step:raise ValueError('lesson range')
++    sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
++    parent=None
++    for k in range(0,step+1,25):
++        j=root/f'joint-{k:05d}.json'; marker=json.loads(j.read_bytes())
++        if marker.get('run_id')!=tc.RUN['run_id'] or marker['step']!=k or marker['parent']!=parent:raise ValueError('checkpoint chain')
++        for name,digest in ((marker['checkpoint'],marker['neural_sha']),(marker['governance'],marker['governance_sha'])):
++            if Path(name).name!=name or sha(root/name)!=digest:raise ValueError('checkpoint integrity')
++        parent=sha(j)
++    if marker['step']!=step:raise ValueError('not a committed checkpoint')
++    model,_,meta=tc.Trainer.load_neural(root/marker['checkpoint'])
++    if meta['step']!=step:raise ValueError('checkpoint step')
++    items={k:(bytes.fromhex(q),bytes.fromhex(a),g) for k,q,a,g in meta['presented'] if args.start<=k<=end}
++    if set(items)!=set(range(args.start,end+1)):raise ValueError('presented lesson coverage')
++    obs={k:observe(model,q) for k,(q,a,g) in items.items()}
++    report=dict(schema='zeddy-byte-xray-v2',step=step,checkpoint_sha=marker['neural_sha'],start=args.start,end=end,weights=len(model.params),summary=summarize(items,obs),
++                items={str(k):score(obs[k],a) for k,(q,a,g) in items.items()})
++    if args.ablate:report['shared_pathways']=map_shared(model,items,obs)
++    out=root.with_name(root.name+'-exam');out.mkdir(exist_ok=True)
++    path=out/f'byte-xray-{step:05d}-{args.start}-{end}{"-shared" if args.ablate else ""}.json'
++    tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(report,indent=2));tmp.replace(path)
++    print(json.dumps(dict(file=str(path),summary=report['summary'],shared={k:v for k,v in report.get('shared_pathways',{}).items() if k!='weights'})))
++if __name__=='__main__':main()
+diff --git a/tests/test_mobile_xray_fixture.py b/tests/test_mobile_xray_fixture.py
+index a632a4c..1f602dd 100644
+--- a/tests/test_mobile_xray_fixture.py
++++ b/tests/test_mobile_xray_fixture.py
+@@ -36,6 +36,10 @@ with tempfile.TemporaryDirectory(prefix='zb-xray-fixture-') as d:
+     h=ok('xray-weight-history',key=key)['history'];assert h[0]['weight'] is None and h[1]['weight']==.123,h
+     c=ok('xray-characters');assert c['characters'] and c['inputs'],c
+     a=ok('xray-answers');assert len(a['answers'])==25 and 'forced_eos_margin' in a['answers'][0],a
++    for v in a['answers']:
++        assert len(v['byte_positions'])==len(v['target'].encode()) and 0<=v['ordered_prefix_bytes']<=len(v['byte_positions'])
++        assert v['exact']==(v['exact_bytes'] and v['eos'])
++        assert v['premature_stop']==(v['eos'] and len(bytes.fromhex(v['answer_hex']))<len(v['target'].encode()))
+     assert ok('xray-history')['checkpoints'][-1]['step']==25
+     (rd/'sleep-xray.jsonl').write_text(json.dumps(dict(event='cycle_start',step=100,weights=2,secret='not an allowed field value'))+'\n')
+     e=ok('xray-sleep')['events'][0];assert e['event']=='cycle_start' and e['secret'] is None,e
+diff --git a/source-engine/z111/engine/byte_tracking.py b/source-engine/z111/engine/byte_tracking.py
+new file mode 100644
+index 0000000..e1036b7
+--- /dev/null
++++ b/source-engine/z111/engine/byte_tracking.py
+@@ -0,0 +1,42 @@
++"""Autonomous raw byte diagnostics, independent of reward and optimizer."""
++from collections import Counter, defaultdict
++STOP_METRIC_VERSION=2
++PUNCT=set(b'!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')
++def premature_stop(obs, target):
++    return obs.terminated and len(obs.raw)<len(target)
++def score(obs, target):
++    got=obs.raw
++    positions=[i<len(got) and got[i]==b for i,b in enumerate(target)]
++    prefix=0
++    for ok in positions:
++        if not ok:break
++        prefix+=1
++    exact_bytes=got==target
++    return dict(positions=positions,prefix=prefix,exact_bytes=exact_bytes,
++                complete=exact_bytes and obs.terminated,terminated=obs.terminated,
++                premature_stop=premature_stop(obs,target),empty_stop=obs.terminated and not got,
++                short_matching_prefix=premature_stop(obs,target) and got==target[:len(got)],
++                overrun=len(got)>len(target),runaway=obs.budget_exhausted,
++                raw_hex=got.hex())
++def summarize(items, observations):
++    count=Counter(); slots=defaultdict(lambda:[0,0]); by_byte=defaultdict(lambda:[0,0])
++    for k,(_,target,_) in items.items():
++        s=score(observations[k],target)
++        count['lessons']+=1
++        for key in ('complete','exact_bytes','terminated','premature_stop','empty_stop','short_matching_prefix','overrun','runaway'):
++            count[key]+=int(s[key])
++        count['ordered_prefix_bytes']+=s['prefix']
++        count['answer_bytes']+=len(target)
++        count['positional_bytes_correct']+=sum(s['positions'])
++        for i,(b,ok) in enumerate(zip(target,s['positions'])):
++            roles=['first' if i==0 else 'final' if i==len(target)-1 else 'middle']
++            if len(target)==1:roles.append('final')
++            if 65<=b<=90:roles+=['uppercase']
++            if 97<=b<=122:roles+=['lowercase']
++            if b in PUNCT:roles+=['punctuation']
++            for role in roles:
++                slots[role][0]+=int(ok);slots[role][1]+=1
++            role='first' if i==0 else 'final' if i==len(target)-1 else 'middle'
++            row=by_byte[(b,role)];row[0]+=int(ok);row[1]+=1
++    for role in ('first','middle','final','uppercase','lowercase','punctuation'):slots[role]
++    return dict(count,position_accuracy=dict(slots),by_byte={f'0x{b:02x}:{r}':v for (b,r),v in sorted(by_byte.items())})
+diff --git a/source-engine/z111/engine/shared_pathways.py b/source-engine/z111/engine/shared_pathways.py
+new file mode 100644
+index 0000000..038a3f8
+--- /dev/null
++++ b/source-engine/z111/engine/shared_pathways.py
+@@ -0,0 +1,33 @@
++"""Read-only single-edge ablations. Exact support and emerging ordered-prefix support remain separate."""
++from collections import Counter
++from completion_candidate import observe
++from byte_tracking import score
++class EdgeView:
++    def __init__(self,model,edges):self.model=model;self._edges=edges
++    def edges(self):return self._edges
++    def tick(self,*args):return self.model.tick(*args)
++def map_shared(model,items,observations=None):
++    observations=observations if observations is not None else {k:observe(model,q) for k,(q,a,g) in items.items()}
++    baseline={k:score(observations[k],a) for k,(q,a,g) in items.items()}
++    hits=[k for k,s in baseline.items() if s['prefix'] or s['complete']]
++    edges=model.edges(); rows={}
++    for edge in edges if hits else ():
++        key=edge[0]; view=EdgeView(model,[e for e in edges if e[0]!=key]);exact=[];prefix=[];lost_positions={}
++        for k in hits:
++            q,a,_=items[k]; old=baseline[k]; new=score(observe(view,q),a)
++            if old['complete'] and not new['complete']:exact.append(k)
++            lost=[i for i in range(old['prefix']) if i>=new['prefix']]
++            if lost:prefix.append(k);lost_positions[str(k)]=lost
++        if exact or prefix:
++            distinct=lambda ids:len({items[k][1] for k in ids})
++            rows[key]=dict(exact_lessons=exact,exact_distinct_answers=distinct(exact),
++                           prefix_lessons=prefix,prefix_distinct_answers=distinct(prefix),prefix_lost_positions=lost_positions)
++    shared_exact={k:v for k,v in rows.items() if v['exact_distinct_answers']>=2}
++    shared_prefix={k:v for k,v in rows.items() if v['prefix_distinct_answers']>=2}
++    return dict(method='single-edge omission; no model mutation; distinct raw targets, not repeated prompts',
++                tested_edges=len(edges) if hits else 0,total_edges=len(edges),eligible_lessons=len(hits),
++                supporting_weights=len(rows),shared_exact_weights=len(shared_exact),shared_prefix_weights=len(shared_prefix),
++                solo_exact_weights=sum(v['exact_distinct_answers']==1 for v in rows.values()),
++                solo_prefix_weights=sum(v['prefix_distinct_answers']==1 for v in rows.values()),
++                exact_shared_by_family=dict(Counter(k.split(':')[0] for k in shared_exact)),
++                prefix_shared_by_family=dict(Counter(k.split(':')[0] for k in shared_prefix)),weights=rows)
+diff --git a/source-engine/z111/engine/test_byte_tracking.py b/source-engine/z111/engine/test_byte_tracking.py
+new file mode 100644
+index 0000000..f38ea45
+--- /dev/null
++++ b/source-engine/z111/engine/test_byte_tracking.py
+@@ -0,0 +1,43 @@
++from byte_tracking import score,summarize,STOP_METRIC_VERSION
++from behavior_audit import audit
++from reward_v2 import Observation,classify,RewardV2
++from shared_pathways import map_shared
++from completion_candidate import observe
++from engine_candidate import CompletionBranch
++from sleep_transaction import debt_failures
++import numpy as np
++from types import SimpleNamespace
++a=b'Pow!'
++cases=[(Observation(a,True),'complete'),(Observation(b'Po',True),'premature_eos'),(Observation(b'X',True),'premature_eos'),(Observation(b'',True),'premature_eos'),(Observation(b'Pow?',True),'incorrect'),(Observation(a+b' ',True),'overrun'),(Observation(a,False,True),'runaway'),(Observation(b'Po',False),'partial')]
++for o,want in cases:
++ assert classify(o,a)==want
++ assert score(o,a)['complete']==(want=='complete')
++ assert RewardV2().observe('s',1,o,a,1)['positive']==(100. if want=='complete' else 0.)
++s=score(Observation(b'PXw!',True),a);assert s['prefix']==1 and s['positions']==[True,False,True,True]
++items={1:(b'1',a,None),2:(b'2',a,None),3:(b'3',a,None)}
++obs={1:Observation(b'Po',True),2:Observation(a,True),3:Observation(b'PXw!',True)}
++v=audit(items,obs,track_bytes=True); assert v['complete']==1/3 and v['premature_eos']==1/3
++assert v['byte_tracking']['ordered_prefix_bytes']==7 and v['byte_tracking']['positional_bytes_correct']==9
++assert v['byte_tracking']['position_accuracy']['middle']==[4,6]
++assert v['byte_tracking']['position_accuracy']['punctuation']==[2,3]
++assert v['byte_tracking']['position_accuracy']['uppercase']==[3,3]
++# Shared stop: AB and CB use the same B->STOP edge. A repeated AB prompt does not inflate distinct target count.
++m=CompletionBranch()
++for key in ('d:49:65','d:50:67','d:51:65','d:65:66','d:67:66','d:66:256'):m.params[key]=np.array([2.])
++items={1:(b'1',b'AB',None),2:(b'2',b'CB',None),3:(b'3',b'AB',None)}
++original={k:v.copy() for k,v in m.params.items()}
++r=map_shared(m,items);assert r['tested_edges']==6 and r['shared_exact_weights']==1
++assert r['weights']['d:66:256']['exact_distinct_answers']==2 and r['weights']['d:66:256']['prefix_distinct_answers']==0
++assert r['weights']['d:65:66']['exact_distinct_answers']==1
++assert set(m.params)==set(original) and all(np.array_equal(v,original[k]) for k,v in m.params.items())
++# A genuinely common prefix edge supports two different words even when neither completes.
++m2=CompletionBranch();m2.params={'d:49:65':np.array([2.]),'d:50:65':np.array([2.]),'d:65:66':np.array([2.]),'d:66:256':np.array([2.])}
++r=map_shared(m2,{1:(b'1',b'ABX',None),2:(b'2',b'ABY',None)})
++assert r['shared_exact_weights']==0 and r['shared_prefix_weights']==1
++assert r['weights']['d:65:66']['prefix_distinct_answers']==2
++# Debt recovery must recognize truncated nonempty output as the same diagnosis.
++c=SimpleNamespace(model=m2,reward=RewardV2())
++c.reward.observe('s',1,Observation(b'AB',True),b'ABX',1)
++assert debt_failures(c,{1:(b'1',b'ABX',None)},'premature_eos')==[1]
++assert STOP_METRIC_VERSION==2
++print('PASS exact scoring, early stop, mismatched short stop, independent byte positions, prefix, punctuation, case, shared STOP, shared prefix, distinct targets, no mutation, debt diagnosis')

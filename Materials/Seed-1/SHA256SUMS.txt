@@ -1,0 +1,6 @@
+3eab2f296ae6d80875ca96b0eb0ff235fed7d7676aa6bc23c9aa4ab4af17888e  Set-001-Seed-0-Rotating-10-Byte-Sequences.md
+cdd98f7fda2715423bbbba91afcd252d22a2dc92cf4c9b9671d4b93fa6344714  Set-002-Seed-0-Last-Position-Spaced-Question.md
+2aa46a741935fb5eb6484e46dd4555401d8e673570560d97d3669981516e9f15  Set-003-Seed-0-ASCII-Recognition-Spaced-Pairs.md
+5917204b1d755dd52e0e4250eb5da1f66a7d4e1acec5a4769ac42af114160b83  Set-004-Seed-0-Bare-ASCII-Compact-Pairs.md
+e66f2b643c2a900c1b5cc1edac65d281610fe2efb14ebc64d3e1f14db518b64d  Set-005-Seed-0-Leading-Byte-Rotation.md
+8bfcde56ed82a067d689519ed5aba142957efa6bc6635ecc442779327765d8d7  Set-006-Seed-0-ASCII-Command-Rotation.md
