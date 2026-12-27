@@ -24,7 +24,7 @@ Install both matching ARM64 Android 10+ APKs from the signed release archive. Op
 | tools/ | Build, runtime verification, release packaging, optional assistant client |
 
 ## Release status
-Version 0.2.4 is the Seed 0 edition. The 17 bit-exact arithmetic fixtures establish numeric parity for those operations only, not equivalent learning trajectories. No Seed 0 training was performed. Historical research seeds are not shipped as pretrained brains. The included exam bank is isolated from training by protocol, not encrypted against a person extracting the APK. Use independently authored unseen tests for external evaluation.
+Version 0.2.5 is the Seed 0 edition. The 17 bit-exact arithmetic fixtures establish numeric parity for those operations only, not equivalent learning trajectories. The published Seed 0 template contains zero learned weights; private user runs are never embedded in the APK or source distribution. Historical research seeds are not shipped as pretrained brains. The included exam bank is isolated from training by protocol, not encrypted against a person extracting the APK. Use independently authored unseen tests for external evaluation.
 
 ## Build and verify
 See [BUILD.md](docs/BUILD.md). Release signing keys and private model backups are never part of the repository. Official release keys are needed to update official installations in place; forks use their own key and application IDs.

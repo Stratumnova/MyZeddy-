@@ -131,6 +131,36 @@ def run(base,power=None,probe=None):
     seq.hold(base,'Four-set sequence ceiling reached.')
     if not mc.busy(base):mc.cancel_pending(base)
 
+def publication_selfcheck(base):
+    """Real checkpoint publication in a throwaway private directory, zero learning."""
+    import tempfile
+    import trainer_candidate as tc
+    import approval_journal_candidate as aj
+    import governance_checkpoint as gc
+    from joint_commit import recover
+    with tempfile.TemporaryDirectory(prefix='publication-qa-',dir=base) as work:
+        root=Path(work);t=tc.Trainer();parent=t.save(root)
+        _,_,meta,_,_,_,tip=recover(root,tc.Trainer.load_neural)
+        assert meta['step']==0 and tip==parent and not t.model.params
+        original=(root/'joint-00000.json').read_bytes()
+        pending=root/'pending';pending.write_bytes(b'conflict')
+        try:gc.publish_noreplace(pending,root/'joint-00000.json')
+        except FileExistsError:pass
+        else:raise AssertionError('Immutable marker overwritten')
+        assert pending.read_bytes()==b'conflict' and (root/'joint-00000.json').read_bytes()==original
+        row=dict(group=1,approval=1,amount=50)
+        assert aj.record(root,row)==aj.record(root,row)
+        try:aj.record(root,dict(row,amount=200))
+        except ValueError:pass
+        else:raise AssertionError('Conflicting approval accepted')
+        t.meta.update(step=99,data_hash='synthetic-publication-fixture')
+        marker_hash=t.save_presleep(root,parent,0.)
+        import run_control as rc
+        names=rc.presleep_names(100)
+        assert all((root/n).is_file() for n in names) and gc.digest(root/names[2])==marker_hash
+        assert t.opt.step==0 and not t.model.params
+    return dict(governance=True,joint=True,approval=True,presleep=True,no_overwrite=True,training_started=False)
+
 def service_selfcheck(base,nonce,power=None,probe=None):
     """Actual foreground process, same private runtime and worker lock, no learning code."""
     import re
@@ -147,7 +177,8 @@ def service_selfcheck(base,nonce,power=None,probe=None):
             cfg=mc.load(root/'z111/engine/r12-run.json');run=Path(cfg['run_dir'])
             import make_release_audit as mra
             if (root/mra.MANIFEST).read_bytes()!=mra.manifest_bytes(root/'z111/engine',root):raise ValueError('Engine manifest mismatch.')
+            publication=publication_selfcheck(base)
             guard=AndroidGuard(base,nonce,power,probe)
             try:core,affinity,ok=guard.enforce_affinity()
             finally:guard.release()
-            rc.write_atomic(base/'android-service-check.json',dict(nonce=nonce,ok=bool(ok),pid=os.getpid(),numpy=np.__version__,core=core,affinity=affinity,save=rc.joint_steps(run)[-1:] or [],training_started=False,time=mc.now()))
+            rc.write_atomic(base/'android-service-check.json',dict(nonce=nonce,ok=bool(ok),pid=os.getpid(),numpy=np.__version__,core=core,affinity=affinity,save=rc.joint_steps(run)[-1:] or [],publication=publication,training_started=False,time=mc.now()))

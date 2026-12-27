@@ -8,8 +8,8 @@ import android.os.Bundle;
 import android.net.Uri;
 import org.json.JSONObject;
 public class StandaloneSmoke extends Instrumentation {
-    private boolean restoreStaged=false,pitQa=false,fixtureWipe=false,stageBirth=false;
-    public void onCreate(Bundle args){super.onCreate(args);restoreStaged=args!=null && "true".equals(args.getString("restoreStaged"));pitQa=args!=null && "true".equals(args.getString("pitQa"));stageBirth=args!=null && "true".equals(args.getString("stageBirth"));fixtureWipe=args!=null && "true".equals(args.getString("fixtureWipe"));start();}
+    private boolean releasedCheck=false,startApproved=false,restoreStaged=false,pitQa=false,fixtureWipe=false,stageBirth=false;
+    public void onCreate(Bundle args){super.onCreate(args);releasedCheck=args!=null && "true".equals(args.getString("releasedCheck"));startApproved=args!=null && "true".equals(args.getString("startApproved"));restoreStaged=args!=null && "true".equals(args.getString("restoreStaged"));pitQa=args!=null && "true".equals(args.getString("pitQa"));stageBirth=args!=null && "true".equals(args.getString("stageBirth"));fixtureWipe=args!=null && "true".equals(args.getString("fixtureWipe"));start();}
     JSONObject request(String action, JSONObject args) throws Exception {
         Bundle b=new Bundle();b.putString("args",args.toString());
         Bundle result=getTargetContext().getContentResolver().call(Uri.parse("content://com.thepit.zeddybase.standalone.engine"),action,null,b);
@@ -25,6 +25,31 @@ public class StandaloneSmoke extends Instrumentation {
     public void onStart(){
         Bundle r=new Bundle();
         try{
+            if(releasedCheck){
+                JSONObject s=ok("status"),e=ok("runtime-selfcheck");
+                if(!s.optBoolean("hatched")||!s.optBoolean("released")||s.optInt("lessons")!=100||s.optInt("stop_at")!=100||s.optBoolean("running"))throw new Exception("Expected held released first set");
+                if(!"2.2.4".equals(e.optString("numpy"))||e.optInt("weights",-1)!=0)throw new Exception("Runtime selfcheck failed");
+                JSONObject hw=ok("hardware-get");
+                for(String k:new String[]{"thermal_enabled","battery_enabled","battery_temp_enabled","ram_enabled","storage_enabled","cpu_enabled","auto_resume"})if(hw.getJSONObject("settings").getBoolean(k))throw new Exception("Unexpected enabled hardware guard");
+                Intent ui=new Intent(getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                MainActivity a=(MainActivity)startActivitySync(ui);waitForIdleSync();
+                if(getTargetContext().getPackageName().endsWith(".pet")){
+                    JSONObject result=ok("service-check-start");String nonce=result.getString("nonce");boolean passed=false;
+                    for(int i=0;i<80;i++){Thread.sleep(250);JSONObject c=ok("service-check-status");if(nonce.equals(c.optString("nonce"))){if(!c.optBoolean("ok")||c.optBoolean("training_started"))throw new Exception("Diagnostic failed "+c);JSONObject q=c.getJSONObject("publication");for(String k:new String[]{"governance","joint","approval","presleep","no_overwrite"})if(!q.getBoolean(k))throw new Exception("Publication failed "+k);passed=true;break;}}
+                    if(!passed)throw new Exception("Diagnostic timeout");
+                    if(startApproved){Thread.sleep(2000);
+                        JSONObject au=request("owner-authorize",new JSONObject().put("confirm",true));if(!au.optBoolean("ok"))throw new Exception("Owner authorization refused");
+                        JSONObject args=new JSONObject().put("action","start").put("arguments",new JSONObject());
+                        JSONObject pr=request("engine-preview",args);if(!pr.optBoolean("ok")||!pr.getJSONObject("data").optBoolean("authorized"))throw new Exception("Start preview refused "+pr);
+                        JSONObject initialLast=ok("status").optJSONObject("last_launch_result");String oldNonce=initialLast==null?"":initialLast.optString("nonce");
+                        JSONObject go=request("engine-execute",args.put("approval",pr.getJSONObject("data").getString("approval")));if(!go.optBoolean("ok"))throw new Exception("Start refused "+go);
+                        // Leave the foreground app active until a terminal checkpoint or actual error.
+                        for(int i=0;i<3600;i++){Thread.sleep(1000);JSONObject st=ok("status");JSONObject last=st.optJSONObject("last_launch_result");if(st.optInt("saved",-1)==100&&!st.optBoolean("running")){r.putString("stream","PASS: owner-approved first 100 complete");finish(-1,r);return;}if(i>8&&last!=null&&!oldNonce.equals(last.optString("nonce"))&&"refused_or_stopped".equals(last.optString("status"))&&!st.optBoolean("running"))throw new Exception("Run stopped: "+last.optString("reason"));}
+                        throw new Exception("Run verification timed out");
+                    }
+                }else if(startApproved)throw new Exception("Workshop cannot start owner verification");
+                r.putString("stream","PASS: released state preserved; no-training runtime and publication checks");finish(-1,r);return;
+            }
             if(restoreStaged && getTargetContext().getPackageName().endsWith(".pet")){
                 JSONObject preview=ok("backup-preview");
                 JSONObject restored=request("backup-restore",new JSONObject().put("approval",preview.getString("approval")).put("confirm",true));

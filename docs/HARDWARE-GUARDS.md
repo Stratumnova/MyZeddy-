@@ -1,4 +1,4 @@
-# Hardware guards — MyZeddy 0.2.4
+# Hardware guards — MyZeddy 0.2.5
 
 Android 10 (API 29) or later, ARM64. Android 14 ARM64 is the validated device configuration. Android continues to apply its native thermal, power, memory and process protections. MyZeddy does not change OS settings, require root, or prescribe universal thresholds.
 

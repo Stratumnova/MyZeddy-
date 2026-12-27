@@ -224,7 +224,7 @@ class Trainer:
         """Batch 03 (D03): snapshot after the awake part of lesson k (a multiple of 100), before its Sleep. Not a joint: the
         chain, resume and the exam watcher never read it. Marker written last; npz/governance without a marker never resume."""
         import run_control as rc,tempfile
-        from governance_checkpoint import save as gsave,digest,encode
+        from governance_checkpoint import save as gsave,digest,encode,publish_noreplace
         root=Path(root);k=self.meta["step"]+1
         if k%100 or self.meta["data_hash"]=="fixture":raise ValueError("pre-Sleep snapshot step")
         npz,gov,mk=(root/n for n in rc.presleep_names(k))
@@ -238,11 +238,11 @@ class Trainer:
         fd,tmp=tempfile.mkstemp(dir=root)
         try:
             with os.fdopen(fd,"wb") as f:f.write(encode(row));f.flush();os.fsync(f.fileno())
-            os.link(tmp,mk)
+            publish_noreplace(tmp,mk)
             d=os.open(root,os.O_RDONLY)
             try:os.fsync(d)
             finally:os.close(d)
-        finally:os.unlink(tmp)
+        finally:Path(tmp).unlink(missing_ok=True)
         return digest(mk)
     @classmethod
     def resume_presleep(cls,root,step,marker,parent):

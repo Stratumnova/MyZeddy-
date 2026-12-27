@@ -1,7 +1,7 @@
 """Commit marker is sole publication authority; orphan files are not resumable."""
 import os,json,tempfile,hashlib
 from pathlib import Path
-from governance_checkpoint import save,load,digest,encode
+from governance_checkpoint import save,load,digest,encode,publish_noreplace
 def publish(root,step,checkpoint,params,reward,tags,history,rehab,parent,run_id=None):
     root=Path(root);checkpoint=Path(checkpoint)
     if checkpoint.parent!=root or not checkpoint.is_file():raise ValueError("checkpoint location")
@@ -21,11 +21,11 @@ def publish(root,step,checkpoint,params,reward,tags,history,rehab,parent,run_id=
     fd,tmp=tempfile.mkstemp(dir=root)
     try:
         with os.fdopen(fd,"wb") as f:f.write(encode(row));f.flush();os.fsync(f.fileno())
-        os.link(tmp,marker)
+        publish_noreplace(tmp,marker)
         fd=os.open(root,os.O_RDONLY)
         try:os.fsync(fd)
         finally:os.close(fd)
-    finally:os.unlink(tmp)
+    finally:Path(tmp).unlink(missing_ok=True)
     return digest(marker)
 def recover(root,load_neural):
     root=Path(root);parent=None;step=-1;last=None

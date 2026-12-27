@@ -65,3 +65,6 @@ Final code 15, version 0.2.3: signed release build and lint, exact native help a
 
 ## 0.2.4 — optional device-local hardware guards
 See RELEASE-0.2.4.md and HARDWARE-GUARDS.md. Android 10+ ARM64; signed in-place update with no training.
+
+## 0.2.5 — Android atomic checkpoint publication
+See RELEASE-0.2.5.md. Exact four-file migration, no-overwrite foreground diagnostic and private first-run completion verified.

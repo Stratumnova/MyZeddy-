@@ -20,7 +20,7 @@ with zipfile.ZipFile(os.environ.get('APK_PATH',root/'pet/build/outputs/apk/debug
     for f in ('runtime.zip','runtime.sha256'):
         b=z.read('assets/'+f); assert b==(root/'pet/src/main/assets'/f).read_bytes(), 'stale payload'
         (assets/f).write_bytes(b)
-for f in ('test_mobile_hardware.py','test_portable.py','test_mobile_controls.py','test_mobile_xray_fixture.py','test_mobile_sequence.py','test_mobile_transactions.py','test_mobile_sequence_integration.py','test_mobile_backup.py','test_mobile_preferences.py','test_manual_birth.py','test_mobile_choice_exams.py'):
+for f in ('test_mobile_publication.py','test_mobile_hardware.py','test_portable.py','test_mobile_controls.py','test_mobile_xray_fixture.py','test_mobile_sequence.py','test_mobile_transactions.py','test_mobile_sequence_integration.py','test_mobile_backup.py','test_mobile_preferences.py','test_manual_birth.py','test_mobile_choice_exams.py'):
     shutil.copyfile(root/'tests'/f,d/'tests'/f)
 print('APK asset verification PASS: actual compiled application modules and exact runtime payload')
 PY
@@ -37,7 +37,7 @@ assert a['numpy']==b['numpy']=='2.2.4'
 assert a['results']==b['results']
 print(f"PASS: {len(a['results'])}/{len(a['results'])} bit-exact APK numerical fixtures; Python PIT {a['python']}, APK {b['python']}")
 PY
-for f in test_mobile_hardware.py test_mobile_choice_exams.py test_manual_birth.py test_portable.py test_mobile_controls.py test_mobile_xray_fixture.py test_mobile_sequence.py test_mobile_transactions.py test_mobile_sequence_integration.py test_mobile_backup.py test_mobile_preferences.py; do
+for f in test_mobile_publication.py test_mobile_hardware.py test_mobile_choice_exams.py test_manual_birth.py test_portable.py test_mobile_controls.py test_mobile_xray_fixture.py test_mobile_sequence.py test_mobile_transactions.py test_mobile_sequence_integration.py test_mobile_backup.py test_mobile_preferences.py; do
  echo "==== $f (actual APK bytecode)"
  probe "$Q/tests/$f"
 done

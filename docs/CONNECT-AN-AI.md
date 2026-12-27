@@ -1,5 +1,5 @@
 # Connect an assistant to MyZeddy
-MyZeddy 0.2.4 Seed 0 edition — manual owner-confirmed learning controls. No outside assistant is necessary; see Zeddy101 in the app.
+MyZeddy 0.2.5 Seed 0 edition — manual owner-confirmed learning controls. No outside assistant is necessary; see Zeddy101 in the app.
 
 ## Easiest: no connection needed
 1. Install MyZeddy, then Zeddy Workshop. Both use the same private on-device brain.

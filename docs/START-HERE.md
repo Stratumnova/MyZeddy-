@@ -1,4 +1,4 @@
-# MyZeddy + Zeddy Workshop | 0.2.4 Seed 0 edition
+# MyZeddy + Zeddy Workshop | 0.2.5 Seed 0 edition
 
 Install MyZeddy.apk first, then ZeddyWorkshop.apk. Android 10+ ARM64 is required for MyZeddy. Tested on Android 14 ARM64. No PIT, root, Python installation, account, or internet connection is required to use the local apps.
 

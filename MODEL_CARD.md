@@ -12,7 +12,7 @@ tags:
 - android
 ---
 # Zeddy — model card
-**Status:** Seed 0 edition, untrained. No pretrained weights or tokenizer. UTF-8 input bytes 0–255, 257 possible output actions including STOP 256. STOP is never an input byte. Width starts at one and no learned pathways exist before birth. Model weights grow under explicit policy; count is a measured result, not a promised capacity.
+**Status:** Seed 0 edition, untrained. No pretrained weights or tokenizer. UTF-8 input bytes 0–255, 257 possible output actions including STOP 256. STOP is never an input byte. The committed seed-zero checkpoint starts at width zero, with no learned pathways. Model weights grow under explicit policy; count is a measured result, not a promised capacity.
 
 **Architecture:** sparse direct, input, recurrent and output pathways; tanh hidden state; weighted cross-entropy on answer bytes/STOP; Adam updates, governed growth, reward and Sleep retention. See architecture and actual source. Output is generated from the model, not a lookup table or external language model. Current observation budget is 64 bytes; cut-off is not learned STOP.
 
