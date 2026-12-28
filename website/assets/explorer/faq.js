@@ -1,0 +1,3 @@
+(()=>{const $=id=>document.getElementById(id),txt=(id,v)=>{$(id).textContent=String(v)};const faq=[...document.querySelectorAll('#faq details')];function filterFaq(){const q=$('faq-search').value.toLowerCase().trim();let n=0;for(const d of faq){const match=d.textContent.toLowerCase().includes(q);d.hidden=!match;if(match)n++}for(const s of document.querySelectorAll('.faq-section'))s.hidden=[...s.querySelectorAll('details')].every(x=>x.hidden);txt('faq-count',n+' questions')}
+$('faq-search').oninput=filterFaq;$('expand-faq').onclick=()=>{const shown=faq.filter(d=>!d.hidden),open=shown.some(d=>!d.open);shown.forEach(d=>d.open=open);txt('expand-faq',open?'Collapse all':'Expand all')};filterFaq();
+})();

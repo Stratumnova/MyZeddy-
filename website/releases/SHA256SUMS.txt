@@ -1,0 +1,4 @@
+8ac0bd997f33381cac0217abbc869212f9b224cfaab54429ea5e13eb0c1941d9  MyZeddy-Standalone-0.2.6.zip
+375c0ec58fe740c9a1232867ec60c3ea4cbeee8802b3a940cc6d4a49f889a2f3  MyZeddy-source-0.2.6.zip
+c8139a23f7c90f7a2790762ea7d08aab07d6e4b39916acece5c7bd48a9df0175  zeddybase-release-public.der
+4c4fceaa0759e06541a63a33efc5be84d7f840f1b7d4ddd4a473c9e2de371656  MyZeddy-Optional-Patch-0.2.7.zip

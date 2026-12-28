@@ -13,3 +13,8 @@ The website offers an independent sparse byte learner capped at 500 weights, sav
 
 ## Release status
 Owner preflight only. The existing 0.1.8 Start Here and assistant guides still describe the unchanged owner-confirmed first-run workflow. Seed 0 remains unborn until the owner manually releases and starts. No public APK distribution or GitHub release has been published.
+
+## December 28, 2026 — interactive Observatory and app guide
+The public Observatory defaults to a verified historical owner Seed 0 analysis scan (checkpoints 275–875, 1,527 pathways at the last save). The Phaser graph, parser, checkpoint plots and byte map run in the browser; local imports are never uploaded. The prior detailed X-ray viewer remains at https://myzeddy.neocities.org/observatory-xray.html.
+
+[Beginner FAQ](https://myzeddy.neocities.org/faq.html) · [App walkthrough](https://myzeddy.neocities.org/app-walkthrough.html) · [Website source](../website/README.md). Both application guides include actual Android screenshots. Signed APKs and the engine are unchanged.

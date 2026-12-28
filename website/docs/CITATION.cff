@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use MyZeddy, please cite the project and release version."
+title: "MyZeddy: inspectable on-device sparse byte-level learning"
+authors:
+  - family-names: Reckoning
+    given-names: Zed
+version: 0.2.4
+date-released: 2026-12-26
+url: "https://myzeddy.neocities.org/"

@@ -44,3 +44,10 @@ Public documentation and project pages are available for ordinary search and AI 
 - The published Seed 0 release contains no learned weights. Private owner training runs and model checkpoints are not bundled, and their results are not a public benchmark.
 - Zeddybase, a future trained foundation, is not bundled with Seed 0.
 - The repository is source-visible and unlicensed except where third-party notices specify otherwise. See [rights notice](https://github.com/Stratumnova/MyZeddy-/blob/main/LICENSE).
+
+## Website and beginner resources
+- https://myzeddy.neocities.org/observatory.html — owner Seed 0 reference and local scan explorer.
+- https://myzeddy.neocities.org/observatory-xray.html — detailed X-rays and pathway guide.
+- https://myzeddy.neocities.org/faq.html — beginner AI FAQ.
+- https://myzeddy.neocities.org/app-walkthrough.html — instructions and genuine Android screenshots for both apps.
+- https://github.com/Stratumnova/MyZeddy-/tree/main/website — public website source mirror.

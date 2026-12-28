@@ -10,6 +10,14 @@
 
 **Crawler and AI documentation:** [Project map (`llms.txt`)](llms.txt) · [Website crawler map](https://myzeddy.neocities.org/llms.txt) · [Sitemap](https://myzeddy.neocities.org/sitemap.xml)
 
+## Public website and screenshots
+
+- [Interactive Observatory](https://myzeddy.neocities.org/observatory.html) — actual Seed 0 reference at checkpoint 875, 1,527 allocated pathways, 25 committed snapshots; visitors can load their own scan locally.
+- [Detailed X-rays](https://myzeddy.neocities.org/observatory-xray.html) · [FAQ](https://myzeddy.neocities.org/faq.html) · [Two-app walkthrough](https://myzeddy.neocities.org/app-walkthrough.html) (18 actual Android screenshots).
+- [Website source and assets](website/README.md) · [Screenshot gallery](website/assets/screens) · [Owner analysis scan](website/assets/explorer/owner-reference.zip).
+
+The published snapshot is not a live feed or a pretrained APK; private training state remains on the device.
+
 ## Get started
 Install both matching ARM64 Android 10+ APKs from the signed release archive. Open MyZeddy, review appearance, seed and settings, prepare lessons with Workshop, then authorize release and start yourself. Install updates over existing apps with the same certificate. Export a private backup before updating; Observatory scans are for analysis, not restoration. No terminal, root, cloud model or PIT account is needed for the standalone apps. Optional device-local hardware guards are off by default; see [Hardware guards](docs/HARDWARE-GUARDS.md).
 

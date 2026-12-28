@@ -1,0 +1,15 @@
+{
+  "title": "Example addition transfer",
+  "items": [
+    {
+      "subject": "Arithmetic",
+      "prompt": "17 + 23 =",
+      "answer": "40"
+    },
+    {
+      "subject": "Arithmetic",
+      "prompt": "11 + 19 =",
+      "answer": "30"
+    }
+  ]
+}

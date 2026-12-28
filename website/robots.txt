@@ -1,0 +1,7 @@
+# MyZeddy public crawl policy
+# Search engines, AI crawlers and archival bots are welcome on the public site.
+# AI-readable project map: https://myzeddy.neocities.org/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://myzeddy.neocities.org/sitemap.xml
