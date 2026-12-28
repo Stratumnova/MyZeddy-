@@ -39,6 +39,13 @@ The original project code and documentation in this release are source-visible a
 
 ## Share the project
 
+![MyZeddy hatching chick promotional poster](media/MyZeddy-Artificial-Intelligence-You-Own.png)
+
+**Artificial intelligence you own.** [Download the original shareable PNG](https://raw.githubusercontent.com/Stratumnova/MyZeddy-/main/media/MyZeddy-Artificial-Intelligence-You-Own.png) · [Read the Observatory pathway and weight guide](docs/OBSERVATORY-PATHWAYS.md) · [Open the Observatory](https://myzeddy.neocities.org/observatory.html#pathway-guide).
+
+The chick QR code opens the MyZeddy homepage.
+
+
 ![Guildcraft website QR code](https://myzeddy.neocities.org/assets/guildcraft-qr.png)
 
 Scan to open the Guildcraft website, downloads and documentation.
