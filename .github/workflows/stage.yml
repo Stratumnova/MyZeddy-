@@ -15,10 +15,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/Stratumnova/MyZeddy-/actions/artifacts/18188041556/zip > unsigned.zip
-          echo "1bfa800e97df0cd01ccab8f16faad1349a85eaa407d9d40d65f4719c8e798816  unsigned.zip" | sha256sum -c -
+          for i in {1..60}; do
+            info=$(gh api repos/Stratumnova/MyZeddy-/actions/runs/52624517076/artifacts)
+            if [ "$(jq -r '.total_count' <<< "$info")" = 1 ]; then break; fi
+            sleep 8
+          done
+          id=$(jq -r '.artifacts[0].id' <<< "$info")
+          sha=$(jq -r '.artifacts[0].digest' <<< "$info")
+          gh api "repos/Stratumnova/MyZeddy-/actions/artifacts/$id/zip" > unsigned.zip
+          echo "${sha#sha256:}  unsigned.zip" | sha256sum -c -
           export GIT_INDEX_FILE=$RUNNER_TEMP/stage.index
           git add -f unsigned.zip
           tree=$(git write-tree)
-          commit=$(git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit-tree "$tree" -m "CI 52622336944 unsigned build for signing")
-          git push origin "$commit:refs/heads/android-artifacts-028"
+          commit=$(git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit-tree "$tree" -m "CI 52624517076 unsigned build for signing")
+          git push origin "$commit:refs/heads/android-artifacts-029"
