@@ -1,0 +1,24 @@
+name: Retrieve unsigned pair
+on:
+  push:
+    branches: [release/0.2.8]
+    paths: ['.github/workflows/stage.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archive and temporarily stage CI output for offline signing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Stratumnova/MyZeddy-/actions/artifacts/18188041556/zip > unsigned.zip
+          echo "1bfa800e97df0cd01ccab8f16faad1349a85eaa407d9d40d65f4719c8e798816  unsigned.zip" | sha256sum -c -
+          export GIT_INDEX_FILE=$RUNNER_TEMP/stage.index
+          git add -f unsigned.zip
+          tree=$(git write-tree)
+          commit=$(git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit-tree "$tree" -m "CI 52622336944 unsigned build for signing")
+          git push origin "$commit:refs/heads/android-artifacts-028"
