@@ -55,3 +55,16 @@ Public documentation and project pages are available for ordinary search and AI 
 - https://myzeddy.neocities.org/observatory-xray — detailed original X-rays and pathway guide.
 - https://myzeddy.neocities.org/faq — beginner AI and training FAQ.
 - https://myzeddy.neocities.org/app-walkthrough — real app screenshots and two-app onboarding.
+
+## Contact MyZeddy and contribute
+
+MyZeddy is an email-first project. No Discord, chat room or community account is required. Contact the project directly by email.
+
+- Main project address: [myzeddy.home@gmail.com](mailto:myzeddy.home@gmail.com)
+- **Questions:** [myzeddy.home+questions@gmail.com](mailto:myzeddy.home+questions@gmail.com) — Ask about MyZeddy, zero-weight AI, learning, or the project.
+- **Help:** [myzeddy.home+help@gmail.com](mailto:myzeddy.home+help@gmail.com) — Get installation, training, checkpoint or app assistance. Bug reports are welcome; include your app version and steps to reproduce.
+- **Information:** [myzeddy.home+info@gmail.com](mailto:myzeddy.home+info@gmail.com) — Share observations, research findings, suggestions, useful information or general project inquiries.
+- **Development:** [myzeddy.home+dev@gmail.com](mailto:myzeddy.home+dev@gmail.com) — Offer to help with the engine, Android applications, website, documentation or research development.
+- **Training:** [myzeddy.home+training@gmail.com](mailto:myzeddy.home+training@gmail.com) — Contribute lesson packs, vocabulary, curriculum ideas, independent exam methodology or training research.
+
+To join the project, use Development or Training. Do not send passwords, API keys, private restore backups, sensitive training information or sealed exam questions and answers. [Contact guide and FAQ](https://myzeddy.neocities.org/faq#contact).

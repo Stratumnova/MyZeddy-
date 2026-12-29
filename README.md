@@ -60,3 +60,16 @@ Scan to open the Guildcraft website, downloads and documentation.
 
 ## Choose the education
 Hatch separately from release and training. The starter 100 are optional; create or import any valid set and author a separate sealed exam. See [Zeddy101](docs/Zeddy101.md) and [Sealed exam guide](docs/SEALED-EXAMS.md).
+
+## Contact MyZeddy and contribute
+
+MyZeddy is an email-first project. No Discord, chat room or community account is required. Contact the project directly by email.
+
+- Main project address: [myzeddy.home@gmail.com](mailto:myzeddy.home@gmail.com)
+- **Questions:** [myzeddy.home+questions@gmail.com](mailto:myzeddy.home+questions@gmail.com) — Ask about MyZeddy, zero-weight AI, learning, or the project.
+- **Help:** [myzeddy.home+help@gmail.com](mailto:myzeddy.home+help@gmail.com) — Get installation, training, checkpoint or app assistance. Bug reports are welcome; include your app version and steps to reproduce.
+- **Information:** [myzeddy.home+info@gmail.com](mailto:myzeddy.home+info@gmail.com) — Share observations, research findings, suggestions, useful information or general project inquiries.
+- **Development:** [myzeddy.home+dev@gmail.com](mailto:myzeddy.home+dev@gmail.com) — Offer to help with the engine, Android applications, website, documentation or research development.
+- **Training:** [myzeddy.home+training@gmail.com](mailto:myzeddy.home+training@gmail.com) — Contribute lesson packs, vocabulary, curriculum ideas, independent exam methodology or training research.
+
+To join the project, use Development or Training. Do not send passwords, API keys, private restore backups, sensitive training information or sealed exam questions and answers. [Contact guide and FAQ](https://myzeddy.neocities.org/faq#contact).
