@@ -90,7 +90,11 @@ public class MainActivity extends Activity {
         scroll=new ScrollView(this);scroll.setFillViewport(true);body=new LinearLayout(this);body.setOrientation(LinearLayout.VERTICAL);body.setPadding(dp(16),dp(4),dp(16),dp(18));scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         if(helpOpen){helpPage();setContentView(root);return;}
         notice=text(body,busy?"Connecting to your Zeddy…":online?stage():"Not connected",12,online?GREEN:MUTED,false);
-        notice.setGravity(Gravity.END);if(!online){if(!busy){text(body,fail==null?"Zeddy is unavailable. Open MyZeddy and try again.":fail,16,ERROR,false);btn(body,"Try again",true,()->refresh());}}
+        notice.setGravity(Gravity.END);
+        if(online&&status.optBoolean("running")&&!busy&&tab==0&&!examOpen){
+            TextView line=notice;
+            line.postDelayed(()->{if(line==notice&&line.isAttachedToWindow()&&!isFinishing()&&!isDestroyed()&&hasWindowFocus()&&!busy&&tab==0&&!helpOpen&&!examOpen)refresh();},60000);
+        }if(!online){if(!busy){text(body,fail==null?"Zeddy is unavailable. Open MyZeddy and try again.":fail,16,ERROR,false);btn(body,"Try again",true,()->refresh());}}
         else if(examOpen){examHome();}
         else if(school){
             if(tab==0)schoolHome();else if(tab==1)editor();else if(tab==2)review();else if(tab==3)queueHome();else settings();
@@ -211,7 +215,7 @@ public class MainActivity extends Activity {
         centered(c,"Zeddy",26,TEXT);text(c,"Brain status",14,MUTED,true);centered(c,!born?"Waiting for birth":phase.equals("finalizing_exam")?"Finalizing sealed exam":running?"Learning · worker active":pending?"Launch pending · verify status":phase.equals("exam_recovery_required")?"Exam recovery required":!status.isNull("waiting_sleep")?"Waiting for Sleep":complete?"Set complete · review results":released?(status.isNull("saved")?"Ready to start":"Paused · ready to resume"):"Hatched · choose lessons",17,GREEN);
         centered(c,"Seed "+(status.isNull("seed")?"0":stat("seed")),14,MUTED);if(!born)text(c,"Born with zero learned weights. No pretrained brain, no tokenizer.",14,MUTED,false);
         LinearLayout numbers=row(c);metric(numbers,"Lessons",status.isNull("saved")?"0":stat("saved"));metric(numbers,"Pathways",stat("weights"));metric(numbers,"Sleeps",stat("sleeps"));
-        if(!born){text(body,"Hatch when ready. Choose your own lessons, import them, or use the optional starter set. Training only starts when you press Start.",15,MUTED,false);btn(body,"🐣 Hatch Zeddy",true,()->reviewBirth());}
+        if(!born){text(body,"Hatch, then choose First steps for an automatic set and exam. Training begins only after you confirm Start.",15,MUTED,false);btn(body,"🐣 Hatch Zeddy",true,()->reviewBirth());}
         if(released)btn(body,"📋 Review current set",false,()->reviewCurrent());
         if(running&&status.optBoolean("trainer_confirmed")&&!status.optBoolean("at_set_boundary"))btn(body,"🛑 Stop + save",false,()->control("stop",new JSONObject(),"Stops at the next committed 25-lesson save."));
         else if(released&&!running&&!pending&&!complete&&!phase.equals("exam_recovery_required")){
@@ -230,11 +234,9 @@ public class MainActivity extends Activity {
         if(last!=null&&last.optString("status").equals("refused_or_stopped"))text(body,"Last run held: "+last.optString("reason"),14,MUTED,false);
 
 
-        btn(body,"📋 Sealed exams",false,()->{examOpen=true;render();});
         btn(body,"📤 Save run report",false,()->reportPicker());
 
 
-        text(j,status.isNull("saved")?"No learning events yet.":"Recorded save: "+stat("saved"),15,MUTED,false);
 
     }
     void metric(LinearLayout r,String label,String v){LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);c.setGravity(Gravity.CENTER);r.addView(c,new LinearLayout.LayoutParams(0,-2,1));centered(c,v,23,ACCENT);centered(c,label,12,MUTED);}
@@ -261,7 +263,7 @@ public class MainActivity extends Activity {
         btn(body,"📥  Import Markdown lesson pack",false,()->importPack());
         if(n>0)btn(body,"📤  Export draft as Markdown",false,()->act("draft-export",new JSONObject(),this::saveDocument));
 
-        btn(body,"📋 Sealed exams",true,()->{examOpen=true;render();});
+        btn(body,"📋 Sealed exams",false,()->{examOpen=true;render();});
         btn(body,"🏠  Return to Zeddy",false,()->openOther());}
     EditText input(LinearLayout p,String hint){EditText e=new EditText(this);e.setTextColor(TEXT);e.setHintTextColor(MUTED);e.setTextSize(18);e.setHint(hint);e.setBackground(bg(PANEL2,12));e.setPadding(dp(12),dp(12),dp(12),dp(12));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(8);p.addView(e,lp);return e;}
     void editor(){headline("Teach a lesson","The engine checks each draft against its curriculum rules.");
@@ -506,7 +508,7 @@ public class MainActivity extends Activity {
 
     void examHome(){
         headline("Sealed exams","Lessons teach. Exams measure learning using unseen prompts. Exam questions never enter training.");
-        text(body,"Make a separate exam, review all questions and answers privately, save a draft, then seal it. Assign it to a queued set. Exams are immutable once sealed; results are aggregates.",15,MUTED,false);
+        text(body,"Guided sets already include an exam. For a custom set, save a private exam draft, seal it and assign it in Queue. Exams are immutable once sealed; results are aggregates.",15,MUTED,false);
         btn(body,"➕ Add one exam question",true,()->act("exam-draft",new JSONObject(),r->examAddOne(r.optJSONObject("draft"))));
         btn(body,"✏️ Make / edit exam in bulk",false,()->act("exam-draft",new JSONObject(),r->{JSONObject d=r.optJSONObject("draft");examEditor(d);}));
         btn(body,"📥 Import exam JSON",false,()->{documentPending=true;Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK_EXAM);});
@@ -562,14 +564,14 @@ public class MainActivity extends Activity {
         if(rows().length()==100)btn(body,"📋 Add from Review",true,()->gotoTab(2));
         if(q.length()>0)btn(body,"✅ Recheck entire queue",false,()->act("queue-check",new JSONObject(),d->new AlertDialog.Builder(this).setTitle("Queue validation passed").setMessage(d.optInt("count")+" planned questions\n"+d.optInt("exams_checked")+" sealed exams checked. No release or training occurred.").setPositiveButton("OK",null).show()));
         if(q.length()>0)btn(body,"Release next reviewed set",true,()->{if(school){openOther();return;}if(status.optBoolean("release_enabled"))releaseNext();else authorizeOwner(this::releaseNext);});
-        btn(body,"Review automatic sequence",false,()->act("sequence-preview",new JSONObject(),p->{
+        if(q.length()>0)btn(body,"Review automatic sequence",false,()->act("sequence-preview",new JSONObject(),p->{
             JSONObject plan=p.optJSONObject("plan");JSONArray remaining=plan==null?null:plan.optJSONArray("remaining");
             String msg="Current released set + "+(remaining==null?0:remaining.length())+" reviewed queued sets. "+p.optString("explanation");
             AlertDialog.Builder dialog=new AlertDialog.Builder(this).setTitle("Automatic sequence review").setMessage(msg+(p.optBoolean("authorized")?"":"\n\nLaunch gate closed; preview only.")).setNegativeButton("Close",null);
             if(p.optBoolean("authorized"))dialog.setPositiveButton("Arm sequence",(x,y)->act("sequence-arm",obj("approval",p.optString("approval")),r->refresh()));
             dialog.show();
         }));
-        btn(body,"🛑 Keep queue on hold",false,()->act("sequence-hold",new JSONObject(),r->act("queue-hold",obj("held",true),z->refresh())));
+        if(q.length()>0)btn(body,"🛑 Keep queue on hold",false,()->act("sequence-hold",new JSONObject(),r->act("queue-hold",obj("held",true),z->refresh())));
         btn(body,"ℹ️ Intervention and rollback explained",false,()->new AlertDialog.Builder(this).setTitle("Control your Zeddy").setMessage("HOLD: prevents the next set from starting. No learned work is removed.\n\nSTOP + SAVE: ends at the next committed 25-lesson checkpoint; the current Sleep may finish first.\n\nPRE-SLEEP PAUSE: stop before consolidation and examine the saved awake state. Requires exact approval to continue.\n\nSTOP NOW (developer): work since the last committed save can be repeated on resume.\n\nROLLBACK: choosing an earlier committed checkpoint abandons later learned progress on the active path. Preserve the later history and create an explicit authorized restore/fork. Restarting from zero with changed prior materials uses a new seed. Rollback archives later committed files using a digest-approved transaction. Apply and recovery remain locked until owner authorization.").setPositiveButton("Understood",null).show());
     }
     void moveSet(String id,int dir){JSONObject a=obj("id",id);try{a.put("direction",dir);}catch(Exception ignored){}act("queue-move",a,this::update);}

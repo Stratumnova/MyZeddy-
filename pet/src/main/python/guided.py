@@ -67,9 +67,9 @@ def estimate(run,step,end,running):
         # Exclude first packets after boundaries, which include time the user was away.
         awake=[v for i,v in times.items() if i%100 in (50,75) and v>0]
         sleeps=[v for i,v in times.items() if i%100==0 and v>0]
-        if not awake:return 'Estimating after two saves'
+        if not awake:return 'Estimating from saves'
         unit=statistics.median(awake[-4:])
-        last=statistics.median(sleeps[-2:]) if sleeps else unit*3
+        last=statistics.median(sleeps[-2:]) if sleeps else unit*5.8
         total=sum(last if n%100==0 else unit for n in range(step+25,end+1,25))
         start=run/'trainer-started.json'
         total-=max(0,time.time()-max(stamp(step),start.stat().st_mtime))
