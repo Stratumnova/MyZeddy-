@@ -1,0 +1,1 @@
+{"checkpoint":1075,"weights":1649,"hidden_width":220,"checkpoint_sha256":"8e9929c57b0425fa2ce68d466bb1ff543553b3513b2955d15e5de1ed7d21ff21","families":{"d":692,"i":493,"o":302,"r":162},"positive":1374,"negative":275,"stop":88,"linked":37,"cross_links":61,"shared_inputs":99,"training_complete":29}

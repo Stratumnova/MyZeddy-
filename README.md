@@ -12,6 +12,12 @@ A sparse recurrent byte-level engine starts with an empty learned parameter dict
 
 Keep each pair together. Each edition has its own package IDs, certificate and private learner. [Installation details](docs/DOWNLOADS.md).
 
+## Public scans and practice
+
+The first 1,000 lessons grew the model from 0 to 1,617 weights across 220 hidden channels. The separate scan timeline continues through save 1,075 with 1,649 weights. Set 11 is incomplete in this snapshot.
+
+[Research report](https://myzeddy.neocities.org/zeddybase-updates.html) · [44 scans](https://myzeddy.neocities.org/assets/explorer/owner-reference.zip) · [Training.zip](https://myzeddy.neocities.org/Training.zip) · [Build and data provenance](https://myzeddy.neocities.org/docs/PROVENANCE.md)
+
 ## Source and tests
 
 - [MyZeddy](pet) runs the learner. [Workshop](school) edits lessons and exams. [Guided planner](pet/src/main/python/guided.py) generates subject-specific sets, checks held-out prompts and estimates time from saves.

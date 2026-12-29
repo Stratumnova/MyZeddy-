@@ -54,7 +54,7 @@ Public documentation and project pages are available for ordinary search and AI 
 
 ## Zeddybase checkpoint journal and optional engine patch
 - [Checkpoint journal](https://myzeddy.neocities.org/updates.html#zeddybase-checkpoints): committed checkpoint and weight counts only.
-- [Seed 1 training materials](https://github.com/Stratumnova/MyZeddy-/tree/main/Materials/Seed-1): six completed lesson packs, 600 lessons, no trained brain.
+- [Seed 1 training materials](https://github.com/Stratumnova/MyZeddy-/tree/main/Materials/Seed-1): ten verified lesson packs, 1,000 lessons, no trained brain.
 - [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): historical 0.2.6 base, superseded by 0.2.9; reference migration at checkpoint 600.
 
 ## Interactive Observatory and onboarding
@@ -89,9 +89,9 @@ To join the project, use Development or Training. Do not send passwords, API key
 - [Technical glossary](https://myzeddy.neocities.org/glossary.md)
 - [Update feed](https://myzeddy.neocities.org/feed.xml)
 - [Canonical public URLs](https://myzeddy.neocities.org/sitemap.xml)
-- [Public pathway dataset and methodology](https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/README.md)
+- [Public pathway dataset and methodology](https://myzeddy.neocities.org/data/seed-0/checkpoint-1075/README.md)
 
-[AI and research hub](https://myzeddy.neocities.org/ai). The public checkpoint 875 data is dated, not live; no private exam answers or restore state are included.
+[AI and research hub](https://myzeddy.neocities.org/ai). The public checkpoint 1,075 data is dated, not live; no private exam answers or restore state are included.
 
 ## Training time and latest committed inventory
 
@@ -103,7 +103,7 @@ In conventional machine learning, an epoch is one complete pass through a traini
 
 Measure progress at committed checkpoints using held-out exams, correct byte prefixes, autonomous answers and learned STOP. Choose a small milestone, train, inspect and repeat; do not assume a particular weight count or number of hours guarantees fluent conversation.
 
-[FAQ](https://myzeddy.neocities.org/faq#training-time). Checkpoint 900: 1,526 weights, 220 hidden channels, aggregate inventory only. The full reference map remains checkpoint 875. [Latest aggregate](https://myzeddy.neocities.org/data/seed-0/checkpoint-0900/summary.json).
+[FAQ](https://myzeddy.neocities.org/faq#training-time). The first 1,000 lessons grew the model from 0 to 1,617 weights across 220 hidden channels. The separate scan timeline continues through save 1,075 with 1,649 weights. Set 11 is incomplete in this snapshot.
 
 ## Reproducible zero-weight evidence and Zeddybase research journal
 
@@ -115,4 +115,12 @@ Measure progress at committed checkpoints using held-out exams, correct byte pre
 - [data/research/zero-weight-proof.json](https://myzeddy.neocities.org/data/research/zero-weight-proof.json)
 - [data/research/zeddybase-journal.json](https://myzeddy.neocities.org/data/research/zeddybase-journal.json)
 
-The disposable a-to-a core test passes: zero learned arrays → one direct edge → three edges, including input and output through a newly allocated hidden channel. Owner seed 0 journal ends at Sleep 900 with 1,526 learned weights, 220 channels. Rejected trial results are separate from committed learning.
+The disposable a-to-a core test passes: zero learned arrays → one direct edge → three edges, including input and output through a newly allocated hidden channel. Set 10 kept 95 new keys and lost four relative to 900, a net gain of 91. Sleep itself took 8 h 45 min 30 s and moved from 1,599 to 1,617 weights. The accepted ordinary replay added 20 connections. The structural trial was rejected. Replay events can include repeated lessons and rejected work.
+
+## Public research downloads
+
+Checkpoint 200 was the first saved point with a complete training response (1 of 200) and the first scheduled exam with correct autonomous answers (2 of 200, both on packet 2). Correct means every requested byte followed by STOP. Earlier checkpoints cannot tell us which exact lesson first enabled it. At 1,000 the learner completed 8 of 1,000 training prompts. Across ten sealed packets it got the first byte right 46 times and the entire answer plus STOP twice. Both complete scores came from packet 4. The new packet scored 0 of 100. Older packets are retested. These are repeated evaluations, not 1,000 newly unseen prompts. Performance fell to zero at 800 before returning to two at 900.
+
+- [Practice only](https://myzeddy.neocities.org/Training.zip)
+- [Owner scans from 0 to 1,075](https://myzeddy.neocities.org/assets/explorer/owner-reference.zip)
+- [Provenance](https://myzeddy.neocities.org/docs/PROVENANCE.md)

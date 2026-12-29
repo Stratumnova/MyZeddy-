@@ -11,6 +11,13 @@
       "sha256": "4c2882fd0a120053597e47a12f132144fcbd566b73c122422fd13e646519bca7"
     },
     {
+      "path": "Training.zip",
+      "url": "https://myzeddy.neocities.org/Training.zip",
+      "mime": "application/zip",
+      "bytes": 17905,
+      "sha256": "1d50ffda5a68519bf0f615a0bcf5946db942eec774f374f4286ea28d1962262b"
+    },
+    {
       "path": "ab1d4b28b6015fe0b189887e3f6207ee.txt",
       "url": "https://myzeddy.neocities.org/ab1d4b28b6015fe0b189887e3f6207ee.txt",
       "bytes": 32,
@@ -20,15 +27,15 @@
     {
       "path": "ai-index.json",
       "url": "https://myzeddy.neocities.org/ai-index.json",
-      "bytes": 7250,
-      "sha256": "8b20f9ae4cc995a585c4c20feba049571d74afef68d7c41701b48ddc4b86c800",
+      "bytes": 8100,
+      "sha256": "8ee7db99595f287a51ecc48cca293db1ca64d4fe1fedf14424ce62aa59fcee09",
       "mime": "application/json"
     },
     {
       "path": "ai.html",
       "url": "https://myzeddy.neocities.org/ai.html",
-      "bytes": 7098,
-      "sha256": "bc3c21ad3b9c4451adc65ccab6977ba197c46b5cc2f2f85a82ea658e7fb3e365",
+      "bytes": 7345,
+      "sha256": "b823e176225d65e72c748161af01a0f679abcc36b0a37efb50b5b4b386f6c6d5",
       "mime": "text/html"
     },
     {
@@ -181,15 +188,15 @@
     {
       "path": "assets/explorer/owner-reference.js",
       "url": "https://myzeddy.neocities.org/assets/explorer/owner-reference.js",
-      "bytes": 1429373,
-      "sha256": "17ea806289888b5a2dbdec8e22e243dcd3c83f1f1de79f474c783eba4ee289b7",
+      "bytes": 2251845,
+      "sha256": "bf2627ddf3c9afe4f5ca68c1677bc0ae1d884a84e1586c856ad4bcd5ce158395",
       "mime": "text/javascript"
     },
     {
       "path": "assets/explorer/owner-reference.zip",
       "url": "https://myzeddy.neocities.org/assets/explorer/owner-reference.zip",
-      "bytes": 1072003,
-      "sha256": "7402dfded6820adbd037959f50d46eeaab73075c306847f350632690631d3db4",
+      "bytes": 1688859,
+      "sha256": "46d1e93beb3f86484a0b95ed813cb39f47698c5961e3587d31a10e18f1c8d3f2",
       "mime": "application/zip"
     },
     {
@@ -230,8 +237,8 @@
     {
       "path": "assets/observatory.js",
       "url": "https://myzeddy.neocities.org/assets/observatory.js",
-      "bytes": 8606,
-      "sha256": "dae9269dd9b330e7db90fb544c0cfeb01a70d345b303cd1a422f66a99c735378",
+      "bytes": 9027,
+      "sha256": "db935366fc5864adc17b9d5f887d5a444ab7ee8a43829c3accc581d9ee805caa",
       "mime": "text/javascript"
     },
     {
@@ -377,22 +384,22 @@
     {
       "path": "checkpoints.json",
       "url": "https://myzeddy.neocities.org/checkpoints.json",
-      "bytes": 5726,
-      "sha256": "0cc0a78468972b7c5dc3969a21a7c08fb9cd3165372c80ea50d4b58d5a611a58",
+      "bytes": 13551,
+      "sha256": "5c1697714332d5e6e05dcb1b541875d1b20c6fbb39a34342bcb2150fd98e3d37",
       "mime": "application/json"
     },
     {
       "path": "data/research/zeddybase-journal.json",
       "url": "https://myzeddy.neocities.org/data/research/zeddybase-journal.json",
-      "bytes": 51024,
-      "sha256": "70bd7204c25b72292affcc5275a041c11a7c8a403c8aad36b94dc0759d40e3dd",
+      "bytes": 51831,
+      "sha256": "1935c22e3bb6a2aa98aeedef355b8b7b3746fb0de56ebd6821691879099cf517",
       "mime": "application/json"
     },
     {
       "path": "data/research/zero-weight-proof.json",
       "url": "https://myzeddy.neocities.org/data/research/zero-weight-proof.json",
-      "bytes": 2642,
-      "sha256": "7df94596ddcb9e7774d7384444a8ce4217ffa55abcd683738b72fed0fa7f583e",
+      "bytes": 2286,
+      "sha256": "555883b0433b0ab9f8c9c13fe558ab53fdad94583d1b2173d30518448ca58396",
       "mime": "application/json"
     },
     {
@@ -405,43 +412,43 @@
     {
       "path": "data/seed-0/checkpoint-0875/byte-coverage.json",
       "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/byte-coverage.json",
-      "bytes": 25379,
-      "sha256": "bc8bae4a94f33a6b10f9caee9bd9265618d5c2290ee8d76c408ab513b6662683",
+      "bytes": 25453,
+      "sha256": "855434c9ffa6b82e66099b2fa49574add522ac3ccc89389f228855d8386f59da",
       "mime": "application/json"
     },
     {
       "path": "data/seed-0/checkpoint-0875/comparison.json",
       "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/comparison.json",
-      "bytes": 102233,
-      "sha256": "207e3e076dbce9ae3f951a16e2be42672155d168f8c3e7ba46649bf5f02f6a1a",
+      "bytes": 102307,
+      "sha256": "23415e2ba3a735b44742d3d30c927733f363f9d4fd0c8d33d3267e724d2fcef1",
       "mime": "application/json"
     },
     {
       "path": "data/seed-0/checkpoint-0875/eos.json",
       "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/eos.json",
-      "bytes": 8174,
-      "sha256": "1594c1d9e0c1414f03dbefd1b873e394db32c71c58dd91a192f9d09f2d1bb780",
+      "bytes": 8248,
+      "sha256": "222b9be43b9b7c3b01083eba88da37bd2285a0a8c1072eaeabfd030de3110093",
       "mime": "application/json"
     },
     {
       "path": "data/seed-0/checkpoint-0875/hidden-channels.json",
       "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/hidden-channels.json",
-      "bytes": 25635,
-      "sha256": "347ba258059ad118e1f038af3ac14bf248eeb4c1010f24636a66732b1b1942fa",
+      "bytes": 25709,
+      "sha256": "e66f2db5f8fbafe0c2461d401b45d63644993f33de91f81112098e179063726f",
       "mime": "application/json"
     },
     {
       "path": "data/seed-0/checkpoint-0875/memory.json",
       "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/memory.json",
-      "bytes": 707,
-      "sha256": "91b6d2bc71a599e18f8947f7d9e0d84dcbb63ed391638340a3af336198ba530a",
+      "bytes": 781,
+      "sha256": "a476ef29305b869b703679ca051121dce13c9a98f4fbbb85e934b8186856e70e",
       "mime": "application/json"
     },
     {
       "path": "data/seed-0/checkpoint-0875/methodology.md",
       "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/methodology.md",
-      "bytes": 971,
-      "sha256": "a201769d258b517cad723b521bdf4667cc3f34dc9334340ab434caa61a32de48",
+      "bytes": 1045,
+      "sha256": "50209625f362339edd48c098ecdb535c797186217007cd1653604ae4340a1a27",
       "mime": "text/markdown"
     },
     {
@@ -454,15 +461,15 @@
     {
       "path": "data/seed-0/checkpoint-0875/pathways.json",
       "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/pathways.json",
-      "bytes": 132133,
-      "sha256": "bf278980cf4e5549a8afacbc1a0f3903b6587586034e25862c3f1c9f7a6867cc",
+      "bytes": 132207,
+      "sha256": "6dd4b8f6786a27c34a7441d875fe8a41846aa0fa7e1857cbffc1504cc94d4ab5",
       "mime": "application/json"
     },
     {
       "path": "data/seed-0/checkpoint-0875/summary.json",
       "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/summary.json",
-      "bytes": 629,
-      "sha256": "8d3741ec057dacc185386112718c2643dade50199d5fb9fef07cffa84fab18cc",
+      "bytes": 703,
+      "sha256": "82b7f235bb88e77d59bdabcd16972e2894527bad5554317b5379b46781e5d5c2",
       "mime": "application/json"
     },
     {
@@ -471,6 +478,146 @@
       "bytes": 465,
       "sha256": "f14cac4fe3bb1e99e086e983c5af27afacd0fea7ce8d1ead23ae7a8b2a0c2d00",
       "mime": "application/json"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1000/README.md",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1000/README.md",
+      "mime": "text/markdown",
+      "bytes": 634,
+      "sha256": "ff7d69042c7c973e62770b9fb422dbdb9f5722a48276cdadecbf3796ff754e8c"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1000/byte-coverage.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1000/byte-coverage.json",
+      "mime": "application/json",
+      "bytes": 24900,
+      "sha256": "94a097dc52910c0c64915ab0c70a42239855ff6297689f952e6b3855e3e42d4d"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1000/comparison.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1000/comparison.json",
+      "mime": "application/json",
+      "bytes": 554,
+      "sha256": "eb7ac2ec578a5f567d98b58b4195eb23c950e484ae6ee79db842f0d81ed758f6"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1000/eos.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1000/eos.json",
+      "mime": "application/json",
+      "bytes": 7642,
+      "sha256": "ed8e4269603b87bbef4244e33cd19e4d64a03a4d89c74b36d552cbfd03f20644"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1000/hidden-channels.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1000/hidden-channels.json",
+      "mime": "application/json",
+      "bytes": 58738,
+      "sha256": "f88276f06c7bf3c437df8652c5e001f45457846d0f81ea8ae810c4b683fbb63e"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1000/memory.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1000/memory.json",
+      "mime": "application/json",
+      "bytes": 224,
+      "sha256": "276f7d1a31e5f69dbf76c77afae96d81dcfb660e722a4a308fb9ebc5211e076a"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1000/methodology.md",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1000/methodology.md",
+      "mime": "text/markdown",
+      "bytes": 1018,
+      "sha256": "f36c266d58bd4b6d3b32e2550fb45856787112d81302eb03f63bdee12d3bb224"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1000/pathways.csv",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1000/pathways.csv",
+      "mime": "text/csv",
+      "bytes": 63351,
+      "sha256": "dc4c57954509f3575eb2c2bce807dda0ccf2c9d5da06898a411088fa521cd47e"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1000/pathways.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1000/pathways.json",
+      "mime": "application/json",
+      "bytes": 139318,
+      "sha256": "6084dc75c460826358f7909795329765734d0aef7c15d1427d6e6b85af932d85"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1000/summary.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1000/summary.json",
+      "mime": "application/json",
+      "bytes": 296,
+      "sha256": "ae4b8d9a222a446308782456869e37793245bc9d45db7d7ccd85cfeee7a2aa60"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1075/README.md",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1075/README.md",
+      "mime": "text/markdown",
+      "bytes": 634,
+      "sha256": "76c5e64ecf0f73b3773ae37473f4fafb1894cdbbcd24a4bf926803ccca811557"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1075/byte-coverage.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1075/byte-coverage.json",
+      "mime": "application/json",
+      "bytes": 24910,
+      "sha256": "d25e4623dffc6fef8fbb99f72ac1b20df8c57c3a9ae86a9b26fa2bf7cdd88441"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1075/comparison.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1075/comparison.json",
+      "mime": "application/json",
+      "bytes": 91,
+      "sha256": "45c6ae5419b3c1839602b0708b0e2919d7e1a136b90c6f259622dcd0ccdd84af"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1075/eos.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1075/eos.json",
+      "mime": "application/json",
+      "bytes": 7636,
+      "sha256": "499d54427ff16b04b53ca19af44dca8e43e61da303646db669a3460fd0b33d45"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1075/hidden-channels.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1075/hidden-channels.json",
+      "mime": "application/json",
+      "bytes": 60099,
+      "sha256": "6d79ec5fd81008bf1701b6fe1293e4da66a3489ebfd361bb0c6523442bb7c3b0"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1075/memory.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1075/memory.json",
+      "mime": "application/json",
+      "bytes": 224,
+      "sha256": "5fba4c877d56a12ec1986f06da713d48827ee87c49b0942748370edf17a48a90"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1075/methodology.md",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1075/methodology.md",
+      "mime": "text/markdown",
+      "bytes": 1018,
+      "sha256": "8bd6d28375f80c7199cc8eb7fc57b788c85dea060d4c8a523799c6da9d3912df"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1075/pathways.csv",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1075/pathways.csv",
+      "mime": "text/csv",
+      "bytes": 64479,
+      "sha256": "4c33b83d414bfa191493bdbe5b134c6dbebbe38250ef848b7b9a51727851a1f6"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1075/pathways.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1075/pathways.json",
+      "mime": "application/json",
+      "bytes": 141950,
+      "sha256": "5a9b941a956bac5e430f88023d7f8df9a54627b402c8b63edd46eb6bc7ee7eef"
+    },
+    {
+      "path": "data/seed-0/checkpoint-1075/summary.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-1075/summary.json",
+      "mime": "application/json",
+      "bytes": 297,
+      "sha256": "106bd620ed52ea985560ba4f9ab5cec84d30ca1424fca55c7511172bc23f7cd4"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -517,8 +664,8 @@
     {
       "path": "docs/DOWNLOADS.md",
       "url": "https://myzeddy.neocities.org/docs/DOWNLOADS.md",
-      "bytes": 1945,
-      "sha256": "d8b0c4536794d977e0e2a1ff41f29133d48619fa37a940bab1c6a54462d39939",
+      "bytes": 2235,
+      "sha256": "a0296c2b4934f847b136b35eb9ba66626c3647b2f95cd714cf2a4584f050ff2a",
       "mime": "text/markdown"
     },
     {
@@ -550,10 +697,17 @@
       "mime": "text/markdown"
     },
     {
+      "path": "docs/PROVENANCE.md",
+      "url": "https://myzeddy.neocities.org/docs/PROVENANCE.md",
+      "mime": "text/markdown",
+      "bytes": 2361,
+      "sha256": "8132efc2744a5aa6c8e4f0520dd251a0cf5ae2b6fd6cc59dc80155dba0733abe"
+    },
+    {
       "path": "docs/README.md",
       "url": "https://myzeddy.neocities.org/docs/README.md",
-      "bytes": 5144,
-      "sha256": "c8cfcd9a94bdf9cc1174b2a110307ab67d30c6beb7b6c1b239c0361be232ab39",
+      "bytes": 5678,
+      "sha256": "9fc00ca5b32b42ff00f3606071735dcd5b8ebf1098550889b013ad9b58c06cc8",
       "mime": "text/markdown"
     },
     {
@@ -622,15 +776,15 @@
     {
       "path": "docs/ZEDDYBASE-UPDATES.md",
       "url": "https://myzeddy.neocities.org/docs/ZEDDYBASE-UPDATES.md",
-      "bytes": 5596,
-      "sha256": "d455ca52097a5fdb08432a411cb63b30a271dd5538a87ea23817e3bb38ba669f",
+      "bytes": 8869,
+      "sha256": "8a45257e55dd15252243a3f12372066f35dd89aea798e260a7b135f2554fd25e",
       "mime": "text/markdown"
     },
     {
       "path": "docs/ZERO-WEIGHT-VERIFICATION.md",
       "url": "https://myzeddy.neocities.org/docs/ZERO-WEIGHT-VERIFICATION.md",
-      "bytes": 2359,
-      "sha256": "8e8de5fe97a4b0c803b5d7fbb38fe2ead0904b036259d0267f54b765c707d38b",
+      "bytes": 2551,
+      "sha256": "e460ba25a3f856d086d7569b3a21329fb5ff268a5af0b01e4265ad4b58963a59",
       "mime": "text/markdown"
     },
     {
@@ -678,8 +832,8 @@
     {
       "path": "downloads.html",
       "url": "https://myzeddy.neocities.org/downloads.html",
-      "bytes": 4133,
-      "sha256": "58b35cef6116557c421ee2f30dc2325b51ff8897da78e11cb769ac00ef643fa0",
+      "bytes": 4760,
+      "sha256": "9884ed143524e25c91c3a24f46bb9c71df3119a629d6e7ca22e1009ce79f0130",
       "mime": "text/html"
     },
     {
@@ -706,8 +860,8 @@
     {
       "path": "feed.xml",
       "url": "https://myzeddy.neocities.org/feed.xml",
-      "bytes": 1047,
-      "sha256": "eaa5b53065c65e20686db2bfb84c9b735e20d0bee5877bd2fa32ab04ef97f12f",
+      "bytes": 1485,
+      "sha256": "609d69d7b5c528d61c05f0b22b1c73cd2fc88253d8a07b823182aef66b0ef05d",
       "mime": "application/xml"
     },
     {
@@ -741,15 +895,15 @@
     {
       "path": "llms-full.txt",
       "url": "https://myzeddy.neocities.org/llms-full.txt",
-      "bytes": 47994,
-      "sha256": "5d7c51c9b06e4dd21d61b4eb77cae996431bd4bcc6c090b3066b6434d7162ebf",
+      "bytes": 54916,
+      "sha256": "c79e688d1152fbab9fb8199010403b92e31860b2f5e1189e106fe162540b21e0",
       "mime": "text/plain"
     },
     {
       "path": "llms.txt",
       "url": "https://myzeddy.neocities.org/llms.txt",
-      "bytes": 11160,
-      "sha256": "dcd7bcab079a3fcc18f000b43343fc40f2897187801a2fb31c38511ac330844c",
+      "bytes": 12255,
+      "sha256": "d28f42fda5dbce0f8280539a60012a0c7e7344c152368f0eaa9480fa7391c14d",
       "mime": "text/plain"
     },
     {
@@ -762,36 +916,36 @@
     {
       "path": "observatory-xray.html",
       "url": "https://myzeddy.neocities.org/observatory-xray.html",
-      "bytes": 13888,
-      "sha256": "6632435c70009040d0e46470600d67474b892da361813d648c61878aad39d6d1",
+      "bytes": 14189,
+      "sha256": "e660766012ee1483d447df45763e773e3a03442fcf6ec9f3e46180bdbc212282",
       "mime": "text/html"
     },
     {
       "path": "observatory.html",
       "url": "https://myzeddy.neocities.org/observatory.html",
-      "bytes": 11821,
-      "sha256": "76d7cfbc80e73b9c9c79733875dd8edd8018042e938cd97dace1d5dfa0d722ad",
+      "bytes": 12064,
+      "sha256": "d87170d7de63bf6b8672f0e2d13b65817500709e7192d766bd96f4302e1d6f1b",
       "mime": "text/html"
     },
     {
       "path": "offline.zip",
       "url": "https://myzeddy.neocities.org/offline.zip",
-      "bytes": 8320997,
-      "sha256": "0adcae1fd54f977d4846831a03713f88ec7aa1150f99457ae3526a3de4a46dcf",
+      "bytes": 9731311,
+      "sha256": "b8a2e62b8f21ba46c3fe06f850ef9ca98c1d9ef14b1c94a0e625bb64752bc3de",
       "mime": "application/zip"
     },
     {
       "path": "privacy.html",
       "url": "https://myzeddy.neocities.org/privacy.html",
-      "bytes": 3465,
-      "sha256": "be2e2429ce0802473c518f1208b8a4e07d82ff07b727e1681772beec60c161c2",
+      "bytes": 3706,
+      "sha256": "82c172524825f9127da0ef99c781f60fb865f50e645135df46d7e5b2ba815634",
       "mime": "text/html"
     },
     {
       "path": "project.json",
       "url": "https://myzeddy.neocities.org/project.json",
-      "bytes": 3755,
-      "sha256": "1919b3afdb8aa09e30e75d573aa750ef0d178bc9c37da35db5c3bc70416a37a7",
+      "bytes": 4029,
+      "sha256": "84bda4fe424e8c5ef3e67866cac5a9add612ea0f2dfb3425b2d86b0521a657c9",
       "mime": "application/json"
     },
     {
@@ -839,15 +993,15 @@
     {
       "path": "research-index.json",
       "url": "https://myzeddy.neocities.org/research-index.json",
-      "bytes": 2843,
-      "sha256": "43cfbe38f4953a3476208c8c570e03a0afa3b7a82e3164b9b5e338de7730dcd7",
+      "bytes": 3295,
+      "sha256": "ece3cdf3cde6e89f24c8f91934c863a18add9f2b9d174892e3846e2ac4fa5ec0",
       "mime": "application/json"
     },
     {
       "path": "research.html",
       "url": "https://myzeddy.neocities.org/research.html",
-      "bytes": 4431,
-      "sha256": "64c1956f171d5ee62ad76cbebdaf8a15e2730e3f4b8d761a1e2b6622bdb6bf65",
+      "bytes": 5020,
+      "sha256": "da6f228e1f8bfa37b250f49b8e0e354d6d9a0f5622210b9e98f1742e8692c9b8",
       "mime": "text/html"
     },
     {
@@ -860,8 +1014,8 @@
     {
       "path": "sitemap.xml",
       "url": "https://myzeddy.neocities.org/sitemap.xml",
-      "bytes": 6755,
-      "sha256": "276c3dc94de513153685bae86d9a920ca8e97ecee992afcc9d6b7e2ae3c3f3d1",
+      "bytes": 9298,
+      "sha256": "75dd9e1cbc07effc5d03060fbc51ab58aaf9124f4915d1ab8cf3e996add1b557",
       "mime": "application/xml"
     },
     {
@@ -874,8 +1028,8 @@
     {
       "path": "updates.html",
       "url": "https://myzeddy.neocities.org/updates.html",
-      "bytes": 10608,
-      "sha256": "b0bcfce5e9a2275068da07f1222f86ac92cbba1c6c1a9a726fba8477a504440b",
+      "bytes": 13749,
+      "sha256": "67e92521f011fdbdd9f022caac5109a490015a046370340df56031ccee1497ff",
       "mime": "text/html"
     },
     {
@@ -888,15 +1042,15 @@
     {
       "path": "zeddybase-updates.html",
       "url": "https://myzeddy.neocities.org/zeddybase-updates.html",
-      "bytes": 13564,
-      "sha256": "1fd8ab994a70511226380f632ea7418a3e8184b675f89761a359a0e8e7a01ed1",
+      "bytes": 20333,
+      "sha256": "f39c19e677b550c6bcb5cb38dce776b1c91b72a2dbe746d5eed9d6ea0bcfe609",
       "mime": "text/html"
     },
     {
       "path": "zero-weight-verification.html",
       "url": "https://myzeddy.neocities.org/zero-weight-verification.html",
-      "bytes": 6652,
-      "sha256": "bde9cb2066c04147cbff979039c92c51527e948d54dbdee055825217ef8f9008",
+      "bytes": 7148,
+      "sha256": "43b1cf42ac4874765cbe616a532f8bb77c4fc73e001874509c3253ad1c3012ba",
       "mime": "text/html"
     }
   ]

@@ -17,3 +17,8 @@ The optional ZIP for each pair expands into a single folder. The GitHub source a
 **Owner Edition** · Update original standalone apps in place · [MyZeddy APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/MyZeddy-Owner.apk) · [Workshop APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/ZeddyWorkshop-Owner.apk)
 
 Keep each pair together. Each edition has its own package IDs, certificate and private learner.
+
+
+## Optional research downloads
+
+[Training.zip](https://myzeddy.neocities.org/Training.zip) contains ten practice packs. [Open the 44-checkpoint analysis ZIP](https://myzeddy.neocities.org/assets/explorer/owner-reference.zip) in the Observatory. [Verify the two downloads](PROVENANCE.md).

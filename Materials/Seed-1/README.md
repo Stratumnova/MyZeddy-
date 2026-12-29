@@ -1,16 +1,16 @@
-# Seed 1 — Zeddybase reference training materials
+# Seed 1 · 1,000 practice lessons
 
-This is the public **Seed 1 training collection**: the six completed 100-lesson sets, in the owner run's exact order (lessons 1–600). The historical files retain their original Seed 0 headers and filenames to keep their bytes unchanged. The reference brain was initialized with numerical seed 0; the collection name does not instruct the app to change that setting.
+These are the first ten sets from the numerical Seed 0 run. Seed 1 is the collection name. The original order, prompts and answers match the 1,000 presented pairs in the committed model. No exams or model files are included.
 
-Import one Markdown file at a time through ZeddyWorkshop. Keep the original lesson order and checkpoint every 25 lessons. For the reference sequence use the 0.2.6 engine through the completed Sleep/exam boundary at 600, then optionally install 0.2.7 before Set 7. Sealed exams remain separate and must not be fed to the learner. No checkpoints, private answers, or sealed examination content are included here. An independently created exam or different settings can change the trajectory; exact weight reproduction is not guaranteed.
+Extract Training.zip. In Workshop use Import Markdown lesson pack for one file at a time, review four packets of 25, attach your own separate exam and queue the set. Release and confirm in MyZeddy. Let Sleep finish after each 100. Use matching APKs. The reference used 0.2.6 through 600 and 0.2.7 from 601. Randomness, settings, software and exam choices can change outcomes.
 
-| Set | Lessons | File |
-|---|---:|---|
-| 1 | 1–100 | [Set-001-Seed-0-Rotating-10-Byte-Sequences.md](Set-001-Seed-0-Rotating-10-Byte-Sequences.md) |
-| 2 | 101–200 | [Set-002-Seed-0-Last-Position-Spaced-Question.md](Set-002-Seed-0-Last-Position-Spaced-Question.md) |
-| 3 | 201–300 | [Set-003-Seed-0-ASCII-Recognition-Spaced-Pairs.md](Set-003-Seed-0-ASCII-Recognition-Spaced-Pairs.md) |
-| 4 | 301–400 | [Set-004-Seed-0-Bare-ASCII-Compact-Pairs.md](Set-004-Seed-0-Bare-ASCII-Compact-Pairs.md) |
-| 5 | 401–500 | [Set-005-Seed-0-Leading-Byte-Rotation.md](Set-005-Seed-0-Leading-Byte-Rotation.md) |
-| 6 | 501–600 | [Set-006-Seed-0-ASCII-Command-Rotation.md](Set-006-Seed-0-ASCII-Command-Rotation.md) |
-
-[SHA-256 manifest](SHA256SUMS.txt) · [Optional patch](../../releases/0.2.7-optional.md)
+1. [Set-001-Seed-0-Rotating-10-Byte-Sequences.md](Set-001-Seed-0-Rotating-10-Byte-Sequences.md) · lessons 1–100
+2. [Set-002-Seed-0-Last-Position-Spaced-Question.md](Set-002-Seed-0-Last-Position-Spaced-Question.md) · lessons 101–200
+3. [Set-003-Seed-0-ASCII-Recognition-Spaced-Pairs.md](Set-003-Seed-0-ASCII-Recognition-Spaced-Pairs.md) · lessons 201–300
+4. [Set-004-Seed-0-Bare-ASCII-Compact-Pairs.md](Set-004-Seed-0-Bare-ASCII-Compact-Pairs.md) · lessons 301–400
+5. [Set-005-Seed-0-Leading-Byte-Rotation.md](Set-005-Seed-0-Leading-Byte-Rotation.md) · lessons 401–500
+6. [Set-006-Seed-0-ASCII-Command-Rotation.md](Set-006-Seed-0-ASCII-Command-Rotation.md) · lessons 501–600
+7. [Set-007-Seed-0-Numbered-Vocabulary-2-3-Letter-Words.md](Set-007-Seed-0-Numbered-Vocabulary-2-3-Letter-Words.md) · lessons 601–700
+8. [Set-008-Seed-0-Mixed-Reinforcement.md](Set-008-Seed-0-Mixed-Reinforcement.md) · lessons 701–800
+9. [Set-009-Seed-0-Mixed-Reinforcement.md](Set-009-Seed-0-Mixed-Reinforcement.md) · lessons 801–900
+10. [Set-010-Seed-0-Mixed-Reinforcement.md](Set-010-Seed-0-Mixed-Reinforcement.md) · lessons 901–1000

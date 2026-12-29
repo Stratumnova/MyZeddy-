@@ -23,5 +23,7 @@ Cold archive: meta only. Grown: three learned arrays, six Adam arrays, meta. Rej
 | 0 | 0 | 0 | 0 | dd3827a45a83aee2dc381d21b2f59cc632f9a70b8d62d97866f0c7820b8b88ab |
 | 100 | 160 | 10 | 320 | d2ddd598ca08cb6fadee888d4e97e6f4f68046293afced90aefb6472d7fc4f03 |
 | 900 | 1526 | 220 | 3052 | 7aa4cb11bd3cfa9cadb47b518cb8ad70b9a3eee115044d462019dc90cc0920fd |
+| 1000 | 1617 | 220 | 3234 | fa2a6e400dea441634c8835d2c5f379a57548199fa89ddeedfa4dcf6a5050ab5 |
+| 1075 | 1649 | 220 | 3298 | 8e9929c57b0425fa2ce68d466bb1ff543553b3513b2955d15e5de1ed7d21ff21 |
 
 The public engine starts with an empty learned-edge dictionary, not a dense zero-filled tensor. The byte alphabet, mathematical rules, width counter and growth budget exist before learning; this is not zero software, zero memory or proof of intelligence. The base engine uses 256 byte values; the Android CompletionBranch adds a learned STOP action (256), giving 257 actions. Core growth adds edges; pruning is performed by surrounding governance. No independent replication is claimed.

@@ -1,0 +1,1 @@
+{"checkpoint":1075,"recurrent_pathways":162,"self_loops":101,"metrics":{"matched_pairs":427,"recurrent_normal_same":304,"recurrent_ablated_same":427,"recurrent_logit_distance":885.0223247635794,"ablated_logit_distance":0.0}}
