@@ -11,7 +11,7 @@ android {
         testInstrumentationRunner 'com.thepit.zeddycompanion.StandaloneSmoke'
         minSdk 29
         targetSdk 34
-        versionCode Integer.parseInt(project.findProperty('zeddyVersionCode') ?: '20')
-        versionName (project.findProperty('zeddyVersionName') ?: '0.2.8')
+        versionCode Integer.parseInt(project.findProperty('zeddyVersionCode') ?: '21')
+        versionName (project.findProperty('zeddyVersionName') ?: '0.2.9')
     }
 }

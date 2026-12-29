@@ -229,7 +229,7 @@ def _request(base,action,args):
             import queue_plan as qp
             current=snapshot(root,c.STATE);draft=c.dispatch('draft',{},root,c.STATE);q=qp.queue(draft)
             info=qp.info(draft,root)
-            extra=dict(app='MyZeddy',version='0.2.8',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0].get('exam_file')),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
+            extra=dict(app='MyZeddy',version='0.2.9',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0].get('exam_file')),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
             import mobile_hardware as hw
             extra['hardware']=hw.get(base)
             extra['next_action']='Hatch when ready, choose any reviewed set and sealed exam, release locally, then separately confirm Start.' if current['unborn'] and not current['released'] else ('Confirm Start in MyZeddy when ready.' if current['unborn'] else 'Review committed checkpoint and intervention status.')
