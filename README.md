@@ -12,7 +12,7 @@
 
 ## Public website and screenshots
 
-- [Interactive Observatory](https://myzeddy.neocities.org/observatory.html) — actual Seed 0 reference at checkpoint 875, 1,527 allocated pathways, 25 committed snapshots; visitors can load their own scan locally.
+- [Interactive Observatory](https://myzeddy.neocities.org/observatory.html) — actual Seed 0 reference at checkpoint 875, 1,527 allocated pathways, 25 committed snapshots (the newer checkpoint 900 aggregate is 1,526 weights); visitors can load their own scan locally.
 - [Detailed X-rays](https://myzeddy.neocities.org/observatory-xray.html) · [FAQ](https://myzeddy.neocities.org/faq.html) · [Two-app walkthrough](https://myzeddy.neocities.org/app-walkthrough.html) (18 actual Android screenshots).
 - [Website source and assets](website/README.md) · [Screenshot gallery](website/assets/screens) · [Owner analysis scan](website/assets/explorer/owner-reference.zip).
 
@@ -34,7 +34,7 @@ Install both matching ARM64 Android 10+ APKs from the signed release archive. Op
 | tools/ | Build, runtime verification, release packaging, optional assistant client |
 
 ## Zeddybase checkpoint update and optional patch
-The owner reference run reached committed checkpoint 600 with 1,206 total weights. See the [checkpoint-only journal](docs/ZEDDYBASE-CHECKPOINTS-2026-12-27.md) and [Seed 1 training materials](Materials/Seed-1/README.md) (six completed sets, 600 lessons). The source-visible 0.2.6 base remains available. [Optional 0.2.7 scoring and shared-pathway patch](releases/0.2.7-optional.md) was applied after checkpoint 600, before Set 7; it preserves existing checkpoints and is not required to start. No trained Zeddybase is distributed.
+The latest dated committed owner inventory is checkpoint 900 with 1,526 total weights and 220 hidden channels; the full public Observatory map remains checkpoint 875. See the [checkpoint-only journal](docs/ZEDDYBASE-CHECKPOINTS-2026-12-27.md) and [Seed 1 training materials](Materials/Seed-1/README.md) (six completed sets, 600 lessons). The source-visible 0.2.6 base remains available. [Optional 0.2.7 scoring and shared-pathway patch](releases/0.2.7-optional.md) was applied after checkpoint 600, before Set 7; it preserves existing checkpoints and is not required to start. No trained Zeddybase is distributed.
 
 ## Release status
 Version 0.2.6 is the Seed 0 edition. The 17 bit-exact arithmetic fixtures establish numeric parity for those operations only, not equivalent learning trajectories. The published Seed 0 template contains zero learned weights; private user runs are never embedded in the APK or source distribution. Historical research seeds are not shipped as pretrained brains. The included exam bank is isolated from training by protocol, not encrypted against a person extracting the APK. Use independently authored unseen tests for external evaluation.
@@ -79,3 +79,7 @@ To join the project, use Development or Training. Do not send passwords, API key
 The [MyZeddy AI-readable research hub](https://myzeddy.neocities.org/ai) links the Android downloads, source code, step-by-step documentation, current public release hashes, development updates and archived pathway data. Start with [project.json](project.json), [llms.txt](llms.txt), [AI question index](ai-index.json), [research index](research-index.json) and [checkpoint history](checkpoints.json).
 
 The website mirror lives under [website/](website/). The [public checkpoint 875 dataset](website/data/seed-0/checkpoint-0875/README.md) includes all 1,527 signed pathways as JSON and CSV, 220 hidden channels, byte coverage, STOP and recurrent structure, and checkpoint differences. It is a dated reference scan, not live data or proof of mastery. The apps are free to download; the project is source-visible, not open-source licensed.
+
+## Training duration and offline website
+
+See [How long does it take to train Zeddy?](https://myzeddy.neocities.org/faq#training-time) for incremental training, selective replay, guarded Sleep and the distinction from conventional epochs. There is no fixed time to fluency. Download the [offline website ZIP](https://myzeddy.neocities.org/offline.zip) or use the [identical GitHub archive](website/offline.zip); it includes the public research guides and maps, not the Android installer or private model state. Latest [checkpoint 900 aggregate](website/data/seed-0/checkpoint-0900/summary.json).

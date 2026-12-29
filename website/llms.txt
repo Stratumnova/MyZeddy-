@@ -85,3 +85,15 @@ To join the project, use Development or Training. Do not send passwords, API key
 - [Public pathway dataset and methodology](https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/README.md)
 
 [AI and research hub](https://myzeddy.neocities.org/ai). The public checkpoint 875 data is dated, not live; no private exam answers or restore state are included.
+
+## Training time and latest committed inventory
+
+How long does it take to train Zeddy?
+
+There is no fixed completion time. Seed 0 starts with zero learned weights, so even a single correct answer or reliable STOP must be learned. Early short lessons can run quickly; later sets of the same size may take longer because more pathways must be evaluated and updated, prompts may have more bytes, and Sleep may replay older lessons, test candidate changes and check retention. Device speed, settings and the amount and difficulty of training also matter.
+
+In conventional machine learning, an epoch is one complete pass through a training dataset. MyZeddy uses incremental lesson training plus selective replay and guarded consolidation during Sleep. Replay serves a similar purpose to repeated training passes, but a Sleep cycle is not necessarily a full epoch: it may revisit only a subset, conduct multiple trials, or reject changes. An increase in work can be necessary to maintain earlier learning while adding new skills; longer runtime alone does not prove learning, and not every set must take longer.
+
+Measure progress at committed checkpoints using held-out exams, correct byte prefixes, autonomous answers and learned STOP. Choose a small milestone, train, inspect and repeat; do not assume a particular weight count or number of hours guarantees fluent conversation.
+
+[FAQ](https://myzeddy.neocities.org/faq#training-time). Checkpoint 900: 1,526 weights, 220 hidden channels, aggregate inventory only. The full reference map remains checkpoint 875. [Latest aggregate](https://myzeddy.neocities.org/data/seed-0/checkpoint-0900/summary.json).

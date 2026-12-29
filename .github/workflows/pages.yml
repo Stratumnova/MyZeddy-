@@ -1,0 +1,56 @@
+name: Publish MyZeddy website mirror
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['website/**', '.github/workflows/pages.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: myzeddy-pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare static mirror
+        run: |
+          cp -a website _site
+          touch _site/.nojekyll
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, posixpath
+          from urllib.parse import urlsplit
+          root=Path('_site')
+          base='https://myzeddy.neocities.org/'
+          for f in root.rglob('*.html'):
+              rel=str(f.relative_to(root))
+              def link(m):
+                  attr,quote,v=m.groups()
+                  if v.startswith(('https:', 'http:', 'mailto:', 'data:', '#', 'javascript:')):
+                      return m.group(0)
+                  u=urlsplit(v)
+                  if not u.path:
+                      return m.group(0)
+                  p=posixpath.normpath(posixpath.join(posixpath.dirname(rel),u.path)) if not u.path.startswith('/') else u.path.lstrip('/')
+                  p='index.html' if p in ('','.','/') else p
+                  if not (root/p).is_file() and (root/(p+'.html')).is_file():
+                      p+='.html'
+                  dest=posixpath.relpath(p,posixpath.dirname(rel) or '.') if (root/p).is_file() else base+p
+                  if u.query: dest+='?'+u.query
+                  if u.fragment: dest+='#'+u.fragment
+                  return attr+'='+quote+dest+quote
+              f.write_text(re.sub(r'(href|src)=(["\'])(.*?)\2',link,f.read_text()),encoding='utf8')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
