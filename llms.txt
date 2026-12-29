@@ -45,12 +45,16 @@ Public documentation and project pages are available for ordinary search and AI 
 - Zeddybase, a future trained foundation, is not bundled with Seed 0.
 - The repository is source-visible and unlicensed except where third-party notices specify otherwise. See [rights notice](https://github.com/Stratumnova/MyZeddy-/blob/main/LICENSE).
 
-## Website and beginner resources
-- https://myzeddy.neocities.org/observatory.html — owner Seed 0 reference and local scan explorer.
-- https://myzeddy.neocities.org/observatory-xray.html — detailed X-rays and pathway guide.
-- https://myzeddy.neocities.org/faq.html — beginner AI FAQ.
-- https://myzeddy.neocities.org/app-walkthrough.html — instructions and genuine Android screenshots for both apps.
-- https://github.com/Stratumnova/MyZeddy-/tree/main/website — public website source mirror.
+## Zeddybase checkpoint journal and optional engine patch
+- [Checkpoint journal](https://myzeddy.neocities.org/updates.html#zeddybase-checkpoints): committed checkpoint and weight counts only.
+- [Seed 1 training materials](https://github.com/Stratumnova/MyZeddy-/tree/main/Materials/Seed-1): six completed lesson packs, 600 lessons, no trained brain.
+- [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): 0.2.6 remains the base; reference migration at checkpoint 600.
+
+## Interactive Observatory and onboarding
+- https://myzeddy.neocities.org/observatory — Phaser graph and checkpoint comparison; real, dated owner Seed 0 reference or local import.
+- https://myzeddy.neocities.org/observatory-xray — detailed original X-rays and pathway guide.
+- https://myzeddy.neocities.org/faq — beginner AI and training FAQ.
+- https://myzeddy.neocities.org/app-walkthrough — real app screenshots and two-app onboarding.
 
 ## Contact MyZeddy and contribute
 
@@ -64,3 +68,20 @@ MyZeddy is an email-first project. No Discord, chat room or community account is
 - **Training:** [myzeddy.home+training@gmail.com](mailto:myzeddy.home+training@gmail.com) — Contribute lesson packs, vocabulary, curriculum ideas, independent exam methodology or training research.
 
 To join the project, use Development or Training. Do not send passwords, API keys, private restore backups, sensitive training information or sealed exam questions and answers. [Contact guide and FAQ](https://myzeddy.neocities.org/faq#contact).
+
+## Machine-readable research and source index
+
+- [Project identity, source repository, applications and contact](https://myzeddy.neocities.org/project.json)
+- [Question and answer index with sources](https://myzeddy.neocities.org/ai-index.json)
+- [Concise AI reading guide](https://myzeddy.neocities.org/llms.txt)
+- [Combined public technical documentation](https://myzeddy.neocities.org/llms-full.txt)
+- [Public file inventory and checksums](https://myzeddy.neocities.org/manifest.json)
+- [Research and evidence index](https://myzeddy.neocities.org/research-index.json)
+- [Published checkpoint history](https://myzeddy.neocities.org/checkpoints.json)
+- [Release files and SHA-256 hashes](https://myzeddy.neocities.org/releases.json)
+- [Technical glossary](https://myzeddy.neocities.org/glossary.md)
+- [Update feed](https://myzeddy.neocities.org/feed.xml)
+- [Canonical public URLs](https://myzeddy.neocities.org/sitemap.xml)
+- [Public pathway dataset and methodology](https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/README.md)
+
+[AI and research hub](https://myzeddy.neocities.org/ai). The public checkpoint 875 data is dated, not live; no private exam answers or restore state are included.

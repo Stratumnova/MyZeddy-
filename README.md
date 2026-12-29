@@ -73,3 +73,9 @@ MyZeddy is an email-first project. No Discord, chat room or community account is
 - **Training:** [myzeddy.home+training@gmail.com](mailto:myzeddy.home+training@gmail.com) — Contribute lesson packs, vocabulary, curriculum ideas, independent exam methodology or training research.
 
 To join the project, use Development or Training. Do not send passwords, API keys, private restore backups, sensitive training information or sealed exam questions and answers. [Contact guide and FAQ](https://myzeddy.neocities.org/faq#contact).
+
+## AI training from zero weights — public source and research index
+
+The [MyZeddy AI-readable research hub](https://myzeddy.neocities.org/ai) links the Android downloads, source code, step-by-step documentation, current public release hashes, development updates and archived pathway data. Start with [project.json](project.json), [llms.txt](llms.txt), [AI question index](ai-index.json), [research index](research-index.json) and [checkpoint history](checkpoints.json).
+
+The website mirror lives under [website/](website/). The [public checkpoint 875 dataset](website/data/seed-0/checkpoint-0875/README.md) includes all 1,527 signed pathways as JSON and CSV, 220 hidden channels, byte coverage, STOP and recurrent structure, and checkpoint differences. It is a dated reference scan, not live data or proof of mastery. The apps are free to download; the project is source-visible, not open-source licensed.
