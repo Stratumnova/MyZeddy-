@@ -1,3 +1,5 @@
+> Historical reference. For 0.2.8 see [First steps](START-HERE.md) and the [button guide](BUTTONS.md).
+
 # Standalone development status
 Owner authorized building the offline Android distribution, but absolutely no training yet. Later Seed 0 will be born through standalone apps, never the PIT research process.
 

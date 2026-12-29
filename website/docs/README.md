@@ -1,42 +1,38 @@
-# 🥚 MyZeddy
+# MyZeddy · Android AI training from zero learned weights
 
-**An inspectable, sparse byte-level learning system on your phone.**
+A sparse recurrent byte-level engine starts with an empty learned parameter dictionary. Direct, input, recurrent and output edges appear during learning. Inspect the [engine](https://github.com/Stratumnova/MyZeddy-/blob/main/source-engine/src/core/raw_sparse_engine.py), [zero-weight verification](https://github.com/Stratumnova/MyZeddy-/blob/main/docs/ZERO-WEIGHT-VERIFICATION.md), [architecture](https://github.com/Stratumnova/MyZeddy-/blob/main/docs/ARCHITECTURE.md) and [model card](https://github.com/Stratumnova/MyZeddy-/blob/main/MODEL_CARD.md).
 
-**Seed 0 edition: 0 learned weights, no pretrained weights, no tokenizer, no preloaded knowledge.** The engine and optional lesson materials are supplied, but nothing is learned until you train it.
+## Android 0.2.8 · ARM64 · Android 10+
 
-**Zeddybase — coming soon.** A future trained foundation for STOP, space and characters; not bundled, not available in this release. Seed 0 does not require STOP or space mastery. MyZeddy is the Android application; Zeddy is the neural model. Zeddy Workshop is its companion curriculum editor. Start at zero learned weights rather than download a pretrained chatbot.
+[First run](https://myzeddy.neocities.org/guide.html) · [Every button](https://github.com/Stratumnova/MyZeddy-/blob/main/docs/BUTTONS.md) · [Signed release](https://github.com/Stratumnova/MyZeddy-/releases/tag/v0.2.8) · [Checksums](https://github.com/Stratumnova/MyZeddy-/blob/main/releases/SHA256SUMS.txt)
 
-[Website and Observatory](https://myzeddy.neocities.org/) · [Download Seed 0](https://myzeddy.neocities.org/downloads.html) · [Zeddy101 — beginner walkthrough](Zeddy101.md) · [Beginner guide](START-HERE.md) · [Model card](MODEL_CARD.md) · [Architecture](ARCHITECTURE.md) · [Research history](RESEARCH-HISTORY.md) · [AI assistance](CONNECT-AN-AI.md)
+**GitHub Edition** · New installation · [MyZeddy APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/MyZeddy-GitHub.apk) · [Workshop APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/ZeddyWorkshop-GitHub.apk)
 
-## Get started
-Install both matching ARM64 Android 10+ APKs from the signed release archive. Open MyZeddy, review appearance, seed and settings, prepare lessons with Workshop, then authorize release and start yourself. Install updates over existing apps with the same certificate. Export a private backup before updating; Observatory scans are for analysis, not restoration. No terminal, root, cloud model or PIT account is needed for the standalone apps. Optional device-local hardware guards are off by default; see [Hardware guards](HARDWARE-GUARDS.md).
+**Owner Edition** · Update original standalone apps in place · [MyZeddy APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/MyZeddy-Owner.apk) · [Workshop APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/ZeddyWorkshop-Owner.apk)
 
-## Repository map
-| Path | Contents |
-|---|---|
-| pet/ | MyZeddy Android UI, private learning service, Python bridge, X-rays, backup and assistant port |
-| school/ | Zeddy Workshop UI, same-signature IPC |
-| source-engine/ | Sparse recurrent engine, Adam, growth, reward, consolidation, Sleep, checkpoint, exam and recovery code |
-| source-apps/ | Historical companion/bridge source used by the packaged engine |
-| vendor/numpy224/ | NumPy 2.2.4 Android ARM64 wheel and arithmetic equivalence fixtures |
-| docs/ | Guides, architecture, model and research documentation, dependency notices |
-| tests/ | Isolated non-training app fixtures |
-| tools/ | Build, runtime verification, release packaging, optional assistant client |
+Keep each pair together. Each edition has its own package IDs, certificate and private learner. [Installation details](https://github.com/Stratumnova/MyZeddy-/blob/main/docs/DOWNLOADS.md).
 
-## Release status
-Version 0.2.6 is the Seed 0 edition. The 17 bit-exact arithmetic fixtures establish numeric parity for those operations only, not equivalent learning trajectories. The published Seed 0 template contains zero learned weights; private user runs are never embedded in the APK or source distribution. Historical research seeds are not shipped as pretrained brains. The included exam bank is isolated from training by protocol, not encrypted against a person extracting the APK. Use independently authored unseen tests for external evaluation.
+## Source and tests
 
-## Build and verify
-See [BUILD.md](BUILD.md). Release signing keys and private model backups are never part of the repository. Official release keys are needed to update official installations in place; forks use their own key and application IDs.
+- [MyZeddy](https://github.com/Stratumnova/MyZeddy-/blob/main/pet) runs the learner. [Workshop](https://github.com/Stratumnova/MyZeddy-/blob/main/school) edits lessons and exams. [Guided planner](https://github.com/Stratumnova/MyZeddy-/blob/main/pet/src/main/python/guided.py) generates subject-specific sets, checks held-out prompts and estimates time from saves.
+- [Build instructions](https://github.com/Stratumnova/MyZeddy-/blob/main/docs/BUILD.md) · [Android workflow](https://github.com/Stratumnova/MyZeddy-/blob/main/.github/workflows/android.yml) · [Signing identities](https://github.com/Stratumnova/MyZeddy-/blob/main/docs/SIGNING.md) · [Dependency provenance](https://github.com/Stratumnova/MyZeddy-/blob/main/BINARY-ASSETS.md).
+- Run python3 -B tests/check_guided.py from the project root with Python 3.13 and NumPy. Each subject uses a disposable workspace. Release preview stops before training.
+- [Zeddybase journal](https://github.com/Stratumnova/MyZeddy-/blob/main/docs/ZEDDYBASE-UPDATES.md) · [Pathway maps](https://myzeddy.neocities.org/observatory.html) · [How to read a scan](https://github.com/Stratumnova/MyZeddy-/blob/main/docs/OBSERVATORY-PATHWAYS.md) · [Independent exams](https://github.com/Stratumnova/MyZeddy-/blob/main/docs/SEALED-EXAMS.md) · [Research history](https://github.com/Stratumnova/MyZeddy-/blob/main/docs/RESEARCH-HISTORY.md).
+- [Website source](https://github.com/Stratumnova/MyZeddy-/blob/main/website) · [AI reading guide](https://github.com/Stratumnova/MyZeddy-/blob/main/llms.txt) · [Lesson materials](https://github.com/Stratumnova/MyZeddy-/blob/main/Materials) · [Optional assistant setup](https://github.com/Stratumnova/MyZeddy-/blob/main/docs/CONNECT-AN-AI.md).
 
 ## Rights and third-party notices
 The original project code and documentation in this release are source-visible and unlicensed. See LICENSE for the rights notice. Third-party components remain under their own licenses. Earlier distributions are not relicensed retroactively.
 
-## Share the project
+## Contact MyZeddy and contribute
 
-![Guildcraft website QR code](https://myzeddy.neocities.org/assets/guildcraft-qr.png)
+MyZeddy is an email-first project. No Discord, chat room or community account is required. Contact the project directly by email.
 
-Scan to open the Guildcraft website, downloads and documentation.
+- Main project address: [myzeddy.home@gmail.com](mailto:myzeddy.home@gmail.com)
+- **Questions:** [myzeddy.home+questions@gmail.com](mailto:myzeddy.home+questions@gmail.com) — Ask about MyZeddy, zero-weight AI, learning, or the project.
+- **Help:** [myzeddy.home+help@gmail.com](mailto:myzeddy.home+help@gmail.com) — Get installation, training, checkpoint or app assistance. Bug reports are welcome; include your app version and steps to reproduce.
+- **Information:** [myzeddy.home+info@gmail.com](mailto:myzeddy.home+info@gmail.com) — Share observations, research findings, suggestions, useful information or general project inquiries.
+- **Development:** [myzeddy.home+dev@gmail.com](mailto:myzeddy.home+dev@gmail.com) — Offer to help with the engine, Android applications, website, documentation or research development.
+- **Training:** [myzeddy.home+training@gmail.com](mailto:myzeddy.home+training@gmail.com) — Contribute lesson packs, vocabulary, curriculum ideas, independent exam methodology or training research.
 
-## Choose the education
-Hatch separately from release and training. The starter 100 are optional; create or import any valid set and author a separate sealed exam. See [Zeddy101](Zeddy101.md) and [Sealed exam guide](SEALED-EXAMS.md).
+To join the project, use Development or Training. Do not send passwords, API keys, private restore backups, sensitive training information or sealed exam questions and answers. [Contact guide and FAQ](https://myzeddy.neocities.org/faq#contact).
+

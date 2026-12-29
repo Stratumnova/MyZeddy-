@@ -27,12 +27,11 @@
     },
     {
       "question": "How do I install and train it?",
-      "answer": "Install both signed ARM64 Android 10+ APKs; follow Zeddy101 and use Workshop to create lessons. Hatch and authorize training yourself.",
+      "answer": "On ARM64 Android 10+ install both GitHub APKs for a fresh learner or both Owner APKs to update the standalone pair. Hatch in MyZeddy, select First steps, preview, seal and queue, release and confirm training.",
       "sources": [
-        "https://myzeddy.neocities.org/downloads",
-        "https://myzeddy.neocities.org/app-walkthrough",
-        "https://myzeddy.neocities.org/zeddy101",
-        "https://myzeddy.neocities.org/docs/START-HERE.md"
+        "https://myzeddy.neocities.org/downloads.html",
+        "https://myzeddy.neocities.org/guide.html",
+        "https://myzeddy.neocities.org/buttons.html"
       ]
     },
     {

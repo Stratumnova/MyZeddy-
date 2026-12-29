@@ -31,6 +31,7 @@ with zipfile.ZipFile(root/'vendor/numpy224/numpy-2.2.4-cp313-cp313-android_26_ar
 for notice in (root/'docs/ThirdParty').iterdir():
     if notice.is_file():add(notice,'ThirdParty/'+notice.name)
 files['MANIFEST.sha256']=''.join(f'{hashlib.sha256(b).hexdigest()}  {n}\n' for n,b in sorted(files.items())).encode()
+files={f"MyZeddy-Standalone-{a.version}/{name}":data for name,data in files.items()}
 out=root/'dist'/f'MyZeddy-Standalone-{a.version}.zip'
 with zipfile.ZipFile(out,'x',zipfile.ZIP_DEFLATED) as z:
     for n,b in sorted(files.items()):z.writestr(n,b)

@@ -1,1 +1,70 @@
-{"base_version":"0.2.6","optional_patch":"0.2.7","downloads":"https://myzeddy.neocities.org/downloads","sha256_manifest":"https://myzeddy.neocities.org/releases/SHA256SUMS.txt","files":[{"filename":"MyZeddy-Standalone-0.2.6.zip","url":"https://myzeddy.neocities.org/releases/MyZeddy-Standalone-0.2.6.zip","sha256":"8ac0bd997f33381cac0217abbc869212f9b224cfaab54429ea5e13eb0c1941d9","bytes":25983814},{"filename":"MyZeddy-source-0.2.6.zip","url":"https://myzeddy.neocities.org/releases/MyZeddy-source-0.2.6.zip","sha256":"375c0ec58fe740c9a1232867ec60c3ea4cbeee8802b3a940cc6d4a49f889a2f3","bytes":11326129},{"filename":"zeddybase-release-public.der","url":"https://myzeddy.neocities.org/releases/zeddybase-release-public.der","sha256":"c8139a23f7c90f7a2790762ea7d08aab07d6e4b39916acece5c7bd48a9df0175","bytes":1290},{"filename":"MyZeddy-Optional-Patch-0.2.7.zip","url":"https://myzeddy.neocities.org/releases/MyZeddy-Optional-Patch-0.2.7.zip","sha256":"4c4fceaa0759e06541a63a33efc5be84d7f840f1b7d4ddd4a473c9e2de371656","bytes":24232255}]}
+{
+  "base_version": "0.2.8",
+  "optional_patch": null,
+  "downloads": "https://myzeddy.neocities.org/downloads.html",
+  "sha256_manifest": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/SHA256SUMS.txt",
+  "files": [
+    {
+      "filename": "MyZeddy-GitHub-0.2.8.zip",
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/MyZeddy-GitHub-0.2.8.zip",
+      "sha256": "a8835d704b35de211733cba2f55e9aad6ddce648452b759e2564cd77eaf3d9a4",
+      "bytes": 39298425
+    },
+    {
+      "filename": "MyZeddy-GitHub.apk",
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/MyZeddy-GitHub.apk",
+      "sha256": "ee3763f59a17d9a2ce6dbce2a8af3c61790a96e71e554e6079f26fbec899631a",
+      "bytes": 35143200
+    },
+    {
+      "filename": "MyZeddy-Owner-0.2.8.zip",
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/MyZeddy-Owner-0.2.8.zip",
+      "sha256": "db278dcf07a6fde6234daaeb160269c7f8ac5db8ba2c73a283ba743f0d3f336d",
+      "bytes": 39306551
+    },
+    {
+      "filename": "MyZeddy-Owner.apk",
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/MyZeddy-Owner.apk",
+      "sha256": "213d15837fe0531bae80c4f2f595b517f6dde0027a1741712aa5c9506f7c78b5",
+      "bytes": 35147300
+    },
+    {
+      "filename": "ZeddyWorkshop-GitHub.apk",
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/ZeddyWorkshop-GitHub.apk",
+      "sha256": "07162a7c7b4cbc859b7c36790a6169e541417feeaa55160b95afcc9776a2e642",
+      "bytes": 2712154
+    },
+    {
+      "filename": "ZeddyWorkshop-Owner.apk",
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/ZeddyWorkshop-Owner.apk",
+      "sha256": "a7327bf1492e0d3760d635a0489b8a13fb1b4d90e0aea9335704a1b9507f0d79",
+      "bytes": 2716254
+    }
+  ],
+  "archives": [
+    {
+      "filename": "MyZeddy-Standalone-0.2.6.zip",
+      "url": "https://myzeddy.neocities.org/releases/MyZeddy-Standalone-0.2.6.zip",
+      "sha256": "8ac0bd997f33381cac0217abbc869212f9b224cfaab54429ea5e13eb0c1941d9",
+      "bytes": 25983814
+    },
+    {
+      "filename": "MyZeddy-source-0.2.6.zip",
+      "url": "https://myzeddy.neocities.org/releases/MyZeddy-source-0.2.6.zip",
+      "sha256": "375c0ec58fe740c9a1232867ec60c3ea4cbeee8802b3a940cc6d4a49f889a2f3",
+      "bytes": 11326129
+    },
+    {
+      "filename": "zeddybase-release-public.der",
+      "url": "https://myzeddy.neocities.org/releases/zeddybase-release-public.der",
+      "sha256": "c8139a23f7c90f7a2790762ea7d08aab07d6e4b39916acece5c7bd48a9df0175",
+      "bytes": 1290
+    },
+    {
+      "filename": "MyZeddy-Optional-Patch-0.2.7.zip",
+      "url": "https://myzeddy.neocities.org/releases/MyZeddy-Optional-Patch-0.2.7.zip",
+      "sha256": "4c4fceaa0759e06541a63a33efc5be84d7f840f1b7d4ddd4a473c9e2de371656",
+      "bytes": 24232255
+    }
+  ]
+}

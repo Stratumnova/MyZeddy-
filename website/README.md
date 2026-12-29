@@ -1,11 +1,5 @@
-# MyZeddy public website source
+# MyZeddy website · 0.2.8
 
-This directory mirrors the published Neocities pages, scripts, open font assets, documentation, walkthrough images and sanitized owner Observatory scan as of December 28, 2026. The owner scan is an analysis-only historical export, not a native restore backup. No private model files or exam items are included.
+[First lessons](guide.html) · [Install](downloads.html) · [All controls](buttons.html) · [Observatory](observatory.html) · [Source](https://github.com/Stratumnova/MyZeddy-)
 
-- [Live website](https://myzeddy.neocities.org/)
-- [Complete offline website ZIP](https://myzeddy.neocities.org/offline.zip)
-- [Official Android and source downloads](https://myzeddy.neocities.org/downloads.html)
-
-The generated offline ZIP and large APK/source release archives remain on Neocities instead of being duplicated here. For those links use the hosted downloads page. Open index.html in a browser or serve this directory locally. All other hosted source files are mirrored byte-for-byte.
-
-Research: [zero-weight proof](zero-weight-verification.html) · [Zeddybase journal](zeddybase-updates.html).
+The offline archive expands into MyZeddy-Offline. The example scan is historical and cannot restore a learner. Signed Android files are hosted in GitHub Releases.

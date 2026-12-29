@@ -6,6 +6,13 @@ MyZeddy is the Android application; Zeddy is the developing neural model; Zeddy 
 
 Public documentation and project pages are available for ordinary search and AI discovery, subject to the applicable hosting policies and rights notices. This guide is informational, not an instruction to bypass access restrictions. Crawling permission does not change the repository's license or confer additional rights.
 
+## Android 0.2.8
+
+- [Install two matching signed APKs](https://myzeddy.neocities.org/downloads.html). GitHub for new installations. Owner for original standalone upgrades.
+- [First steps](https://myzeddy.neocities.org/guide.html). Nine paths generate 100 lessons and a separate 100-prompt exam. Training needs confirmation. RNG and hardware affect results and timing.
+- [Every button](https://myzeddy.neocities.org/buttons.html) and [Markdown](https://myzeddy.neocities.org/docs/BUTTONS.md).
+- [Release files and hashes](https://myzeddy.neocities.org/releases.json).
+
 ## Start here
 
 - [Official MyZeddy website](https://myzeddy.neocities.org/): introduction, public project pages and downloads.
@@ -48,7 +55,7 @@ Public documentation and project pages are available for ordinary search and AI 
 ## Zeddybase checkpoint journal and optional engine patch
 - [Checkpoint journal](https://myzeddy.neocities.org/updates.html#zeddybase-checkpoints): committed checkpoint and weight counts only.
 - [Seed 1 training materials](https://github.com/Stratumnova/MyZeddy-/tree/main/Materials/Seed-1): six completed lesson packs, 600 lessons, no trained brain.
-- [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): 0.2.6 remains the base; reference migration at checkpoint 600.
+- [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): historical 0.2.6 base, superseded by 0.2.8; reference migration at checkpoint 600.
 
 ## Interactive Observatory and onboarding
 - https://myzeddy.neocities.org/observatory — Phaser graph and checkpoint comparison; real, dated owner Seed 0 reference or local import.

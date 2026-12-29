@@ -1,11 +1,8 @@
-# Release identity and update policy
-Application IDs:
-- com.thepit.zeddybase.standalone.pet
-- com.thepit.zeddybase.standalone.school
+# Release identities · 0.2.8 (20)
 
-Both APKs use the dedicated Zeddybase release certificate, SHA-256:
-c8139a23f7c90f7a2790762ea7d08aab07d6e4b39916acece5c7bd48a9df0175
+| Edition | App ID prefix | SHA-256 signing certificate |
+|---|---|---|
+| Owner | com.thepit.zeddybase.standalone | c8139a23f7c90f7a2790762ea7d08aab07d6e4b39916acece5c7bd48a9df0175 |
+| GitHub | com.thepit.zeddybase.community | d3b431d5739490addb5de60a7804d52ebec47d48620d1c6aa34faefe4ff1eccf |
 
-For each upgrade, use the identical signing key and package IDs and increase versionCode. Sign both packages with the same key. Keep the private key and password offline or in an owner-controlled encrypted backup outside source and distribution archives. Loss of the key can prevent future updates. The public certificate is safe to distribute. Never publish the private key.
-
-Build commands: Gradle :pet:assembleRelease :school:assembleRelease with -PzeddyVersionCode=N and -PzeddyVersionName=X.Y.Z. On PIT use tools/sign_release.sh with a private output directory. Test each exact signed APK and verify fingerprints before distributing. The local device instrumentation builds are not distribution artifacts.
+Append .pet for MyZeddy and .school for Workshop. Check each with apksigner verify --print-certs. Both members of a pair must use the corresponding certificate. Signing keys stay outside GitHub. Back up before updating. An update must retain both ID and certificate and increase the version code.

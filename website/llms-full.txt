@@ -6,6 +6,13 @@ MyZeddy is the Android application; Zeddy is the developing neural model; Zeddy 
 
 Public documentation and project pages are available for ordinary search and AI discovery, subject to the applicable hosting policies and rights notices. This guide is informational, not an instruction to bypass access restrictions. Crawling permission does not change the repository's license or confer additional rights.
 
+## Android 0.2.8
+
+- [Install two matching signed APKs](https://myzeddy.neocities.org/downloads.html). GitHub for new installations. Owner for original standalone upgrades.
+- [First steps](https://myzeddy.neocities.org/guide.html). Nine paths generate 100 lessons and a separate 100-prompt exam. Training needs confirmation. RNG and hardware affect results and timing.
+- [Every button](https://myzeddy.neocities.org/buttons.html) and [Markdown](https://myzeddy.neocities.org/docs/BUTTONS.md).
+- [Release files and hashes](https://myzeddy.neocities.org/releases.json).
+
 ## Start here
 
 - [Official MyZeddy website](https://myzeddy.neocities.org/): introduction, public project pages and downloads.
@@ -48,7 +55,7 @@ Public documentation and project pages are available for ordinary search and AI 
 ## Zeddybase checkpoint journal and optional engine patch
 - [Checkpoint journal](https://myzeddy.neocities.org/updates.html#zeddybase-checkpoints): committed checkpoint and weight counts only.
 - [Seed 1 training materials](https://github.com/Stratumnova/MyZeddy-/tree/main/Materials/Seed-1): six completed lesson packs, 600 lessons, no trained brain.
-- [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): 0.2.6 remains the base; reference migration at checkpoint 600.
+- [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): historical 0.2.6 base, superseded by 0.2.8; reference migration at checkpoint 600.
 
 ## Interactive Observatory and onboarding
 - https://myzeddy.neocities.org/observatory — Phaser graph and checkpoint comparison; real, dated owner Seed 0 reference or local import.
@@ -86,162 +93,173 @@ To join the project, use Development or Training. Do not send passwords, API key
 
 [AI and research hub](https://myzeddy.neocities.org/ai). The public checkpoint 875 data is dated, not live; no private exam answers or restore state are included.
 
-# Public documentation (original Markdown, source URL precedes each section)
----
-Source: https://myzeddy.neocities.org/docs/README.md
+## Training time and latest committed inventory
 
-# 🥚 MyZeddy
+How long does it take to train Zeddy?
 
-**An inspectable, sparse byte-level learning system on your phone.**
+There is no fixed completion time. Seed 0 starts with zero learned weights, so even a single correct answer or reliable STOP must be learned. Early short lessons can run quickly; later sets of the same size may take longer because more pathways must be evaluated and updated, prompts may have more bytes, and Sleep may replay older lessons, test candidate changes and check retention. Device speed, settings and the amount and difficulty of training also matter.
 
-**Seed 0 edition: 0 learned weights, no pretrained weights, no tokenizer, no preloaded knowledge.** The engine and optional lesson materials are supplied, but nothing is learned until you train it.
+In conventional machine learning, an epoch is one complete pass through a training dataset. MyZeddy uses incremental lesson training plus selective replay and guarded consolidation during Sleep. Replay serves a similar purpose to repeated training passes, but a Sleep cycle is not necessarily a full epoch: it may revisit only a subset, conduct multiple trials, or reject changes. An increase in work can be necessary to maintain earlier learning while adding new skills; longer runtime alone does not prove learning, and not every set must take longer.
 
-**Zeddybase — coming soon.** A future trained foundation for STOP, space and characters; not bundled, not available in this release. Seed 0 does not require STOP or space mastery. MyZeddy is the Android application; Zeddy is the neural model. Zeddy Workshop is its companion curriculum editor. Start at zero learned weights rather than download a pretrained chatbot.
+Measure progress at committed checkpoints using held-out exams, correct byte prefixes, autonomous answers and learned STOP. Choose a small milestone, train, inspect and repeat; do not assume a particular weight count or number of hours guarantees fluent conversation.
 
-[Website and Observatory](https://myzeddy.neocities.org/) · [Download Seed 0](https://myzeddy.neocities.org/downloads.html) · [Zeddy101 — beginner walkthrough](Zeddy101.md) · [Beginner guide](START-HERE.md) · [Model card](MODEL_CARD.md) · [Architecture](ARCHITECTURE.md) · [Research history](RESEARCH-HISTORY.md) · [AI assistance](CONNECT-AN-AI.md)
+[FAQ](https://myzeddy.neocities.org/faq#training-time). Checkpoint 900: 1,526 weights, 220 hidden channels, aggregate inventory only. The full reference map remains checkpoint 875. [Latest aggregate](https://myzeddy.neocities.org/data/seed-0/checkpoint-0900/summary.json).
 
-## Get started
-Install both matching ARM64 Android 10+ APKs from the signed release archive. Open MyZeddy, review appearance, seed and settings, prepare lessons with Workshop, then authorize release and start yourself. Install updates over existing apps with the same certificate. Export a private backup before updating; Observatory scans are for analysis, not restoration. No terminal, root, cloud model or PIT account is needed for the standalone apps. Optional device-local hardware guards are off by default; see [Hardware guards](HARDWARE-GUARDS.md).
+## Reproducible zero-weight evidence and Zeddybase research journal
 
-## Repository map
-| Path | Contents |
+- [zero-weight-verification](https://myzeddy.neocities.org/zero-weight-verification)
+- [zeddybase-updates](https://myzeddy.neocities.org/zeddybase-updates)
+- [docs/verify_zero_weights.py.txt](https://myzeddy.neocities.org/docs/verify_zero_weights.py.txt)
+- [docs/ZERO-WEIGHT-VERIFICATION.md](https://myzeddy.neocities.org/docs/ZERO-WEIGHT-VERIFICATION.md)
+- [docs/ZEDDYBASE-UPDATES.md](https://myzeddy.neocities.org/docs/ZEDDYBASE-UPDATES.md)
+- [data/research/zero-weight-proof.json](https://myzeddy.neocities.org/data/research/zero-weight-proof.json)
+- [data/research/zeddybase-journal.json](https://myzeddy.neocities.org/data/research/zeddybase-journal.json)
+
+The disposable a-to-a core test passes: zero learned arrays → one direct edge → three edges, including input and output through a newly allocated hidden channel. Owner seed 0 journal ends at Sleep 900 with 1,526 learned weights, 220 channels. Rejected trial results are separate from committed learning.
+
+# Your first set with MyZeddy 0.2.8
+
+1. On a 64-bit ARM phone with Android 10 or newer, install MyZeddy and then Zeddy Workshop from the same edition. Open MyZeddy first. Existing standalone users should back up and update with Owner. A GitHub install has separate private storage.
+2. Tap Hatch Zeddy on a fresh install. Tap Choose a learning path and pick First steps. Leave the lesson seed empty for a random choice. Different lessons may lead to different pathways, timing and results.
+3. Tap Preview lessons. Check the sample, then Seal and queue. The app prepares 100 lessons and 100 unseen exam prompts. You can inspect the queue in Workshop.
+4. In MyZeddy tap Release next reviewed set. Authorize if asked, then Release. Training waits until you tap Start training or Resume training and confirm.
+5. Follow four checkpoints of 25 lessons and Sleep. Check Brain and Review exam results afterwards. Early scores can be zero. Look for a character followed by a stop, then see whether it matches the request.
+
+Open ? for the button guide. Support is available at https://myzeddy.neocities.org/faq.html
+
+# Control reference · 0.2.8
+
+Controls appear when available. Use ? for Help and ↻ to refresh.
+
+## MyZeddy
+
+### Home • Your next step
+
+| Control | What happens |
 |---|---|
-| pet/ | MyZeddy Android UI, private learning service, Python bridge, X-rays, backup and assistant port |
-| school/ | Zeddy Workshop UI, same-signature IPC |
-| source-engine/ | Sparse recurrent engine, Adam, growth, reward, consolidation, Sleep, checkpoint, exam and recovery code |
-| source-apps/ | Historical companion/bridge source used by the packaged engine |
-| vendor/numpy224/ | NumPy 2.2.4 Android ARM64 wheel and arithmetic equivalence fixtures |
-| docs/ | Guides, architecture, model and research documentation, dependency notices |
-| tests/ | Isolated non-training app fixtures |
-| tools/ | Build, runtime verification, release packaging, optional assistant client |
+| Hatch Zeddy / Hatch | Review the starting conditions and create a fresh learner at zero learned weights. This does not teach a lesson. |
+| Choose a learning path | Generate lessons and an independent exam in either app. Appears after hatching when the plan and draft are empty. Finish or export existing work first. |
+| Subject / Optional lesson seed | First steps begins with copies like a → a. Letters and numbers adds cues. Symbols copies punctuation. Unicode uses two and three byte characters. Emoji uses four byte characters. Heavy front load rotates four symbols totaling ten bytes. Shared pathways alternates a target at the end and one byte back. Short words copies two or three letters. Mixed practice combines the eight paths. Blank selects a random lesson seed. The same seed needs the same history and version to repeat a set. |
+| Preview lessons / Review lessons | See the proposed material before saving. Changing the seed changes the sample. A lesson seed is separate from the model starting at zero weights. |
+| Seal and queue | Prepare 100 lessons in four packets of 25, seal 100 separate exam prompts and attach the exam. Training remains stopped. |
+| Review next set in Workshop / Open Workshop | Inspect the plan in the matching edition. A queued set is still editable. |
+| Release next reviewed set / Authorize / Release | Grant time-limited local permission if requested, then commit the reviewed set. Check the count and exam first. Release alone does not run it. |
+| Review current set | Inspect the released material. Check the active range before starting. |
+| Start training / Resume training / Confirm | Start the released lessons or continue saved progress. Confirm only after reading the scope. A set normally ends with Sleep, when Zeddy can revisit earlier lessons. |
+| Stop + save / Stop now | Stop + save requests a safe stop. Stop now can replay uncommitted lessons on resume. Wait for the saved checkpoint before closing or changing a plan. Leaving the screen alone does not stop background work. |
+| Review waiting Sleep | Inspect the pause before consolidation and decide whether to continue. Changes from a Sleep trial may be rejected. |
+| Hold next queued run / Keep queue on hold | Prevent automatic advance after the current set. Use Stop to interrupt current training. |
+| Status / ↻ / Try again | Read stage and timing, refresh saved progress or retry a connection. Estimates use recent 25-lesson intervals and past Sleep times. Until there is a local Sleep sample the final interval is estimated at 5.8 ordinary intervals from a reference run. The range is approximate. Speed changes with device, material, history and replay. |
 
-## Release status
-Version 0.2.6 is the Seed 0 edition. The 17 bit-exact arithmetic fixtures establish numeric parity for those operations only, not equivalent learning trajectories. The published Seed 0 template contains zero learned weights; private user runs are never embedded in the APK or source distribution. Historical research seeds are not shipped as pretrained brains. The included exam bank is isolated from training by protocol, not encrypted against a person extracting the APK. Use independently authored unseen tests for external evaluation.
+### Chat and Brain
 
-## Build and verify
-See [BUILD.md](BUILD.md). Release signing keys and private model backups are never part of the repository. Official release keys are needed to update official installations in place; forks use their own key and application IDs.
+| Control | What happens |
+|---|---|
+| Chat / Ask | Send your prompt to the current learner. Early answers may be empty, repeated or incomplete. Asking is separate from adding a lesson. |
+| Brain / View pathways | Inspect learned connections. Next 100 shows the next page of connections. Direct links connect bytes, hidden channels combine signals and recurrent links carry information between steps. A connection alone cannot prove a correct answer. |
+| Next page / Back | Move through a long list or return to the prior view. Android Back also returns to the preceding screen. |
+| Export X-ray | Choose Brain inventory for counts, Pathways for edges, Characters for byte coverage, Training answers for responses, Sleep events for replay, Checkpoint history for changes or Exam aggregates for held-out scores. |
+| Export Observatory scan ZIP / Metrics only / Include lesson text | Create a portable scan. Use metrics for sharing. Including lesson text can expose private material. Review before sharing. |
+| Open Observatory / Open Zeddy Observatory | Open the browser viewer. Choose your exported scan to replace the example. Opening the page does not upload your learner. |
+| Save run report / Save pre/during/post report | Choose Before run, During run for the latest committed save, or After run for the final report. Save a copy using Android’s file picker. |
+| Review exam results | Inspect held-out performance. Compare first byte, whole answer and stopping separately. A correct first byte can still lead to a wrong answer. |
 
-## Rights and third-party notices
-The original project code and documentation in this release are source-visible and unlicensed. See LICENSE for the rights notice. Third-party components remain under their own licenses. Earlier distributions are not relicensed retroactively.
+### Settings and recovery
 
-## Share the project
+| Control | What happens |
+|---|---|
+| Settings / Save settings / Review owner authorization | Inspect preferences and last changes, save edits or check current authorization. Authorization is local to the device. |
+| Choose shared folder / Shared MyZeddy folder / Choose another location | Grant access to a folder for exports, use that folder or pick another destination. Private model data stays in the app unless exported. |
+| Create private backup / Restore reviewed backup | Save a recovery copy or inspect an archive before restoring. Protect this file like your lesson history. |
+| Archive current and restore / Confirm recovery | Preserve the present state and replace active data with the reviewed recovery copy. Verify the selected version first. |
+| Review rollback / Save number / Return to / Archive and roll back | Select an earlier save, check which later work will leave the active history, archive it and return to that checkpoint. |
+| Check interrupted rollback / Cancel an interrupted launch request | Inspect an unfinished rollback or clear a pending launch. Neither is the ordinary stop button. |
+| Review sealed exam recovery / Recover missing exam evidence | Check missing evaluation records and confirm the proposed recovery for the saved run. |
+| Wipe MyZeddy / Wipe private data | Reset private app data after a warning. Make a backup first. Separately exported files may still exist. |
+| Hardware guards / Save | Set optional limits for thermal state, battery level and temperature, available RAM, storage and eligible CPU cores. Cooldown controls when work can resume. Check enabled switches before saving. |
+| Developer Options / View current engine settings | Reveal advanced controls and inspect active values. Defaults are sufficient for guided practice. |
+| Set stop checkpoint / Clear stop request | Plan a stop at a saved boundary or remove that request. Clearing does not start a run. |
+| Pre-Sleep pause on or off | Toggle whether training waits for review before Sleep. Read the proposed change before confirming. |
+| Adjust stop_share / space_share | Change the allowed share for stop or space. These are separate targets. A space is a byte and stop ends an answer. |
+| Adjust reward_step_pct / steep_hit_points / steep_hit_cap_per_set | Change the reward step percentage, the point setting for steep hits or their per-set limit. Record prior values before comparing experiments. |
+| Allow +50, +200 or +500 growth / Review use-rule pruning | Review a requested growth allowance or the rule for removing little-used weights. Inspect the proposed limits before confirming. |
+| Watch pathway add / remove | Add or remove a connection key from monitoring. Removing a watch leaves the weight intact. |
+| Intervention and rollback explained | Read the consequences of manual changes and returning to a checkpoint before intervening. |
+| Check embedded runtime / Check foreground service / Service diagnostic result / Refresh diagnostics | Check packaged components or test Android background service availability without training. Refresh to see new results. |
+| Connect local assistant (15 min) / Connect | Enable a temporary local connection only for an assistant you trust. This is optional. |
+| Connection status / Copy credentials / Disconnect assistant | Inspect availability, copy sensitive access details for the trusted client or end access. Never post credentials. |
+| Review assistant suggestion / Discard assistant suggestion | Read a proposed change before acting or remove it without applying it. |
+| Check for updates / Third-party notices | Visit the release information or read bundled licenses. Updates require Android installation. |
 
-![Guildcraft website QR code](https://myzeddy.neocities.org/assets/guildcraft-qr.png)
+## Workshop
 
-Scan to open the Guildcraft website, downloads and documentation.
+### School and Lessons
 
-## Choose the education
-Hatch separately from release and training. The starter 100 are optional; create or import any valid set and author a separate sealed exam. See [Zeddy101](Zeddy101.md) and [Sealed exam guide](SEALED-EXAMS.md).
+| Control | What happens |
+|---|---|
+| School / Open MyZeddy to hatch / Open MyZeddy / Return to Zeddy | Go to the planning overview or the matching learner for hatching, releasing and running. Workshop edits the plan. |
+| Choose a learning path / Preview lessons / Seal and queue | Use the same nine paths described under MyZeddy. This handles the exam too. Return to MyZeddy to release the set. |
+| Lessons / Add lesson / Copy one character exactly | Enter a question and expected answer or use a single character as both. Check spaces and punctuation before adding. |
+| Load optional starter character set / Load | Bring starter material into the editor. Review the draft before accepting any replacement. |
+| Generate checked questions / Check preview | Generate lessons with the manual builder and inspect its proposed rows. Use the guided path for an automatically attached exam. |
+| Import Markdown lesson pack / Export draft as Markdown / Export lesson pack | Read a compatible lesson file, save editable text or export the pack. Exports leave the draft in place. |
+| Review / Packet 1–4 / View questions | Inspect each group of 25. Check that each expected answer matches the question, including capitalization. |
+| Add from Review / Edit / Save / Delete | Append a row, change the selected row, keep the edit or remove it. Review again before queuing. |
+| Validate draft / Add complete set to queue | Check the draft against app rules, then add the finished 100 lessons to upcoming runs. |
 
+### Sealed exams
 
----
-Source: https://myzeddy.neocities.org/docs/START-HERE.md
+| Control | What happens |
+|---|---|
+| Sealed exams / Sealed exam library | Open exam tools or browse saved exam names. Keep test prompts out of lessons and replay. |
+| Add one exam question / Make or edit exam in bulk | Enter an individual test item or review several together in a private draft. |
+| Generate exam · RNG + rules / Import exam JSON | Create randomized test items or load a compatible exam file. Random generation can produce different results each time. |
+| Review private draft / seal / Seal | Review the test before locking it. Sealing separates it from ordinary lesson editing. Assign it to the intended set. |
+| Assign exam in Workshop queue / Choose sealed exam | Pick the exam by label for that run. Confirm the assignment on the queue card. |
 
-# MyZeddy + Zeddy Workshop | 0.2.6 Seed 0 edition
+### Queue and Settings
 
-Install MyZeddy.apk first, then ZeddyWorkshop.apk. Android 10+ ARM64 is required for MyZeddy. Tested on Android 14 ARM64. No PIT, root, Python installation, account, or internet connection is required to use the local apps.
+| Control | What happens |
+|---|---|
+| Queue / Review the set / Export set | Inspect upcoming runs in order, open their lesson details or save a separate copy. |
+| Move earlier / Move later | Move a planned set one position. Recheck the order and exam assignment afterwards. |
+| Remove / return to draft / Return to draft / Archive | Take a planned set out of the queue for editing or archive the plan. Check for an existing draft before replacing it. |
+| Recheck entire queue | Validate planned sets together after edits or changes in order. This does not start training. |
+| Choose advance mode / Review first / Sequential after checks | Require a decision between sets or permit checked runs to follow one another. Each 100 retains its own Sleep. |
+| Review automatic sequence / Arm reviewed sequence / Arm sequence | Read the exact sets covered before enabling automatic continuation. Use Hold to prevent the next launch. |
+| Release next reviewed set | Open MyZeddy to complete release under the learner’s local controls. |
+| Back up or restore in MyZeddy / Manage connection in MyZeddy / Wipe MyZeddy (open app) | Switch to the learner for sensitive controls. Opening it does not itself restore, connect or erase. |
 
-MyZeddy is the application; Zeddy is the model or brain. MyZeddy owns the private engine, checkpoints, controls, X-rays and diagnostic service. Workshop prepares and reviews lesson packets through MyZeddy's same-signature interface. Install both from this package; do not mix debug and release builds.
+### Both apps • Help and appearance
 
-## Save the brain before updating
-In MyZeddy's backup controls, create an archive and save it to a location you control. Keep that ZIP separately. To restore, select the backup, inspect its preview, then confirm. This preserves supported workspace data; Android permissions and temporary assistant authorization are not transferable. Re-select your report folder when necessary.
+| Control | What happens |
+|---|---|
+| ? / Zeddy101 help / Read Zeddy101 / Zeddy101 exam help | Open in-app help. The exam section explains independent testing. Close with ×. |
+| Button guide / Technical guide on GitHub | Open this reference at the matching app or read the Markdown version on GitHub. |
+| Install or update / Questions and email support / Open Zeddy101 website | Open downloads, choose an email topic in FAQ or read the beginner guide in your browser. |
+| Emoji kitchen / Browse first emoji / Browse second emoji / Select | Choose symbols for appearance or a pair. Avatar and menu choices do not train the model. |
+| Copy pair as text / Save PNG | Copy the two characters or save the rendered image. Text and pictures are different formats. |
+| OK / Understood / Close / Cancel / Confirm | Dismiss a message, abandon the proposed action or accept the specific action described in the dialog. Read destructive warnings before confirming. |
 
-An update with the same app IDs and signing key and a greater versionCode installs over the old app. Never uninstall to update. An incompatible runtime payload is refused rather than resetting the brain. Keep an independent backup before every upgrade.
+# Build Android 0.2.8
 
-## First use
-Open MyZeddy. Optional: personalize your Zeddy first. Tap Zeddy101 on Home or the help icon at the top of either app for every step from install to Chat. No outside assistant is needed. If you choose, you can also export a run report for outside assistance.
-Tap Hatch Zeddy on Home and confirm; no curriculum is selected or training started. In Workshop choose optional starter lessons, make your own or import. Review a complete 100-lesson set and assign an independent sealed exam. See Zeddy101 and SEALED-EXAMS.md. Queue the set. Review and explicitly release it in MyZeddy, authorizing local controls when requested. Press Start training separately when ready; every 25 lessons saves, and every 100 ends at a Sleep/exam boundary. Further sets remain held. Chat is available after a committed checkpoint. Home changes to current-use controls after birth.
+Use Linux, JDK 21, Gradle 9.9.2, Android SDK 36 with build tools 36.0.0, Python 3.13 and an ARM64 Android target at API 29 or later. Set ANDROID_HOME. Run these from the repository root.
 
-## Personalize before birth
-In MyZeddy Settings > Personalize Zeddy, choose emojis for the unborn, hatched, learning and sleeping representations and for both apps’ menu icons. Search the full emoji catalog, or select two emoji to create appearance artwork. Changes are cosmetic and cannot affect training. Pick before hatching; appearance controls are only offered before birth.
+1. Run bash tools/build-public.sh to verify the pinned NumPy 2.2.4 wheel and assemble both unsigned GitHub Edition packages. The script retrieves the dependency from the archived 0.2.6 source bundle if absent and validates both hashes. The Android workflow uses the same command.
+2. For the standalone package IDs, use the same wheel and run gradle :pet:assembleRelease :school:assembleRelease without -PpublicPair. Unsigned packages appear under each module in build/outputs/apk/release.
+3. For private builds use your own signing key for both matching packages. Self-signed builds cannot update official installs. Keep private keys outside the project. See SIGNING.md for official certificates.
+4. For planner checks install NumPy in the host Python environment and run python3 -B tests/check_guided.py. The tests generate plans, reject stale approvals and compare all training and test prompts without starting a trainer.
 
-## Wipe MyZeddy
-Settings > Developer Options > Wipe MyZeddy. Stop the engine, cancel pending launches and hold the sequence first. Save and verify an external backup if you want to preserve the brain. Review the warning and type WIPE MYZEDDY exactly. Android clears MyZeddy’s private state, including all internal backup and archive files, drafts, queue, settings, personalization and grants. Workshop uses that state and returns to the fresh brain. MyZeddy closes; reopen it to initialize a new unborn Seed 0. Shared folders and exported files are left alone; the user manages them. This is not a rollback. It cannot be undone without an external backup.
+The embedded runtime.zip is supplied with its digest. The Android modules and embedded runtime are the release inputs. Historical source mirrors document earlier development. Do not substitute an earlier runtime in a saved learner.
 
-## Release and learning
-Zeddy starts at zero learned weights with no pretrained knowledge or tokenizer. Zeddybase is coming soon and is not included. STOP and space mastery are not required for a personal Seed 0 Zeddy. Manual Seed 0 controls are available with your local confirmation. Automatic progression remains held; no Seed 0 training has been conducted during development verification. Numerical fixtures do not establish identical learning trajectories.
+# Release identities · 0.2.8 (20)
 
-## Optional hardware guards
-In MyZeddy Settings > Hardware guards, inspect Android readings and optionally enable limits. All custom limits and cooldown resume start off. Android retains its native protections. Settings stay on this device, not in a brain backup. See HARDWARE-GUARDS.md.
+| Edition | App ID prefix | SHA-256 signing certificate |
+|---|---|---|
+| Owner | com.thepit.zeddybase.standalone | c8139a23f7c90f7a2790762ea7d08aab07d6e4b39916acece5c7bd48a9df0175 |
+| GitHub | com.thepit.zeddybase.community | d3b431d5739490addb5de60a7804d52ebec47d48620d1c6aa34faefe4ff1eccf |
 
-
----
-Source: https://myzeddy.neocities.org/docs/Zeddy101.md
-
-# Zeddy101 — Birth and lifelong learning
-
-You do not need GPT, Claude, coding, PIT, root access, an account or a subscription. MyZeddy is the app; Zeddy is your developing model. Workshop makes lessons and exams. You choose the education.
-
-## 1. Scan, download and install
-Scan the Guildcraft QR code, open Downloads at https://myzeddy.neocities.org/downloads.html, and download the Seed 0 Android ZIP. Extract it with your file manager. Install MyZeddy.apk first and ZeddyWorkshop.apk second. Android may ask you to allow installations from that file manager. Open MyZeddy. Both apps must be the matching release. Android 10+ on ARM64 is required.
-
-## 2. Meet your empty Zeddy
-The egg, zero pathways and zero lessons mean Zeddy has not learned anything. No pretrained weights, knowledge or tokenizer are included. The engine and optional lesson files are tools, not knowledge. Zeddybase, a future foundation trained on STOP, space and characters, is coming soon. STOP and space mastery are not prerequisites for personal Seed 0. The provided starter 100 are optional, not a mandatory course.
-
-## 3. Personalize and hatch
-Before birth, in Settings choose Personalize Zeddy to pick appearance and menu emoji. Emoji kitchen makes decorative pair artwork, not a learned word. Optionally choose a shared folder for exported files. The brain stays in MyZeddy's private storage. Tap Hatch Zeddy and confirm. Hatching does not choose lessons, release a set, create a learned checkpoint or start training. The Home heading changes to Zeddy, the card shows Brain status and the Help button is available anytime. Drafts and queued lessons stay unchanged.
-
-## 4. Choose what to teach
-In Workshop, use Lessons to write questions and expected answers, generate checked questions, or import a compatible Markdown lesson pack. The optional starter character set is one choice; replace or skip it. Review the four packets of 25 and validate. A complete set still requires 100 lessons because checkpoints are every 25 and a Sleep/exam boundary is at 100. Add it to Queue. Up to four sets may be planned; move, remove or return to draft as needed. If nothing is queued, the Home screen offers Create or import lessons.
-
-## 5. Build a sealed exam
-Lessons teach Zeddy; exams test what it can do with unseen questions, without updating weights. In either app open Sealed exams. Add questions individually (subject, prompt, answer), bulk author using tab-separated lines, import JSON, or choose RNG + rules. RNG allows a reproducible seed, number of questions (1–250), addition/subtraction/mixed integer ranges, or exact-copy questions from your own candidate strings. Review the actual generated items; randomness is not proof of a good exam. Check that prompts are relevant, unambiguous, distinct, and not taught. Use different examples of the same skill, not copied lesson prompts. The app rejects exact overlap with lesson history, drafts, queue, accepted answers and existing sealed exams. Answer strings may overlap. Duplicate prompts are refused; conceptual leakage still needs your judgment.
-Save the private draft, review it, then seal it. A sealed exam cannot be edited or included in lessons; its exact content digest is catalogued. You may draft while learning but can seal only before first release or at an idle, verified 100-lesson boundary. Sealing does not train. Assign the sealed exam to your queued set using Choose sealed exam. The optional starter set has its own suggested exam. At each Sleep boundary, exams evaluate the committed brain, with previous scheduled exams retained for retention checks. Reports show aggregate results; sealed items are not sent to assistants or Observatory. Exams are protocol-isolated, not encrypted against the device owner.
-
-## 6. Release and train when ready
-Home offers Review next set and Release next reviewed set when appropriate. Review the exact lessons and assigned exam, authorize local controls when prompted (eight hours), and confirm release. Nothing trains yet. Press Start training separately. While it runs, Home shows learning status and Stop + save stops at the next committed 25-lesson boundary. If waiting for Sleep approval, review and approve, then Start separately. On completion, view results and review the next set; further sets remain held unless explicitly authorized. Resume training shows only when a released set is incomplete. You can review the current released set anytime. A failed exam requires explicit acceptance before manual continuation; 65% per subject is the current pass line. Automatic progression is not required.
-
-## 7. Chat with Zeddy
-After a committed checkpoint exists, open Chat. Type a question and tap Ask. The answer comes from your latest committed Zeddy, not GPT, Claude or a fixed lookup. It may be wrong, empty, or unfinished. A cutoff means the observation limit was reached. Learned STOP is not necessary to try Chat. An untrained model cannot be expected to converse like a pretrained chatbot. No specific first-set success is guaranteed.
-
-## 8. Look at the brain
-Brain shows learned pathways, not proof of knowledge. Export Observatory brain scan from Home or Brain. Choose a ZIP location; metrics only is the default unless you opt into lesson text. Open https://myzeddy.neocities.org/observatory.html and select the scan locally. Explore byte exposure, pathways, characters, answers, Sleep and exam evidence. Sealed exam text is excluded. Missing data may simply mean there is no committed checkpoint yet.
-
-## 9. Settings, backups and safety
-Settings shows current configuration and actual recent changes. A fresh Zeddy may have none. STOP and space shares are engine settings, not required skills. Advanced controls are optional and owner-gated. Create a private backup before updating and save it outside the app. Install matching updates over your apps, never uninstall just to update. Wipe MyZeddy resets private state after a typed warning; shared exports are not deleted. A scan is not a backup. For an old backup use its matching release; a supported in-place update preserves state.
-
-Optional hardware guards in Settings show live battery, thermal, memory and storage readings, the latest guard event, and user-selectable limits. All custom guards and cooldown resume are off by default; Android handles device resources. Enable controls in MyZeddy only while stopped. See HARDWARE-GUARDS.md.
-
-## 10. Where to get help
-Tap Zeddy101 in either app whenever you need it. Read https://myzeddy.neocities.org/zeddy101.html or https://github.com/Stratumnova/MyZeddy-/blob/main/docs/Zeddy101.md. Save a run report when you choose. An outside assistant is optional, not part of learning. You can follow the entire workflow yourself, including choosing lessons and independent exams.
-
-
----
-Source: https://myzeddy.neocities.org/docs/MODEL_CARD.md
-
----
-license: other
-license_name: unlicensed
-license_link: LICENSE
-language:
-- en
-tags:
-- byte-level
-- sparse-recurrent
-- on-device
-- research
-- android
----
-# Zeddy — model card
-**Status:** Seed 0 edition, untrained. No pretrained weights or tokenizer. UTF-8 input bytes 0–255, 257 possible output actions including STOP 256. STOP is never an input byte. The committed seed-zero checkpoint starts at width zero, with no learned pathways. Model weights grow under explicit policy; count is a measured result, not a promised capacity.
-
-**Architecture:** sparse direct, input, recurrent and output pathways; tanh hidden state; weighted cross-entropy on answer bytes/STOP; Adam updates, governed growth, reward and Sleep retention. See architecture and actual source. Output is generated from the model, not a lookup table or external language model. Current observation budget is 64 bytes; cut-off is not learned STOP.
-
-**Training:** owner-reviewed 100-row sets, four 25-lesson checkpoint packets; user controls release/start. Training examples contain question and target bytes. Curriculum validation refuses sealed-exam overlap. The bundled references are not automatically training data. Native emoji artwork is cosmetics only.
-
-**Evaluation:** measure autonomous exact answer plus STOP, first-byte correctness, teacher-forced byte matches, STOP margin, exposure, connectivity, per-save weight survival, and independently administered exams. A connected byte is not proof of learned character or word mastery. Synthetic fixtures are not performance results. See research history for preceding experiments and their limitations.
-
-**Zeddybase:** coming soon, no trained foundation is included. STOP and space mastery are goals of the future Zeddybase; neither is a prerequisite for personal Seed 0 learning or Chat.
-
-**Intended use:** educational experimentation and transparent small-model research. Do not assume fluent dialogue, factuality or generalization. Not validated for consequential decisions. No claimed benchmark accuracy for Seed 0.
-
-**Privacy:** brain and checkpoints are app-private; external exports are explicitly saved by the owner. Detailed scans may include lesson text only on explicit selection. Browser Observatory reads local files and does not upload them. Private restore backup is different from the analysis scan.
-
-**Reproducibility:** pinned NumPy 2.2.4, hashes on payload/checkpoints/release, exact arithmetic fixtures. CPU/platform/release differences can affect a learning trajectory. Record seed, settings, curriculum and checkpoint hashes before comparing.
-
-
----
-Source: https://myzeddy.neocities.org/docs/ARCHITECTURE.md
+Append .pet for MyZeddy and .school for Workshop. Check each with apksigner verify --print-certs. Both members of a pair must use the corresponding certificate. Signing keys stay outside GitHub. Back up before updating. An update must retain both ID and certificate and increase the version code.
 
 # System architecture
 ## Components and data flow
@@ -263,149 +281,99 @@ myzeddy-observatory-v1, details_version 2: scan.json in a bounded ZIP. Committed
 ## Emoji data
 Catalog contains fully qualified Unicode emoji sequences. A pair such as 🚀🍕 is two sequences of UTF-8 bytes, not a new encoded character. The optional local artwork is drawn by the device font and does not alter bytes or train the model. Android font support depends on OS. Reference catalogs are for manual selection and lesson creation. No proprietary Google Emoji Kitchen stickers are redistributed.
 
+# Zero-weight AI training verification
 
----
-Source: https://myzeddy.neocities.org/docs/BUILD.md
+Install Python and NumPy, obtain the source at the pinned GitHub revision, then run python3 docs/verify_zero_weights.py source-engine from the repository root. The test verifies the three source hashes, uses a disposable temporary directory, checks an empty forward pass and gradients, grows a direct a-to-a edge and a two-edge hidden path, verifies rejected zero-learning-rate growth leaves no arrays, checks the ceiling, and verifies exact checkpoint restoration. No live model is touched.
 
-# Build from source
-Android ARM64 (min API 29, compile SDK 36), JDK compatible with AGP, Gradle 9.9.2, Chaquopy 17.2 and Python 3.13. Install SDK/platform and build tools 36.0.0. Set sdk.dir in local.properties or ANDROID_HOME. The native wheel included under vendor/numpy224 was built for Python 3.13 Android API 29 ARM64, not desktop Python. Configure Python executable in pet/build.gradle if different.
+[Source at pinned revision](https://github.com/Stratumnova/MyZeddy-/blob/0bb5725236ef56b669cf42e81ece1d01c09f283c/source-engine/src/core/raw_sparse_engine.py) · [Test](verify_zero_weights.py.txt) · [Recorded JSON](https://myzeddy.neocities.org/data/research/zero-weight-proof.json)
 
-The repository includes the exact runtime.zip verified in the APK. To regenerate it from its two source mirrors, run python3 tools/build_payload.py, which applies documented portable bridge adaptations and writes a digest. Do not replace the engine payload into an existing private brain without a verified migration. Verify source and wheel checksums before building.
+## a → a experiment
 
-Run gradle :pet:assembleRelease :school:assembleRelease :pet:lintRelease :school:lintRelease. Supply your own signing configuration using Android apksigner and zipalign; official release cert is public but its private key is not included. For local verification, test Python bridge with NumPy 2.2.4 on a disposable workspace and use the supplied test scripts. tools/verify_apk_runtime.sh and tools/device_smoke.py are PIT-specific release evidence helpers, not prerequisites for using the Android apps. Their paths must be adapted for another development host. Android Instrumentation tests are never bundled in end-user releases.
+| Stage | Learned weights | Hidden width | Adam arrays | Loss |
+| --- | --- | --- | --- | --- |
+| Cold | 0 | 0 | 0 | 5.545177444480 |
+| First accepted grow | 1 | 0 | 2 | 5.543689144687 |
+| Second accepted grow | 3 | 1 | 6 | 5.542201603071 |
 
-No training is part of packaging or fixture verification. Do not claim a learning benchmark from the arithmetic tests.
+d:97:97 = 0.001494140625; i:97:0 = 0.03865400235422998; o:0:97 = 0.03865400235422998. The two-stage trial-and-commit test did not demonstrate autonomous STOP or generalization. It demonstrates learned allocation and a lower teacher-forced loss for a single raw byte target.
 
-Version 0.2.5 uses atomic non-replacing rename for governance, joint checkpoint, pre-Sleep and approval publication. Android ARM64 uses the Linux renameat2 operation without hard links. Failure refuses publication; the commit marker remains the only resume authority. The exact four-file migration is hash-bound and archives the previous workspace.
+Cold archive: meta only. Grown: three learned arrays, six Adam arrays, meta. Rejection, ceiling and exact restore passed.
 
-Version 0.2.6 changes presentation and Android worker status only. The runtime payload and research engine remain unchanged.
+## Owner checkpoints
 
+| Checkpoint | Weights | Hidden width | Adam arrays | SHA-256 |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 | dd3827a45a83aee2dc381d21b2f59cc632f9a70b8d62d97866f0c7820b8b88ab |
+| 100 | 160 | 10 | 320 | d2ddd598ca08cb6fadee888d4e97e6f4f68046293afced90aefb6472d7fc4f03 |
+| 900 | 1526 | 220 | 3052 | 7aa4cb11bd3cfa9cadb47b518cb8ad70b9a3eee115044d462019dc90cc0920fd |
 
----
-Source: https://myzeddy.neocities.org/docs/DOWNLOADS.md
+The public engine starts with an empty learned-edge dictionary, not a dense zero-filled tensor. The byte alphabet, mathematical rules, width counter and growth budget exist before learning; this is not zero software, zero memory or proof of intelligence. The base engine uses 256 byte values; the Android CompletionBranch adds a learned STOP action (256), giving 257 actions. Core growth adds edges; pruning is performed by surrounding governance. No independent replication is claimed.
 
-# Version 0.2.6
-The official website hosts versioned signed APKs and the complete source bundle (including binary build dependencies and runtime assets), with SHA-256 checksums:
-https://myzeddy.neocities.org/downloads.html
+# Zeddybase updates — research journal through Sleep 900
 
-GitHub contains the inspectable source tree and documentation. Binary downloads are mirrored by the project's website; this is not a GitHub Releases attachment. Zeddybase is coming soon; only the zero-weight edition is available. The 0.2.6 APKs share the official permanent certificate. Use both APKs; the distributed Seed 0 template contains zero learned weights. Private validation run data is not shipped.
+One set is 100 lessons with checkpoints every 25 and one Sleep at the end. The journal compares parameter keys at successive committed 100-lesson boundaries. Replay counts come from Sleep event logs, include repeated and rejected attempts, and are not unique lesson counts. Reward replay often accompanies ordinary/structural replay; it is not an additional independent dataset pass. Durations are measured from cycle_start to cycle_end. No automatic claim of improvement is made from graph size. All data stop at completed Sleep 900; checkpoints beyond 900 are intentionally absent.
 
+| Set | Training focus | Before Sleep | After Sleep | New keys / lost keys | Net | Hidden | Sleep result | Duration (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Four Unicode characters, 10 raw answer bytes, exact repetition | 100 | 160 | 160 / 0 | +160 | 10 | Accepted | 6 |
+| 2 | Multibyte prefix + ASCII single-byte target | 298 | 388 | 228 / 0 | +228 | 66 | Accepted | 25 |
+| 3 | Single bytes with varied suffixes; seven 3-byte answers | 491 | 586 | 198 / 0 | +198 | 88 | Accepted | 399 |
+| 4 | Single bytes and seven 2-character pairs | 719 | 820 | 235 / 1 | +234 | 142 | Accepted | 1441 |
+| 5 | One- and two-byte targets | 921 | 1012 | 192 / 0 | +192 | 162 | Accepted | 3199 |
+| 6 | Copy/repeat commands, single-byte answers | 1131 | 1206 | 195 / 1 | +194 | 197 | Accepted | 6962 |
+| 7 | Short words with varied commands | 1306 | 1407 | 202 / 1 | +201 | 215 | Accepted | 10940 |
+| 8 | Mixed words and earlier byte tasks | 1486 | 1503 | 96 / 0 | +96 | 220 | Accepted | 15228 |
+| 9 | Mixed words, symbols and earlier byte tasks | 1527 | 1526 | 25 / 2 | +23 | 220 | Rolled back | 29242 |
 
----
-Source: https://myzeddy.neocities.org/docs/CONNECT-AN-AI.md
+## Replay counts
 
-# Connect an assistant to MyZeddy
-MyZeddy 0.2.6 Seed 0 edition — manual owner-confirmed learning controls. No outside assistant is necessary; see Zeddy101 in the app.
+| Sleep | Ordinary replay events by set | Structural replay events by set | Ordinary added | Structural added |
+| --- | --- | --- | --- | --- |
+| 100 | 1: 10 | 1: 96 | 10 | 50 |
+| 200 | 2: 10 | 1: 54, 2: 48 | 25 | 65 |
+| 300 | 3: 10 | 2: 54, 3: 48 | 25 | 70 |
+| 400 | 4: 10 | 2: 24, 3: 78 | 22 | 80 |
+| 500 | 5: 10 | 1: 6, 2: 18, 3: 78 | 21 | 70 |
+| 600 | 6: 10 | 1: 6, 2: 24, 3: 42, 4: 6, 6: 42 | 0 | 75 |
+| 700 | 7: 10 | 1: 6, 2: 6, 3: 48, 6: 18, 7: 24 | 22 | 80 |
+| 800 | 8: 10 | 2: 240, 3: 270, 4: 60, 8: 30 | 17 | 0 |
+| 900 | 9: 10 | 2: 150, 3: 270, 4: 30, 9: 30 | 0 | 0 |
 
-## Easiest: no connection needed
-1. Install MyZeddy, then Zeddy Workshop. Both use the same private on-device brain.
-2. In MyZeddy choose Home > Save run report (Before, During or After), or Export X-ray. Save the Markdown file.
-3. Upload the file and AI-HANDOFF.md to GPT or Claude. Ask for a comparison, pathway scan, EOS analysis or suggestions.
-4. For lesson suggestions, export a sample lesson pack from Workshop. Ask the AI to return Markdown in the same exact format.
-5. Import the draft in Workshop. Check the rows, validate against the saved curriculum and sealed exam catalog, then review the four 25-lesson packets. An import never starts training.
+## Sleep 900
 
-## Optional direct local connection
-1. In MyZeddy Settings > Assistant connection, choose Connect local assistant (15 min).
-2. The app displays the URL and temporary Bearer token. The listener binds only to 127.0.0.1:18765. Do not post the token in a public chat or expose the port to the internet.
-3. In a locally running MCP-capable client, configure a Streamable HTTP connection to http://127.0.0.1:18765/mcp with header Authorization: Bearer YOUR_TEMPORARY_TOKEN. The client must support custom headers and MCP 2025-03-26. PIT can connect using a Python HTTP client on the same phone; individual cloud product connectors need their own authenticated relay.
-4. For a trusted desktop client on a development device, optional USB debugging and adb forward tcp:18765 tcp:18765 can forward that desktop's local port. Do not enable debugging solely to use MyZeddy. An ordinary cloud chat cannot reach a phone's localhost. A separately audited, authenticated client-side relay/connector is required for cloud access; none is bundled or necessary for manual file exchange.
-5. Optional PIT or desktop loopback CLI: run `python3 Tools/assistant_client.py list`, `python3 Tools/assistant_client.py call status` or `python3 Tools/assistant_client.py propose stop`. It prompts for the temporary token without echoing. Proposals are not commands; review in MyZeddy.
-6. Use Disconnect assistant when done. Token expires in 15 minutes and the local listener shuts down. Starting a new session makes a new token.
+Sleep 900 ordinary replay was rejected: local loss improved 5.565568 → 5.533208, but retention loss rose 5.151780 → 5.312510. Structural levels 1–5 were tested; levels 4 and 5 produced three correct training answers and failed the context-margin guard. Rehabilitation was also rejected. No trial learning was retained; the final checkpoint has 1,526 weights versus 1,527 before Sleep. This is a separate measure from a sealed exam, and we do not publish its prompts or answers. Across the set, 25 surviving keys were added and two prior keys disappeared; these are checkpoint differences, not all attempted births or prunes.
 
-## What the tools expose
-- status: run identity, committed checkpoint, pending Sleep, launch state, dependency versions.
-- run_report: pre/during/post Markdown report.
-- xray_history: verified checkpoint timeline.
-- xray_weight_history: trace an exact pathway key across verified saves.
-- xray_brain / xray_pathways: paginated brain inventory, weight signs, families, EOS edges; select save or node.
-- xray_characters: UTF-8 exposure and byte connections, not proof of mastery.
-- xray_answers: trained questions, autonomous answer bytes, EOS versus cutoff, teacher-forced bytes and EOS margin.
-- xray_sleep: active trial telemetry, separately labelled from committed weights.
-- xray_exam: aggregate scores only, never sealed questions or answers.
-- talk: read-only generation; sealed questions refused.
-- propose_control: an assistant can suggest engine controls, release, sequence holds/arms, rollback, exam recovery, draft imports/generation, and queue changes; MyZeddy rechecks the selected operation and presents an owner confirmation. It cannot execute them. Review the suggestion in MyZeddy and independently confirm the engine's fresh approval. Discard anything unexpected.
+## Front-loaded multibyte questions
 
-## Safety and learning controls
-Manual training and release require separate explicit local owner confirmations. Automatic progression is held. The local endpoint cannot execute shell commands, write weights, start training, release curriculum, reveal sealed questions, apply rollback, wipe the applications, or access arbitrary files. The exact NumPy 2.2.4 APK and no-training control fixtures pass. Foreground service diagnostic and recovery fixtures do not execute training. Only the owner can authorize and start Seed 0 in MyZeddy. No account or AI connection is required to use the two apps. The optional shared folder is for reports, imports and exports, not the live brain.
+Set 1 presented 100 exact-repeat prompts, each containing four Unicode characters totaling ten UTF-8 bytes, in mixed order; 75 began with a non-ASCII character. Set 2 presented 100 prompts beginning with non-ASCII characters and ending with single-byte answers plus punctuation. For example lesson 13 was “,¨믻🧳” (input bytes include 2C, BB, EB), lesson 11 “ᚲ𓎹iź” (contains B2, B9, 69), and lesson 148 “ꜰݼ𱅩 V?” (contains DD, B0, 56). Those inputs overlap H1, H5 and H59 pathways. Repeated UTF-8 bytes create many shared learning opportunities while the target position varies. This is consistent with emerging reuse of recurrent paths; it does not prove front-loading caused better generalization. A matched curriculum with reordered prefixes and held-out target positions is the next causal test.
 
+## Observed pathways and hypotheses
 
----
-Source: https://myzeddy.neocities.org/docs/HARDWARE-GUARDS.md
+### H1
 
-# Hardware guards — MyZeddy 0.2.6
+Born Sleep 100; comma (44), BB (187), EB (235) inputs; comma output and self-loop. No cross recurrence at 900. Self-loop 0.385033. Candidate for recruitment; test if earlier bytes predict different later targets.
 
-Android 10 (API 29) or later, ARM64. Android 14 ARM64 is the validated device configuration. Android continues to apply its native thermal, power, memory and process protections. MyZeddy does not change OS settings, require root, or prescribe universal thresholds.
+### H5
 
-Open MyZeddy > Settings > Hardware guards. Workshop can view the same settings; edit them in MyZeddy. All custom limits and automatic cooldown resume are OFF on a fresh installation. Numbers shown while off are editable suggestions, not enforced limits. Changes are permitted only when the engine is stopped and the queue sequence is held. Readings are collected from standard Android APIs; an unavailable enabled reading refuses learning rather than guessing.
+Born Sleep 100; i (105), B2 (178), B9 (185) inputs; E1 (225) output, self-loop 0.334656. No cross recurrence at 900. Its shared UTF-8 byte inputs offer a different possible context route; test rather than force connections.
 
-| Optional guard | Adjustable value | Behavior when enabled |
-|---|---|---|
-| Android thermal status | 1–3 | Stop at or above selected severity |
-| Battery charge | 1–100% | Stop at or below selected minimum |
-| Battery temperature | 25–50°C | Stop at or above selected maximum |
-| Available RAM | 64–32,768 MiB | Stop below selected minimum |
-| Free private storage | 64–262,144 MiB | Stop below selected minimum |
-| Eligible logical CPUs | 1–256 | Restrict worker affinity to that many actually eligible CPUs; refuse unavailable count |
-| Cooldown resume | 10–1,800 s stable; 1–120 min maximum wait | Optional wait within an already authorized running foreground worker |
+### H59
 
-The worker checks enabled limits at lesson boundaries (and before resuming Sleep). A guard cannot interrupt an individual atomic learning operation. When cooldown resume is off, learning stops and the last committed checkpoint remains intact; uncommitted work may replay. When on, a limit reached during an existing foreground run pauses it, waits for all enabled readings to remain acceptable for the selected stable period, and then continues. Missing readings, owner stop, expired authorization, timeout, or unavailable CPU allocation refuse further learning. Startup limits refuse rather than scheduling a future launch. No automatic birth, reboot restart or unattended launch.
+Born Sleep 200; V (86), B0 (176), DD (221) inputs; V output, self-loop 0.365463. STOP edge born lesson 453 (0.015822 at 900). Still no cross recurrence at 900; potential bridge from prefix context to other hidden channels.
 
-Default CPU affinity is unchanged, allowing Android scheduling. The numerical runtime keeps one BLAS thread for reproducibility. Hardware preferences are device-local and excluded from brain backups or Observatory scans; the Wipe operation clears them. The Settings dialog displays live readings, last guard state and reason. No weights or training rules are modified by changing these options.
+### H8 and H9
 
+Both born Sleep 100. H8 gained outgoing cross-links in Sleep 300 (H8→H9 and H8→H69); H9 acquired outgoing cross-links in Sleep 700. H48→H9 is −1.082316 at 900. Candidate context selection/competition; measure ablations and changed target positions.
 
----
-Source: https://myzeddy.neocities.org/docs/SEALED-EXAMS.md
+### H65
 
-# Zeddy101 — Design an independent sealed exam
+Born Sleep 200 with F0 output and space/9D/AD inputs; linked to H3/H7/H8/H9 and others during Sleep 300. Self-loop +1.064641, space→H65 −0.779488 at 900, and negative STOP output. Shared recurrent hub can support or compete with other routes; monitor saturation and premature STOP.
 
-A lesson is a question and answer used to change the weights. A sealed exam checks an already saved brain without learning. Test a skill with new examples, not the exact prompt from the lesson. You may use the same answer, but not the same question. An exam is not a lesson pack.
+### STOP / EOS
 
-## Make, import, generate
-1. In either app open Sealed exams. Choose Add one exam question for the simple form. Enter a subject, an unseen question and the correct answer. Preview, save the private draft, then add another question. You can edit the full draft before sealing.
-2. For bulk entry use one line per item: subject, prompt, expected answer separated by tabs. Import JSON instead if you need exact whitespace or multiline text.
-3. JSON format (illustrative only; replace with genuinely unseen questions):
+88 learned output pathways target action 256 (85 positive, 3 negative). This is not a byte or guaranteed termination. The model needs to learn both when to write and when to stop. Signed weights are not proof of inhibition/excitation absent activation and intervention.
 
-```json
-{
-  "title": "Addition transfer",
-  "items": [
-    {"subject": "Arithmetic", "prompt": "17 + 23 =", "answer": "40"},
-    {"subject": "Arithmetic", "prompt": "11 + 19 =", "answer": "30"}
-  ]
-}
-```
-
-4. RNG + rules: enter name, count (1–250), optional numeric seed, rule (addition, subtraction, mixed, or exact copy) and integer min/max (0–100000). Exact copy uses your candidate prompts, one per line. A blank seed selects a random seed; a fixed seed reproduces the same selection against the same reserved prompts. Review the generated content for relevance and fairness. You can edit before saving, but then the manual edit is not an unchanged RNG result.
-5. Review every expected answer and all prompts. The app rejects duplicate prompts and exact collisions against existing exams, lesson history, queued/draft lessons and accepted answers. Similar phrasing or conceptual leakage needs human judgment.
-
-## Seal and assign
-Save the private draft, then choose Review private draft / seal. Confirm the content digest and immutable seal. Sealing is allowed before the first lesson release, or after a fully committed and verified idle set boundary; until then you can keep a draft. It does not start training. Workshop > Queue > Choose sealed exam assigns the chosen file to a set. Every completed 100-lesson set requires a scheduled exam under the current engine policy. Users can choose the exam; the suggested starter exam is not mandatory. Each Sleep boundary evaluates scheduled exams against the committed brain; older scheduled exams are retained for retention checks. No optimizer updates occur during exam administration. Current pass threshold is 65% full autonomous accuracy per subject, not a promise of learning. A failed exam may be manually accepted as risk before releasing the next set.
-
-## Privacy and evidence
-The raw draft is available only through the local exam UI. Once sealed the library shows count, subject and SHA-256, not the items. Reports and Observatory expose aggregate results only; no exam prompts/answers are exposed to the optional assistant. The seal is a protocol and digest, not encryption; the device owner and private backups can access such data. Never upload your private backup or test answers to an assistant if you want an independent assessment. To replace an exam, author a new one; a sealed file is never silently edited.
-
-
----
-Source: https://myzeddy.neocities.org/docs/RESEARCH-HISTORY.md
-
-# Before and during: research lineage
-Source: Zed's research packets 1–4 dated 25 December 2026 (Markdown companions to the Android Documents PDFs). This summary reports the research record, not a new experiment.
-
-| Line | Finding recorded | Design consequence |
-|---|---|---|
-| Zeddyzero | 53 saves through lesson 1,225 were examined. Shared UTF-8 bytes could gain paths early; memory-enabled one-byte copying was reported at 27%, versus 81% with recurrence disabled on the same weights. | Distinguish exposure and connectivity from demonstrated skill; inspect recurrence, latching, and per-byte contribution. |
-| Zeddy111 | Prior STOP gate rarely opened (23 times in 850 lessons); reward saturation and oversized new inputs were recorded. | Explicit STOP and space loss shares, bounded reward, clipped birth and newborn protection. |
-| Seed 26 | Waking growth pause bug, H6 latch, shared-byte interference and limited autonomous performance. | Correct growth scheduling; report context, raw outputs and Sleep acceptance separately. |
-| Seed 28 | Control comparison to Seed 26; historical records report identity through save 500 and divergence at Sleep 600 under memory-retention changes. | Keep auditable retention criteria and distinguish traded answers from aggregate improvement. |
-| Zeddybase / Seed 0 | Clean portable template, revised release journal, recovery and exam administration. | Owner-controlled training; exact signed standalone app updates; no historical learned weights. |
-
-The historical reports are exploratory, not a peer-reviewed benchmark. Independent held-out evaluation, repeatability on other devices, generalization, and identical native/PIT trajectories remain open. No new training was conducted for this publication.
-
-Repository layout follows the useful conventions of Hugging Face model cards (metadata, intended use, limitations, evaluation and training data provenance) and Qwen's separation of model documentation, quickstart, eval reproduction and versioned releases. MyZeddy follows similar documentation conventions; the original project in this release has no license grant.
-
-
----
-Source: https://myzeddy.neocities.org/docs/OBSERVATORY-PATHWAYS.md
+191 of 220 channels have no cross-channel recurrence at 900. [Structured data](https://myzeddy.neocities.org/data/research/zeddybase-journal.json).
 
 # Reading the MyZeddy Observatory
 
@@ -468,55 +436,30 @@ The Android engine operates on raw UTF-8 bytes. Each allocated scalar weight bel
 
 The examples are illustrative identifiers, not claims about a particular Zeddy's current checkpoint. The Observatory is read-only and local to your browser. See [Architecture](ARCHITECTURE.md) and the [live Observatory](https://myzeddy.neocities.org/observatory.html).
 
+# Zeddy101 — Design an independent sealed exam
 
----
-Source: https://myzeddy.neocities.org/docs/RELEASE-0.2.4.md
+A lesson is a question and answer used to change the weights. A sealed exam checks an already saved brain without learning. Test a skill with new examples, not the exact prompt from the lesson. You may use the same answer, but not the same question. An exam is not a lesson pack.
 
-# MyZeddy 0.2.4 release verification
-Android 10+ ARM64; Android 14 ARM64 tested. Both APKs use the established release certificate and versionCode 16. Updates install in place; no new learned weights or pretrained model.
+## Make, import, generate
+1. In either app open Sealed exams. Choose Add one exam question for the simple form. Enter a subject, an unseen question and the correct answer. Preview, save the private draft, then add another question. You can edit the full draft before sealing.
+2. For bulk entry use one line per item: subject, prompt, expected answer separated by tabs. Import JSON instead if you need exact whitespace or multiline text.
+3. JSON format (illustrative only; replace with genuinely unseen questions):
 
-Device-local hardware guards: optional thermal severity, battery charge/temperature, available RAM, free private storage, CPU affinity and stable cooldown resume. All custom guards and automatic cooldown resume start disabled. The OS retains its protections. No hardware preferences are transferred in brain backups. See HARDWARE-GUARDS.md.
+```json
+{
+  "title": "Addition transfer",
+  "items": [
+    {"subject": "Arithmetic", "prompt": "17 + 23 =", "answer": "40"},
+    {"subject": "Arithmetic", "prompt": "11 + 19 =", "answer": "30"}
+  ]
+}
+```
 
-Verified release build and lint, signed APK alignment and minimum SDK, 17/17 bit-exact numerical fixtures, eleven non-training runtime fixture suites including hardware-limit/cooldown simulation, owner-gated settings, same-signature app IPC, actual Android readings and non-training foreground diagnostic, in-place update preserving queued materials and sealed exam. Website checked at mobile width. No training run or model learning was performed. Different hardware and OS versions still require independent validation.
+4. RNG + rules: enter name, count (1–250), optional numeric seed, rule (addition, subtraction, mixed, or exact copy) and integer min/max (0–100000). Exact copy uses your candidate prompts, one per line. A blank seed selects a random seed; a fixed seed reproduces the same selection against the same reserved prompts. Review the generated content for relevance and fairness. You can edit before saving, but then the manual edit is not an unchanged RNG result.
+5. Review every expected answer and all prompts. The app rejects duplicate prompts and exact collisions against existing exams, lesson history, queued/draft lessons and accepted answers. Similar phrasing or conceptual leakage needs human judgment.
 
+## Seal and assign
+Save the private draft, then choose Review private draft / seal. Confirm the content digest and immutable seal. Sealing is allowed before the first lesson release, or after a fully committed and verified idle set boundary; until then you can keep a draft. It does not start training. Workshop > Queue > Choose sealed exam assigns the chosen file to a set. Every completed 100-lesson set requires a scheduled exam under the current engine policy. Users can choose the exam; the suggested starter exam is not mandatory. Each Sleep boundary evaluates scheduled exams against the committed brain; older scheduled exams are retained for retention checks. No optimizer updates occur during exam administration. Current pass threshold is 65% full autonomous accuracy per subject, not a promise of learning. A failed exam may be manually accepted as risk before releasing the next set.
 
----
-Source: https://myzeddy.neocities.org/docs/RELEASE-0.2.5.md
-
-# MyZeddy 0.2.5 — Android checkpoint publication
-Android 10+ ARM64; actual Android 14 ARM64 hardware tested. Both apps update in place using the existing release certificate, versionCode 17. No trained brain or owner-specific lesson set is included.
-
-Fixed all four hard-link publications rejected by Android private storage: governance sidecars, joint commit markers, pre-Sleep markers, and owner approval entries. The replacement uses atomic same-directory non-replacing rename and retains file/directory synchronization, immutable destination refusal and commit-marker recovery. The migration recognizes only the exact four approved old/new source hashes and archives the prior workspace, retaining the owner's released plan, exam, appearance, checkpoint and settings.
-
-Non-training verification: release build/lint, signed alignment and API level, 17/17 numerical comparisons, twelve packaged-runtime fixture suites, four publication operations and overwrite refusal in an actual private Android foreground-worker diagnostic, same-signature IPC, preservation after in-place upgrade. Only after those checks, the project owner's own first 100-lesson run was executed in the real Android training service and verified through checkpoint 0/25/50/75/100, Sleep and sealed exam publication. This is a functional run verification, not a learning performance or cross-platform equivalence claim. Different Android devices and OS versions remain to be tested. Private learned data are not shipped.
-
-
----
-Source: https://myzeddy.neocities.org/docs/RELEASE-0.2.6.md
-
-# MyZeddy 0.2.6 — Byte connectivity and verified completion
-Android 10+ ARM64, versionCode 18. No learning-engine changes. Character X-rays distinguish complete UTF-8 encoding from present input/output edges and identify missing connections. Older scans remain supported. The worker lock remains active through Sleep and exam publication; process identity is separately reported. Completion requires an idle final checkpoint and verified exam evidence, regardless of the exam score. Final-boundary exports are held until verified completion. Fresh scans include capture time. Missing evidence can be recovered without training.
-
-## Training time and latest committed inventory
-
-How long does it take to train Zeddy?
-
-There is no fixed completion time. Seed 0 starts with zero learned weights, so even a single correct answer or reliable STOP must be learned. Early short lessons can run quickly; later sets of the same size may take longer because more pathways must be evaluated and updated, prompts may have more bytes, and Sleep may replay older lessons, test candidate changes and check retention. Device speed, settings and the amount and difficulty of training also matter.
-
-In conventional machine learning, an epoch is one complete pass through a training dataset. MyZeddy uses incremental lesson training plus selective replay and guarded consolidation during Sleep. Replay serves a similar purpose to repeated training passes, but a Sleep cycle is not necessarily a full epoch: it may revisit only a subset, conduct multiple trials, or reject changes. An increase in work can be necessary to maintain earlier learning while adding new skills; longer runtime alone does not prove learning, and not every set must take longer.
-
-Measure progress at committed checkpoints using held-out exams, correct byte prefixes, autonomous answers and learned STOP. Choose a small milestone, train, inspect and repeat; do not assume a particular weight count or number of hours guarantees fluent conversation.
-
-[FAQ](https://myzeddy.neocities.org/faq#training-time). Checkpoint 900: 1,526 weights, 220 hidden channels, aggregate inventory only. The full reference map remains checkpoint 875. [Latest aggregate](https://myzeddy.neocities.org/data/seed-0/checkpoint-0900/summary.json).
-
-## Reproducible zero-weight evidence and Zeddybase research journal
-
-- [zero-weight-verification](https://myzeddy.neocities.org/zero-weight-verification)
-- [zeddybase-updates](https://myzeddy.neocities.org/zeddybase-updates)
-- [docs/verify_zero_weights.py.txt](https://myzeddy.neocities.org/docs/verify_zero_weights.py.txt)
-- [docs/ZERO-WEIGHT-VERIFICATION.md](https://myzeddy.neocities.org/docs/ZERO-WEIGHT-VERIFICATION.md)
-- [docs/ZEDDYBASE-UPDATES.md](https://myzeddy.neocities.org/docs/ZEDDYBASE-UPDATES.md)
-- [data/research/zero-weight-proof.json](https://myzeddy.neocities.org/data/research/zero-weight-proof.json)
-- [data/research/zeddybase-journal.json](https://myzeddy.neocities.org/data/research/zeddybase-journal.json)
-
-The disposable a-to-a core test passes: zero learned arrays → one direct edge → three edges, including input and output through a newly allocated hidden channel. Owner seed 0 journal ends at Sleep 900 with 1,526 learned weights, 220 channels. Rejected trial results are separate from committed learning.
+## Privacy and evidence
+The raw draft is available only through the local exam UI. Once sealed the library shows count, subject and SHA-256, not the items. Reports and Observatory expose aggregate results only; no exam prompts/answers are exposed to the optional assistant. The seal is a protocol and digest, not encryption; the device owner and private backups can access such data. Never upload your private backup or test answers to an assistant if you want an independent assessment. To replace an exam, author a new one; a sealed file is never silently edited.

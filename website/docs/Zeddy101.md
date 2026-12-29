@@ -1,3 +1,5 @@
+> Historical reference. For 0.2.8 see [First steps](START-HERE.md) and the [button guide](BUTTONS.md).
+
 # Zeddy101 — Birth and lifelong learning
 
 You do not need GPT, Claude, coding, PIT, root access, an account or a subscription. MyZeddy is the app; Zeddy is your developing model. Workshop makes lessons and exams. You choose the education.
