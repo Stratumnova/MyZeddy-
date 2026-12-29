@@ -230,7 +230,14 @@ def migrate(base):
         delta={n:(old_members[n],new_members[n]) for n in old_members.keys()&new_members.keys() if old_members[n]!=new_members[n]}
         approved=[{'bridge/companion.py': ('1d677adef0fcbfefa4c865658ad19c60a508f7458d17278913c03057df45b23b', '56a24b88aeeb3f4d54578f764aaf28ae6a52905e74989e7bd8104a307cfa9029'), 'bridge/engine_release.py': ('dcf32598e21cf6c49c3d4b79e6467cc199fc6a0dd19af6fb3eb643793385530d', 'e8361ba9dd8e1d206df55eaf6bc0cbe578fac0982ab42a37140ae9193d76ac60'), 'bridge/exchange.py': ('da4c0b8e116d8472f89f94abf4bf5b6a2ad2b666981c3d26a4c75dc214e08e7b', 'f0ab75380d622636597ddb6a5f208f96529540917ec51e0fd02f337319bd1d51'), 'bridge/queue_plan.py': ('eeeda4b0d394c1639a2e5cac2e0eadc10140b19ccf3b8abbdef200d3e89f6fd6', 'e40b1b8704946f0b68b2c36f130d09874728c36ca67e217b7dec7ad0bdd7402a')}, {'bridge/companion.py': ('39c61a1f7b8b7eed1df35dd1071865ba0e3b51f358daf9a195d097873f2dd1af', '56a24b88aeeb3f4d54578f764aaf28ae6a52905e74989e7bd8104a307cfa9029'), 'bridge/exchange.py': ('da4c0b8e116d8472f89f94abf4bf5b6a2ad2b666981c3d26a4c75dc214e08e7b', 'f0ab75380d622636597ddb6a5f208f96529540917ec51e0fd02f337319bd1d51')}]
         approved.append({'z111/engine/approval_journal_candidate.py': ('26726dbeb5d59123ee174f49d5d959d8c421310b433aa9dc29481632c088ca8b', '63009ef5e8d740a6fe13de3046d509cf523af068a65a28fbbcf9ca3180c2939b'), 'z111/engine/governance_checkpoint.py': ('c09d807a64f65f8f611f27217b85f9f9826a824fc2513a727a0cb6d155ff5dae', '169b9b14fecd922e9b5a2a79ae25c483970bc425b2126509a7d41855aa78c686'), 'z111/engine/joint_commit.py': ('3bbdee0ce7e9b62714ff1362461603352b709eeb9d21fda3f8144188ed1388f0', 'ad94ca10f56f7a9ffd48ee96dfb0eade91bd74047bd563d801a36777cdc8e641'), 'z111/engine/trainer_candidate.py': ('f764b30621237323f8d60fd69f05274774590b8fd9e95d22789390274f64f05a', 'f126fb256ccc69a01ea5b9886b8cf3b19dda0c955db2f0161b992add4c4d5645')})
-        if old_members.keys()!=new_members.keys() or (delta and delta not in approved):raise ValueError('Different engine or materials; reviewed version-specific migration required. Existing state preserved.')
+        # Reviewed exact 0.2.6 -> scoring-v2 payload, including three new diagnostic/test modules.
+        reviewed_scoring_pair = (oldsum,newsum)==('19dc0a10c64b0d497ebf2a208b811c030a64c4197e330c4cdfabc54a1c919540','56c7d70d0aadb2415376c87eefcbabd3ea03ac6aa36250ba8895f8b273bc3dda')
+        scoring_delta = {'z111/engine/behavior_audit.py': ('be865ed9ce7e0762d67c9d99cf5f6a89b6377ca7f388a111b9182c5666ab6a18', 'f77284e72b73404f5a9c4e3fe8321b6a1a2436e3174f17901b1d02bc4f32bca6'), 'z111/engine/byte_tracking.py': (None, '3e843f89ff510f4a59e1ea486a2a45ff0eb938ff5dbc45d956a98921f073961a'), 'z111/engine/connected_governance.py': ('dd17a08d75b83a26559be646537f76255c58d87b3d572e10409c3b8c3c914dc9', 'c6e69013f9d22fff2d48281366da81d24f2407bb9e8442cd02af58404480562f'), 'z111/engine/release-audit.json': ('216a331317a4bc862b7ba157d78b4fb0c8d3fd786cb85060f1c249501ca0fe03', 'a2ba5ccbcfbf82a0ad182ac6779903915429de3e061d60f879690b20539adf65'), 'z111/engine/reward_v2.py': ('efc402aa3b882e3e7024aa1c9e6bf7a61f9f8c0bf2e07c279332db39416a8728', 'ab05b451f969542f4c2ff37dec2209a4c63ba29e800c17012e3ca8eaa6d2ea58'), 'z111/engine/shared_pathways.py': (None, '34a9751915e3b17e7c2117f78df9fdb13d43b917ca5026c3e3145b5424d57824'), 'z111/engine/sleep_transaction.py': ('8cdb3992b4d5ec180853ff31a7d46374efd68307ea66fa4bbee898bbffad4a2f', '2313e2eeb4ad908da6e9e52aba9dbf69b3bb004c5bde96403213d5e5ce3d8d2e'), 'z111/engine/test_byte_tracking.py': (None, '198237e143c1d0581fbe34b5d25788ac1ab3fdc34e6c750808b92f5d79163a30'), 'z111/engine/test_reward_v2.py': ('fca63df6b51c01f939a02df0e3e5f08fa47120c08ec130c4ba52d3c227dc8afb', '3715ea1cbd6cecefe5ea69b27e998a4b50d4a615ae19822689db7071cce57a7f'), 'z111/engine/trainer_candidate.py': ('f126fb256ccc69a01ea5b9886b8cf3b19dda0c955db2f0161b992add4c4d5645', '1d2aec4381bf7db156c52b64eef6e4f24f4fcfb30ab565964d7ebc796be6b293'), 'z111/exam/exam_bytes.py': ('291dc5f9a9716641fa7dc3598ed6ec01d9e4f9bf5a3f5917079a1d0f599d7756', '4a4f558577dd4ad3ecdb27ac1b7c50579466d188e4ac8b12ced7a409b97b4c64')}
+        actual_delta={n:(old_members.get(n),new_members.get(n)) for n in old_members.keys()|new_members.keys() if old_members.get(n)!=new_members.get(n)}
+        if reviewed_scoring_pair:
+            if actual_delta!=scoring_delta:raise ValueError('Scoring migration member digest mismatch.')
+        elif old_members.keys()!=new_members.keys() or (delta and delta not in approved):
+            raise ValueError('Different engine or materials; reviewed version-specific migration required. Existing state preserved.')
         for n,h in asset_members(old).items():
             f=root/n
             if not f.is_file() or f.is_symlink() or (n not in MUTABLE and sha(f)!=h):raise ValueError('Existing immutable source changed.')
@@ -241,7 +248,8 @@ def migrate(base):
         d=new_archive(base);shutil.copytree(root,d/'new-workspace',ignore=shutil.ignore_patterns('__pycache__','*.pyc','*.lock'))
         (d/'new-companion').mkdir()
         with zipfile.ZipFile(new) as nz:
-            for n in delta:write(d/'new-workspace'/n,nz.read(n))
+            for n in (actual_delta if reviewed_scoring_pair else delta):
+                if n not in MUTABLE:write(d/'new-workspace'/n,nz.read(n))
         draft=base/'companion/draft.json'
         if draft.is_file():
             v=json.loads(draft.read_bytes());v['queue_held']=True;v['queue_mode']='review';write(d/'new-companion/draft.json',canonical(v))
@@ -252,6 +260,11 @@ def migrate(base):
         exam=base/'companion/exam-draft.json'
         if exam.is_file():write(d/'new-companion/exam-draft.json',exam.read_bytes())
         relocate(d/'new-workspace',root,newsum)
+        if reviewed_scoring_pair:
+            # Staged verification before publication: every historical state file stays byte-identical.
+            protected=lambda r:{n:sha(p) for n,p in files(r) if n.startswith(('runs/','records/','z111/curriculum/','z111/exam/sets/'))}
+            if protected(root)!=protected(d/'new-workspace'):raise ValueError('Migration changed protected training or exam history.')
+            check_tree(d/'new-workspace',new,str(root))
         shutil.copyfile(new,d/'new-runtime.zip');shutil.copyfile(base/'runtime-next.sha256',d/'new-runtime.sha256')
         import mobile_sequence as seq
         seq.hold(base,'Compatible payload migration; manual review required.')

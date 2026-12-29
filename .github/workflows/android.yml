@@ -1,0 +1,30 @@
+name: Android pair
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, release/0.2.8]
+    paths: ['pet/**', 'school/**', 'build.gradle', '.github/workflows/android.yml', 'tools/build-public.sh']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.2'
+      - run: bash tools/build-public.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-unsigned
+          path: '*/build/outputs/apk/release/*-unsigned.apk'
+          if-no-files-found: error
+

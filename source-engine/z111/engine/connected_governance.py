@@ -23,6 +23,8 @@ class Controller:
         decay=event["decay"] if event["earned"]<0 else 0.0
         rows=reward_adam.step(self.opt,g,scale,decay)
         if active():emit("reward_update",lesson=lesson,skill=skill,expected=answer.hex(),generated=obs.raw.hex(),terminated=obs.terminated,reward=event,scale=scale,loss=loss,weights=[dict(key=k,before=b.tolist(),after=self.model.params[k].tolist(),applied_scale=s.tolist(),decay=(e.tolist() if hasattr(e,"tolist") else e),gradient=g[k].tolist()) for k,(b,d,s,e) in rows.items()])
+        from byte_tracking import score
+        event["attempt_bytes"]=score(obs,answer)
         return event,loss
     def replay(self,skill,lesson,prompt,answer):
         # Sleep replay: same reward-scaled Adam step using the lesson's stored multiplier; no new reward event.
@@ -31,9 +33,9 @@ class Controller:
         reward_adam.step(self.opt,g,scale,0.0)
         if active():emit("reward_replay",lesson=lesson,skill=skill,scale=scale,loss=loss)
         return scale,loss
-    def assess(self,items,model=None):
+    def assess(self,items,model=None,track_bytes=False):
         m=self.model if model is None else model
-        return audit(items,{k:observe(m,q) for k,(q,a,group) in items.items()})
+        return audit(items,{k:observe(m,q) for k,(q,a,group) in items.items()},track_bytes=track_bytes)
     def correct(self,gradients,items,tags,checkpoint,step,history,behavior,cohort=None):
         if behavior not in ("runaway","context_collapse","premature_eos"):raise ValueError("unsupported diagnosis")
         metric={"runaway":"runaway","context_collapse":"collapse","premature_eos":"premature_eos"}[behavior]

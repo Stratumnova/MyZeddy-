@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 from behavior_audit import adapt_rate
+from byte_tracking import premature_stop
 SETTINGS=json.loads(Path(__file__).with_name("z111-settings.json").read_text())
 def _check():
     s=SETTINGS
@@ -27,7 +28,7 @@ def classify(obs, target):
     if not target: raise ValueError("empty target")
     if obs.terminated and obs.budget_exhausted: raise ValueError("inconsistent observation")
     if obs.terminated and obs.raw==target: return "complete"
-    if obs.terminated and not obs.raw: return "premature_eos"
+    if premature_stop(obs, target): return "premature_eos"
     if obs.budget_exhausted: return "runaway"
     if obs.raw.startswith(target): return "overrun" if len(obs.raw)>len(target) else "unterminated"
     if obs.raw and target.startswith(obs.raw): return "partial"

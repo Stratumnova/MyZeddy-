@@ -121,6 +121,8 @@ class Trainer:
         self.opt.step+=self.meta["sleep_updates"]
         try:event,loss=self.c.wake(skill,k,q,a,step)
         finally:self.opt.step-=self.meta["sleep_updates"]
+        if (step-1)%100==0:self.meta["awake_attempts"]=[]
+        self.meta.setdefault("awake_attempts",[]).append(dict(lesson=k,step=step,**event["attempt_bytes"]))
         if event.get("intervene"):self.meta.setdefault("intervene",[]).append(dict(step=step,lesson=k,steep_in_set=event["steep_in_set"]))
         self.items[k]=(q,a,None);self.recent.append(k)
         partner=self.contrasts.get(k)
@@ -162,7 +164,8 @@ class Trainer:
         if len(self.tags)!=1:raise PermissionError("single attributed tag required")
         tag=self.tags[0]
         if tag.reason not in ("runaway","context_collapse","premature_eos"):raise PermissionError("unsupported restored diagnosis")
-        history=[x for x in self.meta.get("intervention_history",[]) if x["behavior"]==tag.reason]
+        from byte_tracking import STOP_METRIC_VERSION
+        history=[x for x in self.meta.get("intervention_history",[]) if x["behavior"]==tag.reason and (tag.reason!="premature_eos" or x.get("metric_version")==STOP_METRIC_VERSION)]
         actual=anchor(self.model,self.opt,step)
         rebound=replace(tag,checkpoint=actual)
         from sleep_transaction import debt_failures
@@ -185,12 +188,25 @@ class Trainer:
     def measurements(self):
         from recurrent_behavior import compare
         from collections import Counter
-        stats=self.c.assess(self.items)
+        stats=self.c.assess(self.items,track_bytes=True)
         pairs={}
         for q,a,g in self.items.values():
             if g is not None:pairs.setdefault(g,[]).append(q)
         rr=compare(self.model,[tuple(v) for v in pairs.values() if len(v)==2])
-        return dict(reward_positive=sum(v["positive"] for v in self.c.reward.state.values()),reward_debt=sum(v["debt"] for v in self.c.reward.state.values()),reward_lessons=len(self.c.reward.state),complete=stats["complete"],runaway=stats["runaway"],collapse=stats["collapse"],matched_pairs=stats["same_ending_pairs"],recurrent_normal_same=sum(x["same_output"] for x in rr["normal"]),recurrent_ablated_same=sum(x["same_output"] for x in rr["ablated"]),recurrent_logit_distance=sum(x["logits"] for x in rr["normal"]),ablated_logit_distance=sum(x["logits"] for x in rr["ablated"]),edges=dict(Counter(k.split(":")[0] for k in self.model.params)),low_weights=sum(int(abs(v[0])<.01) for v in self.model.params.values()),protected_weights=len(birth_protected(self.meta)&set(self.model.params)),sleep_cycles=self.meta.get("sleep_cycles",0),saturation=self.meta["sat"],rehabilitation_attempts=len(self.meta.get("rehabilitation",[])))
+        bt=stats["current_set_byte_tracking"]; positions=bt["position_accuracy"]
+        attempts=self.meta.get("awake_attempts",[])
+        return dict(awake_attempts=len(attempts),awake_attempts_exact=sum(x["complete"] for x in attempts),
+                    awake_attempts_early_stops=sum(x["premature_stop"] for x in attempts),
+                    awake_attempts_prefix_bytes=sum(x["prefix"] for x in attempts),
+                    awake_attempts_positional_bytes=sum(sum(x["positions"]) for x in attempts),
+                    awake_attempts_target_bytes=sum(len(x["positions"]) for x in attempts),
+                    current_set_exact=bt["complete"],current_set_attempts=bt["lessons"],
+                    current_set_early_stops=bt["premature_stop"],current_set_empty_stops=bt["empty_stop"],
+                    current_set_prefix_bytes=bt["ordered_prefix_bytes"],current_set_positional_bytes=bt["positional_bytes_correct"],
+                    current_set_target_bytes=bt["answer_bytes"],current_set_overruns=bt["overrun"],
+                    **{f"current_set_{role}_right":v[0] for role,v in positions.items()},
+                    **{f"current_set_{role}_total":v[1] for role,v in positions.items()},
+                    reward_positive=sum(v["positive"] for v in self.c.reward.state.values()),reward_debt=sum(v["debt"] for v in self.c.reward.state.values()),reward_lessons=len(self.c.reward.state),complete=stats["complete"],premature_eos=stats["premature_eos"],byte_tracking=stats["byte_tracking"],current_set_byte_tracking=stats["current_set_byte_tracking"],runaway=stats["runaway"],collapse=stats["collapse"],matched_pairs=stats["same_ending_pairs"],recurrent_normal_same=sum(x["same_output"] for x in rr["normal"]),recurrent_ablated_same=sum(x["same_output"] for x in rr["ablated"]),recurrent_logit_distance=sum(x["logits"] for x in rr["normal"]),ablated_logit_distance=sum(x["logits"] for x in rr["ablated"]),edges=dict(Counter(k.split(":")[0] for k in self.model.params)),low_weights=sum(int(abs(v[0])<.01) for v in self.model.params.values()),protected_weights=len(birth_protected(self.meta)&set(self.model.params)),sleep_cycles=self.meta.get("sleep_cycles",0),saturation=self.meta["sat"],rehabilitation_attempts=len(self.meta.get("rehabilitation",[])))
     def save(self,root,parent=None):
         step=self.meta["step"];f=Path(root)/f"neural-{step:05d}.npz"
         if self.meta["data_hash"]!="fixture":

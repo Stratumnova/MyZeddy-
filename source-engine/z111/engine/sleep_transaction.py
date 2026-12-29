@@ -5,6 +5,7 @@ from sleep_connected import sleep
 from structural_candidate import reorganize
 from regulated_growth_candidate import GrowthAudit
 from completion_candidate import training_targets
+from byte_tracking import premature_stop, STOP_METRIC_VERSION
 def anchor(m,o,step):
     state=dict(step=step,width=m.width,clock=o.step,params={k:v.tolist() for k,v in m.params.items()},moments={k:v.tolist() for k,v in o.m.items()},variance={k:v.tolist() for k,v in o.v.items()})
     return hashlib.sha256(json.dumps(state,sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
@@ -108,6 +109,8 @@ def automatic_correction(c,items,meta,step,committed=None):
     cohorts.setdefault("premature_eos",sorted(items))
     if pairs:cohorts.setdefault("context_collapse",sorted(k for ks in pairs for k in ks))
     history=meta.setdefault("intervention_history",[])
+    if not any(x.get("behavior")=="premature_eos" and x.get("metric_version")==STOP_METRIC_VERSION for x in history):
+        cohorts["premature_eos"]=sorted(items)  # new metric, fresh fixed cohort including vocabulary lessons
     observation_anchor=anchor(observed.model,observed.opt,step)
     def population(behavior):
         ids=cohorts.get(behavior,[])
@@ -117,9 +120,9 @@ def automatic_correction(c,items,meta,step,committed=None):
         if not cohort:continue
         rate=observed.assess(cohort)[metric]
         if rate is None:continue
-        history.append(dict(checkpoint=observation_anchor,step=step,behavior=behavior,rate=rate,confirmed=rate>0))
+        history.append(dict(checkpoint=observation_anchor,step=step,behavior=behavior,rate=rate,confirmed=rate>0,**({"metric_version":STOP_METRIC_VERSION} if behavior=="premature_eos" else {})))
     for behavior,metric in (("premature_eos","premature_eos"),("runaway","runaway"),("context_collapse","collapse")):
-        h=[x for x in history if x["behavior"]==behavior]
+        h=[x for x in history if x["behavior"]==behavior and (behavior!="premature_eos" or x.get("metric_version")==STOP_METRIC_VERSION)]
         if not intervention_gate(h,{"candidate":True}):continue
         cohort=population(behavior)
         if not cohort:continue
@@ -153,5 +156,5 @@ def debt_failures(c,cohort,metric):
     if metric=="collapse":
         for ks in pairs:
             if all(k in cohort for k in ks) and observations[ks[0]].raw==observations[ks[1]].raw:collapsed.update(ks)
-    bad=[k for k in cohort if any(lesson==k and v["debt"]>0 for (_,lesson),v in c.reward.state.items()) and (observations[k].budget_exhausted if metric=="runaway" else (observations[k].terminated and not observations[k].raw) if metric=="premature_eos" else k in collapsed)]
+    bad=[k for k in cohort if any(lesson==k and v["debt"]>0 for (_,lesson),v in c.reward.state.items()) and (observations[k].budget_exhausted if metric=="runaway" else premature_stop(observations[k], cohort[k][1]) if metric=="premature_eos" else k in collapsed)]
     return bad

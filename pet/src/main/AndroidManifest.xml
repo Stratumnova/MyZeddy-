@@ -1,14 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" >
 
-  <permission android:name="com.thepit.zeddybase.standalone.ENGINE" android:protectionLevel="signature"/>
-  <uses-permission android:name="com.thepit.zeddybase.standalone.ENGINE"/>
+  <permission android:name="${pair}.ENGINE" android:protectionLevel="signature"/>
+  <uses-permission android:name="${pair}.ENGINE"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.WAKE_LOCK"/>
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
-  <queries><package android:name="com.thepit.zeddybase.standalone.school"/></queries>
-  <application android:enableOnBackInvokedCallback="false" android:label="MyZeddy" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false">
-    <provider android:name="com.thepit.zeddycompanion.EngineProvider" android:authorities="com.thepit.zeddybase.standalone.engine" android:exported="true" android:permission="com.thepit.zeddybase.standalone.ENGINE" />
+  <queries><package android:name="${pair}.school"/></queries>
+  <application android:enableOnBackInvokedCallback="false" android:label="${labelText}" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false">
+    <provider android:name="com.thepit.zeddycompanion.EngineProvider" android:authorities="${pair}.engine" android:exported="true" android:permission="${pair}.ENGINE" />
     <service android:name=".TrainerService" android:exported="false" android:process=":trainer" android:foregroundServiceType="specialUse">
       <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Owner-initiated offline educational neural model training with checkpoint and stop controls"/>
     </service>

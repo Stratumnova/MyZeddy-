@@ -3,7 +3,8 @@ from reward_v2 import RewardV2, Observation, classify, steep, scale_of, CAP, STE
 assert (STEP, CAP, SPECIAL, STEEP, STEEP_CAP) == (1., 25., 33., 1., 5)
 assert classify(Observation(b"a", True), b"a") == "complete"
 assert classify(Observation(b"aaaa", False, True), b"a") == "runaway"
-assert classify(Observation(b"ca", True), b"cat") == "partial"
+assert classify(Observation(b"ca", True), b"cat") == "premature_eos"
+assert classify(Observation(b"ca", False), b"cat") == "partial"
 assert steep(Observation(b"", True)) and steep(Observation(b"  ", True)) and not steep(Observation(b"a b", True))
 r = RewardV2()
 # a wrong answer moves 1%, a right one moves back 1%

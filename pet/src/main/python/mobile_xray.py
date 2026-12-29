@@ -81,6 +81,7 @@ def inspect(root,action,a):
     if action=='xray-answers' or action=='talk':
         from engine_candidate import CompletionBranch
         from completion_candidate import observe
+        from byte_tracking import score
         import curriculum_policy as cp
         sealed,_,_=cp.load_catalog(root);m=CompletionBranch(meta['width']);m.params=params
         if action=='talk':
@@ -98,7 +99,8 @@ def inspect(root,action,a):
             for target in b:
                 right.append(max(range(257),key=lambda i:logits.get(i,0.))==target);h,logits=m.tick(target,h,edges)
             margin=logits.get(256,0.)-max(logits.get(i,0.) for i in range(256))
-            rows.append(dict(lesson=k,question=q.decode('utf-8','replace'),target=b.decode('utf-8','replace'),answer=v.raw.decode('utf-8','replace'),
+            bs=score(v,b)
+            rows.append(dict(byte_positions=bs["positions"],ordered_prefix_bytes=bs["prefix"],exact_bytes=bs["exact_bytes"],premature_stop=bs["premature_stop"],empty_stop=bs["empty_stop"],overrun=bs["overrun"],lesson=k,question=q.decode('utf-8','replace'),target=b.decode('utf-8','replace'),answer=v.raw.decode('utf-8','replace'),
                 answer_hex=v.raw.hex(),eos=v.terminated,truncated=v.budget_exhausted,exact=v.raw==b and v.terminated,forced_bytes=right,forced_eos_margin=margin))
         return dict(step=step,answers=rows,next_offset=o+n if o+n<len(items) else None)
     if action=='xray-exam':

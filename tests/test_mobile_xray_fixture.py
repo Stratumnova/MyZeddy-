@@ -36,6 +36,10 @@ with tempfile.TemporaryDirectory(prefix='zb-xray-fixture-') as d:
     h=ok('xray-weight-history',key=key)['history'];assert h[0]['weight'] is None and h[1]['weight']==.123,h
     c=ok('xray-characters');assert c['characters'] and c['inputs'],c
     a=ok('xray-answers');assert len(a['answers'])==25 and 'forced_eos_margin' in a['answers'][0],a
+    for v in a['answers']:
+        assert len(v['byte_positions'])==len(v['target'].encode()) and 0<=v['ordered_prefix_bytes']<=len(v['byte_positions'])
+        assert v['exact']==(v['exact_bytes'] and v['eos'])
+        assert v['premature_stop']==(v['eos'] and len(bytes.fromhex(v['answer_hex']))<len(v['target'].encode()))
     assert ok('xray-history')['checkpoints'][-1]['step']==25
     (rd/'sleep-xray.jsonl').write_text(json.dumps(dict(event='cycle_start',step=100,weights=2,secret='not an allowed field value'))+'\n')
     e=ok('xray-sleep')['events'][0];assert e['event']=='cycle_start' and e['secret'] is None,e

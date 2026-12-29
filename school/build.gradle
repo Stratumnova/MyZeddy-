@@ -1,14 +1,17 @@
 plugins { id 'com.android.application' }
+def publicPair = project.hasProperty('publicPair')
+def pair = 'com.thepit.zeddybase.' + (publicPair ? 'community' : 'standalone')
 android {
     namespace 'com.thepit.zeddycompanion'
     compileSdk 36
     sourceSets { main { assets.srcDir('../docs/ThirdParty') } }
     defaultConfig {
-        applicationId 'com.thepit.zeddybase.standalone.school'
+        manifestPlaceholders = [pair:pair, labelText:'Zeddy Workshop' + (publicPair ? ' GitHub' : '')]
+        applicationId pair + '.school'
         testInstrumentationRunner 'com.thepit.zeddycompanion.StandaloneSmoke'
         minSdk 29
         targetSdk 34
-        versionCode Integer.parseInt(project.findProperty('zeddyVersionCode') ?: '18')
-        versionName (project.findProperty('zeddyVersionName') ?: '0.2.6')
+        versionCode Integer.parseInt(project.findProperty('zeddyVersionCode') ?: '20')
+        versionName (project.findProperty('zeddyVersionName') ?: '0.2.8')
     }
 }

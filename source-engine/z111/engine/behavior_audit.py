@@ -1,7 +1,8 @@
 """Training-development contrasts only; no sealed exam access."""
 from collections import Counter
 import math
-def audit(items, observations):
+from byte_tracking import premature_stop, summarize
+def audit(items, observations, track_bytes=False):
     if not items or set(items)!=set(observations):raise ValueError("coverage")
     groups={}
     for k,(prompt,target,group) in items.items():
@@ -18,11 +19,16 @@ def audit(items, observations):
             collapse+=observations[a].raw==observations[b].raw
             joint+=a in correct and b in correct
     n=len(items)
-    return dict(complete=len(correct)/n,runaway=sum(o.budget_exhausted for o in observations.values())/n,
-        premature_eos=sum(o.terminated and not o.raw for o in observations.values())/n,same_ending_pairs=eligible,collapse=collapse/eligible if eligible else None,
+    result=dict(complete=len(correct)/n,runaway=sum(o.budget_exhausted for o in observations.values())/n,
+        premature_eos=sum(premature_stop(observations[k], a) for k,(_,a,_) in items.items())/n,same_ending_pairs=eligible,collapse=collapse/eligible if eligible else None,
         joint=joint/eligible if eligible else None,
         top_output_mass=max(Counter(o.raw for o in observations.values()).values())/n,
         retained=sorted(correct))
+    if track_bytes:
+        result["byte_tracking"]=summarize(items, observations)
+        current={k:v for k,v in items.items() if (k-1)//100==(max(items)-1)//100}
+        result["current_set_byte_tracking"]=summarize(current,{k:observations[k] for k in current})
+    return result
 def adapt_rate(rate,history):
     if not .005<=rate<=.04:raise ValueError("rate")
     if len(history)<50:return rate

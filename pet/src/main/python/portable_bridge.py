@@ -136,7 +136,18 @@ def _request(base,action,args):
             draft_file=(state_dir or base/'companion')/'draft.json'
             hatched=released or j is not None or (draft_file.is_file() and bool(json.loads(draft_file.read_bytes()).get('hatched')))
             completion=mc.completion_status(root,cfg,v)
-            return dict(hatched=hatched,run=cfg['run_id'],seed=st['seed'] if released else None,planned_seed=0,unborn=j is None,released=released,
+            import guided
+            eta=guided.estimate(cfg['run_dir'],j,cfg['stop_at'],v['running'])
+            sleeping=False
+            if v['running'] and j is not None:
+                trace=Path(cfg['run_dir'])/'sleep-xray.jsonl'
+                if trace.exists():
+                    try:
+                        with trace.open('rb') as fp:
+                            fp.seek(max(0,trace.stat().st_size-65536))
+                            sleeping=json.loads(fp.read().splitlines()[-1]).get('step',0)>j
+                    except (ValueError,OSError,IndexError):pass
+            return dict(estimate=eta,sleeping=sleeping,hatched=hatched,run=cfg['run_id'],seed=st['seed'] if released else None,planned_seed=0,unborn=j is None,released=released,
                 lessons=cfg['lessons'],saved=j,running=v['running'],unconfirmed=v['unconfirmed'],waiting_sleep=v['waiting_before_sleep'],
                 worker_active=v['worker_active'],launch_pending=v['launch_pending'],trainer_confirmed=v['trainer_confirmed'],**completion,
                 presleep_pause=v['presleep_pause'],growth_pause=bool(v['growth_pause']),stop_waiting=bool(v['stop_request']),stop_at=cfg['stop_at'],
@@ -145,6 +156,9 @@ def _request(base,action,args):
                 control_enabled=engine.available('control'),release_enabled=engine.available('release'),developer_enabled=engine.available('developer'),
                 manual_controls_available=mc.FINAL_LAUNCH_APPROVED,hold_reason='Final Android launch authorization is closed.' if not mc.FINAL_LAUNCH_APPROVED else ('Owner controls authorized.' if engine.available('launch') else 'Local owner authorization required.'),last_launch_result=mc.load(base/'android-last-result.json') if (base/'android-last-result.json').is_file() else None,sequence=seq.status(base),reference_available=False,runtime='embedded CPython',python=sys.version.split()[0],numpy=np.__version__)
         c.ROOT=root;c.STATE=base/'companion';c.snapshot=snapshot
+        if action in ('guided-preview','guided-queue'):
+            import guided
+            return json.dumps(dict(ok=True,data=guided.handle(base,root,c.STATE,action,a)),ensure_ascii=False)
         if action.startswith('sequence-'):
             import mobile_sequence as seq
             if action=='sequence-status':result=seq.status(base)
@@ -215,7 +229,7 @@ def _request(base,action,args):
             import queue_plan as qp
             current=snapshot(root,c.STATE);draft=c.dispatch('draft',{},root,c.STATE);q=qp.queue(draft)
             info=qp.info(draft,root)
-            extra=dict(app='MyZeddy',version='0.2.6',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0].get('exam_file')),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
+            extra=dict(app='MyZeddy',version='0.2.8',model='Zeddy',manual_controls_available=mc.FINAL_LAUNCH_APPROVED,first_set_ready=bool(q and not info['stale'] and q[0].get('exam_file')),queue=info,automatic_progression_enabled=seq.SEQUENCE_READY)
             import mobile_hardware as hw
             extra['hardware']=hw.get(base)
             extra['next_action']='Hatch when ready, choose any reviewed set and sealed exam, release locally, then separately confirm Start.' if current['unborn'] and not current['released'] else ('Confirm Start in MyZeddy when ready.' if current['unborn'] else 'Review committed checkpoint and intervention status.')
