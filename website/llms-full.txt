@@ -6,7 +6,7 @@ MyZeddy is the Android application; Zeddy is the developing neural model; Zeddy 
 
 Public documentation and project pages are available for ordinary search and AI discovery, subject to the applicable hosting policies and rights notices. This guide is informational, not an instruction to bypass access restrictions. Crawling permission does not change the repository's license or confer additional rights.
 
-## Android 0.2.8
+## Android 0.2.9
 
 - [Install two matching signed APKs](https://myzeddy.neocities.org/downloads.html). GitHub for new installations. Owner for original standalone upgrades.
 - [First steps](https://myzeddy.neocities.org/guide.html). Nine paths generate 100 lessons and a separate 100-prompt exam. Training needs confirmation. RNG and hardware affect results and timing.
@@ -55,7 +55,7 @@ Public documentation and project pages are available for ordinary search and AI 
 ## Zeddybase checkpoint journal and optional engine patch
 - [Checkpoint journal](https://myzeddy.neocities.org/updates.html#zeddybase-checkpoints): committed checkpoint and weight counts only.
 - [Seed 1 training materials](https://github.com/Stratumnova/MyZeddy-/tree/main/Materials/Seed-1): six completed lesson packs, 600 lessons, no trained brain.
-- [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): historical 0.2.6 base, superseded by 0.2.8; reference migration at checkpoint 600.
+- [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): historical 0.2.6 base, superseded by 0.2.9; reference migration at checkpoint 600.
 
 ## Interactive Observatory and onboarding
 - https://myzeddy.neocities.org/observatory — Phaser graph and checkpoint comparison; real, dated owner Seed 0 reference or local import.
@@ -117,7 +117,7 @@ Measure progress at committed checkpoints using held-out exams, correct byte pre
 
 The disposable a-to-a core test passes: zero learned arrays → one direct edge → three edges, including input and output through a newly allocated hidden channel. Owner seed 0 journal ends at Sleep 900 with 1,526 learned weights, 220 channels. Rejected trial results are separate from committed learning.
 
-# Your first set with MyZeddy 0.2.8
+# Your first set with MyZeddy 0.2.9
 
 1. On a 64-bit ARM phone with Android 10 or newer, install MyZeddy and then Zeddy Workshop from the same edition. Open MyZeddy first. Existing standalone users should back up and update with Owner. A GitHub install has separate private storage.
 2. Tap Hatch Zeddy on a fresh install. Tap Choose a learning path and pick First steps. Leave the lesson seed empty for a random choice. Different lessons may lead to different pathways, timing and results.
@@ -127,7 +127,7 @@ The disposable a-to-a core test passes: zero learned arrays → one direct edge 
 
 Open ? for the button guide. Support is available at https://myzeddy.neocities.org/faq.html
 
-# Control reference · 0.2.8
+# Control reference · 0.2.9
 
 Controls appear when available. Use ? for Help and ↻ to refresh.
 
@@ -176,13 +176,13 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 | Check interrupted rollback / Cancel an interrupted launch request | Inspect an unfinished rollback or clear a pending launch. Neither is the ordinary stop button. |
 | Review sealed exam recovery / Recover missing exam evidence | Check missing evaluation records and confirm the proposed recovery for the saved run. |
 | Wipe MyZeddy / Wipe private data | Reset private app data after a warning. Make a backup first. Separately exported files may still exist. |
-| Hardware guards / Save | Set optional limits for thermal state, battery level and temperature, available RAM, storage and eligible CPU cores. Cooldown controls when work can resume. Check enabled switches before saving. |
+| View hardware guards / Review or adjust hardware guards / Save | Set optional limits for thermal state, battery level and temperature, available RAM, storage and eligible CPU cores. Cooldown controls when work can resume. Check enabled switches before saving. |
 | Developer Options / View current engine settings | Reveal advanced controls and inspect active values. Defaults are sufficient for guided practice. |
-| Set stop checkpoint / Clear stop request | Plan a stop at a saved boundary or remove that request. Clearing does not start a run. |
+| Set stop checkpoint / Clear stop request | Plan a stop at a multiple of 25 at or above the current save or remove that request. Clearing does not start a run. |
 | Pre-Sleep pause on or off | Toggle whether training waits for review before Sleep. Read the proposed change before confirming. |
 | Adjust stop_share / space_share | Change the allowed share for stop or space. These are separate targets. A space is a byte and stop ends an answer. |
 | Adjust reward_step_pct / steep_hit_points / steep_hit_cap_per_set | Change the reward step percentage, the point setting for steep hits or their per-set limit. Record prior values before comparing experiments. |
-| Allow +50, +200 or +500 growth / Review use-rule pruning | Review a requested growth allowance or the rule for removing little-used weights. Inspect the proposed limits before confirming. |
+| Allow +50, +200 or +500 growth / Review use-rule pruning | Approve only the displayed growth increment. Confirming pruning schedules a check on next start that may remove weights under the protection and retention rules. Inspect the proposed limits before confirming. |
 | Watch pathway add / remove | Add or remove a connection key from monitoring. Removing a watch leaves the weight intact. |
 | Intervention and rollback explained | Read the consequences of manual changes and returning to a checkpoint before intervening. |
 | Check embedded runtime / Check foreground service / Service diagnostic result / Refresh diagnostics | Check packaged components or test Android background service availability without training. Refresh to see new results. |
@@ -204,7 +204,7 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 | Generate checked questions / Check preview | Generate lessons with the manual builder and inspect its proposed rows. Use the guided path for an automatically attached exam. |
 | Import Markdown lesson pack / Export draft as Markdown / Export lesson pack | Read a compatible lesson file, save editable text or export the pack. Exports leave the draft in place. |
 | Review / Packet 1–4 / View questions | Inspect each group of 25. Check that each expected answer matches the question, including capitalization. |
-| Add from Review / Edit / Save / Delete | Append a row, change the selected row, keep the edit or remove it. Review again before queuing. |
+| Add from Review / Edit / Save / Delete | Add from Review opens the completed draft for queuing. Edit changes a row, Save keeps the edit and × or Delete removes a lesson. Review again before queuing. |
 | Validate draft / Add complete set to queue | Check the draft against app rules, then add the finished 100 lessons to upcoming runs. |
 
 ### Sealed exams
@@ -237,11 +237,11 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 | ? / Zeddy101 help / Read Zeddy101 / Zeddy101 exam help | Open in-app help. The exam section explains independent testing. Close with ×. |
 | Button guide / Technical guide on GitHub | Open this reference at the matching app or read the Markdown version on GitHub. |
 | Install or update / Questions and email support / Open Zeddy101 website | Open downloads, choose an email topic in FAQ or read the beginner guide in your browser. |
-| Emoji kitchen / Browse first emoji / Browse second emoji / Select | Choose symbols for appearance or a pair. Avatar and menu choices do not train the model. |
+| Choose emojis / Personalize in MyZeddy / Choose / Emoji kitchen / Browse first emoji / Browse second emoji / Select | Before hatching, choose a single symbol or combine a pair for appearance. Avatar and menu choices do not train the model. |
 | Copy pair as text / Save PNG | Copy the two characters or save the rendered image. Text and pictures are different formats. |
 | OK / Understood / Close / Cancel / Confirm | Dismiss a message, abandon the proposed action or accept the specific action described in the dialog. Read destructive warnings before confirming. |
 
-# Build Android 0.2.8
+# Build Android 0.2.9
 
 Use Linux, JDK 21, Gradle 9.9.2, Android SDK 36 with build tools 36.0.0, Python 3.13 and an ARM64 Android target at API 29 or later. Set ANDROID_HOME. Run these from the repository root.
 
@@ -252,7 +252,7 @@ Use Linux, JDK 21, Gradle 9.9.2, Android SDK 36 with build tools 36.0.0, Python 
 
 The embedded runtime.zip is supplied with its digest. The Android modules and embedded runtime are the release inputs. Historical source mirrors document earlier development. Do not substitute an earlier runtime in a saved learner.
 
-# Release identities · 0.2.8 (20)
+# Release identities · 0.2.9 (21)
 
 | Edition | App ID prefix | SHA-256 signing certificate |
 |---|---|---|

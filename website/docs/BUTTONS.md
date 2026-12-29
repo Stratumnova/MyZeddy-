@@ -1,4 +1,4 @@
-# Control reference · 0.2.8
+# Control reference · 0.2.9
 
 Controls appear when available. Use ? for Help and ↻ to refresh.
 
@@ -47,13 +47,13 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 | Check interrupted rollback / Cancel an interrupted launch request | Inspect an unfinished rollback or clear a pending launch. Neither is the ordinary stop button. |
 | Review sealed exam recovery / Recover missing exam evidence | Check missing evaluation records and confirm the proposed recovery for the saved run. |
 | Wipe MyZeddy / Wipe private data | Reset private app data after a warning. Make a backup first. Separately exported files may still exist. |
-| Hardware guards / Save | Set optional limits for thermal state, battery level and temperature, available RAM, storage and eligible CPU cores. Cooldown controls when work can resume. Check enabled switches before saving. |
+| View hardware guards / Review or adjust hardware guards / Save | Set optional limits for thermal state, battery level and temperature, available RAM, storage and eligible CPU cores. Cooldown controls when work can resume. Check enabled switches before saving. |
 | Developer Options / View current engine settings | Reveal advanced controls and inspect active values. Defaults are sufficient for guided practice. |
-| Set stop checkpoint / Clear stop request | Plan a stop at a saved boundary or remove that request. Clearing does not start a run. |
+| Set stop checkpoint / Clear stop request | Plan a stop at a multiple of 25 at or above the current save or remove that request. Clearing does not start a run. |
 | Pre-Sleep pause on or off | Toggle whether training waits for review before Sleep. Read the proposed change before confirming. |
 | Adjust stop_share / space_share | Change the allowed share for stop or space. These are separate targets. A space is a byte and stop ends an answer. |
 | Adjust reward_step_pct / steep_hit_points / steep_hit_cap_per_set | Change the reward step percentage, the point setting for steep hits or their per-set limit. Record prior values before comparing experiments. |
-| Allow +50, +200 or +500 growth / Review use-rule pruning | Review a requested growth allowance or the rule for removing little-used weights. Inspect the proposed limits before confirming. |
+| Allow +50, +200 or +500 growth / Review use-rule pruning | Approve only the displayed growth increment. Confirming pruning schedules a check on next start that may remove weights under the protection and retention rules. Inspect the proposed limits before confirming. |
 | Watch pathway add / remove | Add or remove a connection key from monitoring. Removing a watch leaves the weight intact. |
 | Intervention and rollback explained | Read the consequences of manual changes and returning to a checkpoint before intervening. |
 | Check embedded runtime / Check foreground service / Service diagnostic result / Refresh diagnostics | Check packaged components or test Android background service availability without training. Refresh to see new results. |
@@ -75,7 +75,7 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 | Generate checked questions / Check preview | Generate lessons with the manual builder and inspect its proposed rows. Use the guided path for an automatically attached exam. |
 | Import Markdown lesson pack / Export draft as Markdown / Export lesson pack | Read a compatible lesson file, save editable text or export the pack. Exports leave the draft in place. |
 | Review / Packet 1–4 / View questions | Inspect each group of 25. Check that each expected answer matches the question, including capitalization. |
-| Add from Review / Edit / Save / Delete | Append a row, change the selected row, keep the edit or remove it. Review again before queuing. |
+| Add from Review / Edit / Save / Delete | Add from Review opens the completed draft for queuing. Edit changes a row, Save keeps the edit and × or Delete removes a lesson. Review again before queuing. |
 | Validate draft / Add complete set to queue | Check the draft against app rules, then add the finished 100 lessons to upcoming runs. |
 
 ### Sealed exams
@@ -108,6 +108,6 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 | ? / Zeddy101 help / Read Zeddy101 / Zeddy101 exam help | Open in-app help. The exam section explains independent testing. Close with ×. |
 | Button guide / Technical guide on GitHub | Open this reference at the matching app or read the Markdown version on GitHub. |
 | Install or update / Questions and email support / Open Zeddy101 website | Open downloads, choose an email topic in FAQ or read the beginner guide in your browser. |
-| Emoji kitchen / Browse first emoji / Browse second emoji / Select | Choose symbols for appearance or a pair. Avatar and menu choices do not train the model. |
+| Choose emojis / Personalize in MyZeddy / Choose / Emoji kitchen / Browse first emoji / Browse second emoji / Select | Before hatching, choose a single symbol or combine a pair for appearance. Avatar and menu choices do not train the model. |
 | Copy pair as text / Save PNG | Copy the two characters or save the rendered image. Text and pictures are different formats. |
 | OK / Understood / Close / Cancel / Confirm | Dismiss a message, abandon the proposed action or accept the specific action described in the dialog. Read destructive warnings before confirming. |

@@ -1,0 +1,44 @@
+name: Publish verified 0.2.9 pair
+on:
+  push:
+    branches: [release/0.2.8]
+    paths: ['.github/workflows/release-029.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover signed builds and check pinned hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xdelta3
+          git fetch --depth=1 origin a1959a44f48900525b638830eb89de9d35b7a007
+          git checkout FETCH_HEAD -- delivery
+          cat delivery/chunk* >delivery/MyZeddy-Owner.apk.delta
+          gh api repos/Stratumnova/MyZeddy-/actions/artifacts/18187238996/zip > unsigned.zip
+          echo "756941981d4db53b82aa2841f0667b3609fc5ea6abbf6382e9b84f21ecce3328  unsigned.zip" | sha256sum -c -
+          unzip -q unsigned.zip -d ci
+          mkdir dist
+          for edition in GitHub Owner; do
+            for module in pet school; do
+              app=MyZeddy
+              if [ "$module" = school ]; then app=ZeddyWorkshop; fi
+              name=$app-$edition.apk
+              xdelta3 -d -s "$(find "ci/$module" -name '*.apk' -print -quit)" "delivery/$name.delta" "dist/$name"
+            done
+          done
+          python3 tools/paired_zip.py dist
+          tail -6 releases/SHA256SUMS.txt >dist/SHA256SUMS.txt
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          for file in dist/*.apk; do "$signer" verify --print-certs "$file"; done
+      - name: Publish verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v0.2.9 --target "$GITHUB_SHA" --title "MyZeddy 0.2.9 · Guided first lessons" --notes-file releases/0.2.9.md dist/*.apk dist/*.zip dist/SHA256SUMS.txt

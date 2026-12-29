@@ -2,13 +2,13 @@
 
 A sparse recurrent byte-level engine starts with an empty learned parameter dictionary. Direct, input, recurrent and output edges appear during learning. Inspect the [engine](source-engine/src/core/raw_sparse_engine.py), [zero-weight verification](docs/ZERO-WEIGHT-VERIFICATION.md), [architecture](docs/ARCHITECTURE.md) and [model card](MODEL_CARD.md).
 
-## Android 0.2.8 · ARM64 · Android 10+
+## Android 0.2.9 · ARM64 · Android 10+
 
-[First run](https://myzeddy.neocities.org/guide.html) · [Every button](docs/BUTTONS.md) · [Signed release](https://github.com/Stratumnova/MyZeddy-/releases/tag/v0.2.8) · [Checksums](releases/SHA256SUMS.txt)
+[First run](https://myzeddy.neocities.org/guide.html) · [Every button](docs/BUTTONS.md) · [Signed release](https://github.com/Stratumnova/MyZeddy-/releases/tag/v0.2.9) · [Checksums](releases/SHA256SUMS.txt)
 
-**GitHub Edition** · New installation · [MyZeddy APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/MyZeddy-GitHub.apk) · [Workshop APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/ZeddyWorkshop-GitHub.apk)
+**GitHub Edition** · New installation · [MyZeddy APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/MyZeddy-GitHub.apk) · [Workshop APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/ZeddyWorkshop-GitHub.apk)
 
-**Owner Edition** · Update original standalone apps in place · [MyZeddy APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/MyZeddy-Owner.apk) · [Workshop APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.8/ZeddyWorkshop-Owner.apk)
+**Owner Edition** · Update original standalone apps in place · [MyZeddy APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/MyZeddy-Owner.apk) · [Workshop APK](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/ZeddyWorkshop-Owner.apk)
 
 Keep each pair together. Each edition has its own package IDs, certificate and private learner. [Installation details](docs/DOWNLOADS.md).
 
@@ -35,4 +35,3 @@ MyZeddy is an email-first project. No Discord, chat room or community account is
 - **Training:** [myzeddy.home+training@gmail.com](mailto:myzeddy.home+training@gmail.com) — Contribute lesson packs, vocabulary, curriculum ideas, independent exam methodology or training research.
 
 To join the project, use Development or Training. Do not send passwords, API keys, private restore backups, sensitive training information or sealed exam questions and answers. [Contact guide and FAQ](https://myzeddy.neocities.org/faq#contact).
-

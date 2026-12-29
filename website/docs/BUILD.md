@@ -1,4 +1,4 @@
-# Build Android 0.2.8
+# Build Android 0.2.9
 
 Use Linux, JDK 21, Gradle 9.9.2, Android SDK 36 with build tools 36.0.0, Python 3.13 and an ARM64 Android target at API 29 or later. Set ANDROID_HOME. Run these from the repository root.
 

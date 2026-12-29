@@ -1,4 +1,4 @@
-# MyZeddy website · 0.2.8
+# MyZeddy website · 0.2.9
 
 [First lessons](guide.html) · [Install](downloads.html) · [All controls](buttons.html) · [Observatory](observatory.html) · [Source](https://github.com/Stratumnova/MyZeddy-)
 

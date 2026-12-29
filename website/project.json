@@ -35,7 +35,7 @@
     }
   ],
   "platform": "Android 10+ ARM64",
-  "base_release": "0.2.8",
+  "base_release": "0.2.9",
   "optional_patch": null,
   "download_price_usd": 0,
   "rights": "Source-visible and unlicensed except third-party notices; free download does not grant open-source rights.",
@@ -75,5 +75,5 @@
   ],
   "button_guide": "https://myzeddy.neocities.org/buttons.html",
   "first_run": "https://myzeddy.neocities.org/guide.html",
-  "signed_release": "https://github.com/Stratumnova/MyZeddy-/releases/tag/v0.2.8"
+  "signed_release": "https://github.com/Stratumnova/MyZeddy-/releases/tag/v0.2.9"
 }
