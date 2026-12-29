@@ -1,1 +1,88 @@
-{"schema":"myzeddy-research-index-v1","sources":["https://myzeddy.neocities.org/research","https://myzeddy.neocities.org/updates","https://myzeddy.neocities.org/docs/RESEARCH-HISTORY.md","https://myzeddy.neocities.org/docs/ARCHITECTURE.md","https://myzeddy.neocities.org/docs/SEALED-EXAMS.md","https://myzeddy.neocities.org/docs/OBSERVATORY-PATHWAYS.md"],"reference":{"source":"https://myzeddy.neocities.org/assets/explorer/owner-reference.zip","source_sha256":"7402dfded6820adbd037959f50d46eeaab73075c306847f350632690631d3db4","captured_utc":"2026-12-28T21:48:09.048760+00:00","seed":0,"checkpoint":875,"checkpoint_sha256":"87b8ba04ceb3f9d421e19f121fdba365181745f30bc350de6d2e34474af0cfb5","scope":"Dated, published committed owner reference; not live, not a restore backup."},"milestones":[{"checkpoint":300,"weights":586},{"checkpoint":400,"weights":820},{"checkpoint":500,"weights":1012},{"checkpoint":600,"weights":1206},{"checkpoint":700,"weights":1407},{"checkpoint":800,"weights":1503},{"checkpoint":875,"weights":1527},{"checkpoint":900,"weights":1526,"scope":"aggregate inventory only"}],"limitations":["Not a live feed","No private exam prompts or answers","Connectivity not mastery","No claim of independent benchmark performance"],"latest_committed_aggregate":{"checkpoint":900,"weights":1526,"hidden_width":220,"families":{"d":671,"o":283,"i":426,"r":146},"positive":1346,"negative":180,"stop_paths":88,"status":"committed aggregate inventory","observed_utc":"2026-12-29T05:31:29.910739+00:00","source_description":"Owner-exported committed brain inventory; file modification time is observation date, not exact checkpoint commit time. Only aggregates published; full map remains checkpoint 875.","full_map_checkpoint":875}}
+{
+  "schema": "myzeddy-research-index-v1",
+  "sources": [
+    "https://myzeddy.neocities.org/research",
+    "https://myzeddy.neocities.org/updates",
+    "https://myzeddy.neocities.org/docs/RESEARCH-HISTORY.md",
+    "https://myzeddy.neocities.org/docs/ARCHITECTURE.md",
+    "https://myzeddy.neocities.org/docs/SEALED-EXAMS.md",
+    "https://myzeddy.neocities.org/docs/OBSERVATORY-PATHWAYS.md",
+    "https://myzeddy.neocities.org/zero-weight-verification",
+    "https://myzeddy.neocities.org/zeddybase-updates",
+    "https://myzeddy.neocities.org/docs/verify_zero_weights.py.txt",
+    "https://myzeddy.neocities.org/docs/ZERO-WEIGHT-VERIFICATION.md",
+    "https://myzeddy.neocities.org/docs/ZEDDYBASE-UPDATES.md",
+    "https://myzeddy.neocities.org/data/research/zero-weight-proof.json",
+    "https://myzeddy.neocities.org/data/research/zeddybase-journal.json"
+  ],
+  "reference": {
+    "source": "https://myzeddy.neocities.org/assets/explorer/owner-reference.zip",
+    "source_sha256": "7402dfded6820adbd037959f50d46eeaab73075c306847f350632690631d3db4",
+    "captured_utc": "2026-12-28T21:48:09.048760+00:00",
+    "seed": 0,
+    "checkpoint": 875,
+    "checkpoint_sha256": "87b8ba04ceb3f9d421e19f121fdba365181745f30bc350de6d2e34474af0cfb5",
+    "scope": "Dated, published committed owner reference; not live, not a restore backup."
+  },
+  "milestones": [
+    {
+      "checkpoint": 300,
+      "weights": 586
+    },
+    {
+      "checkpoint": 400,
+      "weights": 820
+    },
+    {
+      "checkpoint": 500,
+      "weights": 1012
+    },
+    {
+      "checkpoint": 600,
+      "weights": 1206
+    },
+    {
+      "checkpoint": 700,
+      "weights": 1407
+    },
+    {
+      "checkpoint": 800,
+      "weights": 1503
+    },
+    {
+      "checkpoint": 875,
+      "weights": 1527
+    },
+    {
+      "checkpoint": 900,
+      "weights": 1526,
+      "scope": "aggregate inventory only"
+    }
+  ],
+  "limitations": [
+    "Not a live feed",
+    "No private exam prompts or answers",
+    "Connectivity not mastery",
+    "No claim of independent benchmark performance"
+  ],
+  "latest_committed_aggregate": {
+    "checkpoint": 900,
+    "weights": 1526,
+    "hidden_width": 220,
+    "families": {
+      "d": 671,
+      "o": 283,
+      "i": 426,
+      "r": 146
+    },
+    "positive": 1346,
+    "negative": 180,
+    "stop_paths": 88,
+    "status": "committed aggregate inventory",
+    "observed_utc": "2026-12-29T05:31:29.910739+00:00",
+    "source_description": "Owner-exported committed brain inventory; file modification time is observation date, not exact checkpoint commit time. Only aggregates published; full map remains checkpoint 875.",
+    "full_map_checkpoint": 875
+  },
+  "zero_weight_proof": "https://myzeddy.neocities.org/data/research/zero-weight-proof.json",
+  "zeddybase_journal": "https://myzeddy.neocities.org/data/research/zeddybase-journal.json"
+}

@@ -10,6 +10,12 @@
 
 **Crawler and AI documentation:** [Project map (`llms.txt`)](llms.txt) · [Website crawler map](https://myzeddy.neocities.org/llms.txt) · [Sitemap](https://myzeddy.neocities.org/sitemap.xml)
 
+
+## Reproducible zero-weight proof and Zeddybase research journal
+
+- [Zero-weight verification](docs/ZERO-WEIGHT-VERIFICATION.md) · [runnable Python test](docs/verify_zero_weights.py) · [recorded results](data/research/zero-weight-proof.json) · [website proof](https://myzeddy.neocities.org/zero-weight-verification.html).
+- [Zeddybase updates through Sleep 900](docs/ZEDDYBASE-UPDATES.md) · [structured journal](data/research/zeddybase-journal.json) · [website journal](https://myzeddy.neocities.org/zeddybase-updates.html).
+
 ## Public website and screenshots
 
 - [Interactive Observatory](https://myzeddy.neocities.org/observatory.html) — actual Seed 0 reference at checkpoint 875, 1,527 allocated pathways, 25 committed snapshots (the newer checkpoint 900 aggregate is 1,526 weights); visitors can load their own scan locally.

@@ -1,1 +1,130 @@
-{"schema":"myzeddy-ai-index-v1","entries":[{"question":"What is MyZeddy?","answer":"An Android AI training system with a model called Zeddy and a companion curriculum editor called Zeddy Workshop. Seed 0 starts with zero learned weights.","sources":["https://myzeddy.neocities.org/","https://myzeddy.neocities.org/docs/MODEL_CARD.md"]},{"question":"Is it a free zero-weight AI model?","answer":"The Seed 0 apps are free to download. They begin with zero learned weights; the engine and optional curriculum are supplied. It is source-visible, not an open-source licensed distribution.","sources":["https://myzeddy.neocities.org/downloads","https://myzeddy.neocities.org/docs/LICENSE"]},{"question":"Where is the source code?","answer":"The GitHub repository contains Android UI, sparse recurrent engine, build tools and documentation.","sources":["https://github.com/Stratumnova/MyZeddy-","https://myzeddy.neocities.org/docs/BUILD.md"]},{"question":"How do I install and train it?","answer":"Install both signed ARM64 Android 10+ APKs; follow Zeddy101 and use Workshop to create lessons. Hatch and authorize training yourself.","sources":["https://myzeddy.neocities.org/downloads","https://myzeddy.neocities.org/app-walkthrough","https://myzeddy.neocities.org/zeddy101","https://myzeddy.neocities.org/docs/START-HERE.md"]},{"question":"Does it need an outside AI or terminal?","answer":"No outside AI, root or terminal is required for standalone Android use; optional assistant access is owner-authorized.","sources":["https://myzeddy.neocities.org/docs/CONNECT-AN-AI.md","https://myzeddy.neocities.org/docs/START-HERE.md"]},{"question":"How does it learn?","answer":"It processes raw UTF-8 bytes with a distinct STOP action; sparse direct, input, recurrent and output weights grow and are trained. Sleep tries consolidation under guards.","sources":["https://myzeddy.neocities.org/docs/ARCHITECTURE.md","https://myzeddy.neocities.org/research"]},{"question":"How do I inspect pathways?","answer":"Open Observatory, choose a checkpoint and baseline, filter by family or sign, select nodes or edges, or download the non-canvas data files.","sources":["https://myzeddy.neocities.org/observatory","https://myzeddy.neocities.org/observatory-xray","https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/README.md"]},{"question":"Does a pathway prove knowledge?","answer":"No. Connectivity, exposure, correct bytes, complete answers and autonomous STOP are separate measurements.","sources":["https://myzeddy.neocities.org/docs/MODEL_CARD.md","https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/methodology.md"]},{"question":"What research is public?","answer":"Published research history, dated checkpoint counts and a sanitized owner reference including checkpoint 875. This is not a live run or a benchmark claim.","sources":["https://myzeddy.neocities.org/research","https://myzeddy.neocities.org/updates","https://myzeddy.neocities.org/research-index.json","https://myzeddy.neocities.org/checkpoints.json"]},{"question":"How are exams kept separate?","answer":"Use independently authored unseen prompts and keep the exam separate from training. The supplied exam bank is protocol-isolated, not encrypted.","sources":["https://myzeddy.neocities.org/exams","https://myzeddy.neocities.org/docs/SEALED-EXAMS.md"]},{"question":"How can I contact or join the project?","answer":"Email the project using the questions, help, info, dev or training aliases. No Discord or chat room is required.","sources":["https://myzeddy.neocities.org/faq#contact","https://myzeddy.neocities.org/project.json"]},{"question":"How long does it take to train Zeddy?","answer":"There is no fixed completion time. Seed 0 starts with zero learned weights, so even a single correct answer or reliable STOP must be learned. Early short lessons can run quickly; later sets of the same size may take longer because more pathways must be evaluated and updated, prompts may have more bytes, and Sleep may replay older lessons, test candidate changes and check retention. Device speed, settings and the amount and difficulty of training also matter. In conventional machine learning, an epoch is one complete pass through a training dataset. MyZeddy uses incremental lesson training plus selective replay and guarded consolidation during Sleep. Replay serves a similar purpose to repeated training passes, but a Sleep cycle is not necessarily a full epoch: it may revisit only a subset, conduct multiple trials, or reject changes. An increase in work can be necessary to maintain earlier learning while adding new skills; longer runtime alone does not prove learning, and not every set must take longer. Measure progress at committed checkpoints using held-out exams, correct byte prefixes, autonomous answers and learned STOP. Choose a small milestone, train, inspect and repeat; do not assume a particular weight count or number of hours guarantees fluent conversation.","sources":["https://myzeddy.neocities.org/faq#training-time","https://myzeddy.neocities.org/docs/ARCHITECTURE.md"]},{"question":"What is the latest public owner checkpoint?","answer":"The latest committed aggregate inventory is checkpoint 900 with 1,526 weights and 220 hidden channels. The full interactive scan remains checkpoint 875.","sources":["https://myzeddy.neocities.org/data/seed-0/checkpoint-0900/summary.json","https://myzeddy.neocities.org/updates#zeddybase-checkpoints"]}]}
+{
+  "schema": "myzeddy-ai-index-v1",
+  "entries": [
+    {
+      "question": "What is MyZeddy?",
+      "answer": "An Android AI training system with a model called Zeddy and a companion curriculum editor called Zeddy Workshop. Seed 0 starts with zero learned weights.",
+      "sources": [
+        "https://myzeddy.neocities.org/",
+        "https://myzeddy.neocities.org/docs/MODEL_CARD.md"
+      ]
+    },
+    {
+      "question": "Is it a free zero-weight AI model?",
+      "answer": "The Seed 0 apps are free to download. They begin with zero learned weights; the engine and optional curriculum are supplied. It is source-visible, not an open-source licensed distribution.",
+      "sources": [
+        "https://myzeddy.neocities.org/downloads",
+        "https://myzeddy.neocities.org/docs/LICENSE"
+      ]
+    },
+    {
+      "question": "Where is the source code?",
+      "answer": "The GitHub repository contains Android UI, sparse recurrent engine, build tools and documentation.",
+      "sources": [
+        "https://github.com/Stratumnova/MyZeddy-",
+        "https://myzeddy.neocities.org/docs/BUILD.md"
+      ]
+    },
+    {
+      "question": "How do I install and train it?",
+      "answer": "Install both signed ARM64 Android 10+ APKs; follow Zeddy101 and use Workshop to create lessons. Hatch and authorize training yourself.",
+      "sources": [
+        "https://myzeddy.neocities.org/downloads",
+        "https://myzeddy.neocities.org/app-walkthrough",
+        "https://myzeddy.neocities.org/zeddy101",
+        "https://myzeddy.neocities.org/docs/START-HERE.md"
+      ]
+    },
+    {
+      "question": "Does it need an outside AI or terminal?",
+      "answer": "No outside AI, root or terminal is required for standalone Android use; optional assistant access is owner-authorized.",
+      "sources": [
+        "https://myzeddy.neocities.org/docs/CONNECT-AN-AI.md",
+        "https://myzeddy.neocities.org/docs/START-HERE.md"
+      ]
+    },
+    {
+      "question": "How does it learn?",
+      "answer": "It processes raw UTF-8 bytes with a distinct STOP action; sparse direct, input, recurrent and output weights grow and are trained. Sleep tries consolidation under guards.",
+      "sources": [
+        "https://myzeddy.neocities.org/docs/ARCHITECTURE.md",
+        "https://myzeddy.neocities.org/research"
+      ]
+    },
+    {
+      "question": "How do I inspect pathways?",
+      "answer": "Open Observatory, choose a checkpoint and baseline, filter by family or sign, select nodes or edges, or download the non-canvas data files.",
+      "sources": [
+        "https://myzeddy.neocities.org/observatory",
+        "https://myzeddy.neocities.org/observatory-xray",
+        "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/README.md"
+      ]
+    },
+    {
+      "question": "Does a pathway prove knowledge?",
+      "answer": "No. Connectivity, exposure, correct bytes, complete answers and autonomous STOP are separate measurements.",
+      "sources": [
+        "https://myzeddy.neocities.org/docs/MODEL_CARD.md",
+        "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/methodology.md"
+      ]
+    },
+    {
+      "question": "What research is public?",
+      "answer": "Published research history, dated checkpoint counts and a sanitized owner reference including checkpoint 875. This is not a live run or a benchmark claim.",
+      "sources": [
+        "https://myzeddy.neocities.org/research",
+        "https://myzeddy.neocities.org/updates",
+        "https://myzeddy.neocities.org/research-index.json",
+        "https://myzeddy.neocities.org/checkpoints.json"
+      ]
+    },
+    {
+      "question": "How are exams kept separate?",
+      "answer": "Use independently authored unseen prompts and keep the exam separate from training. The supplied exam bank is protocol-isolated, not encrypted.",
+      "sources": [
+        "https://myzeddy.neocities.org/exams",
+        "https://myzeddy.neocities.org/docs/SEALED-EXAMS.md"
+      ]
+    },
+    {
+      "question": "How can I contact or join the project?",
+      "answer": "Email the project using the questions, help, info, dev or training aliases. No Discord or chat room is required.",
+      "sources": [
+        "https://myzeddy.neocities.org/faq#contact",
+        "https://myzeddy.neocities.org/project.json"
+      ]
+    },
+    {
+      "question": "How long does it take to train Zeddy?",
+      "answer": "There is no fixed completion time. Seed 0 starts with zero learned weights, so even a single correct answer or reliable STOP must be learned. Early short lessons can run quickly; later sets of the same size may take longer because more pathways must be evaluated and updated, prompts may have more bytes, and Sleep may replay older lessons, test candidate changes and check retention. Device speed, settings and the amount and difficulty of training also matter. In conventional machine learning, an epoch is one complete pass through a training dataset. MyZeddy uses incremental lesson training plus selective replay and guarded consolidation during Sleep. Replay serves a similar purpose to repeated training passes, but a Sleep cycle is not necessarily a full epoch: it may revisit only a subset, conduct multiple trials, or reject changes. An increase in work can be necessary to maintain earlier learning while adding new skills; longer runtime alone does not prove learning, and not every set must take longer. Measure progress at committed checkpoints using held-out exams, correct byte prefixes, autonomous answers and learned STOP. Choose a small milestone, train, inspect and repeat; do not assume a particular weight count or number of hours guarantees fluent conversation.",
+      "sources": [
+        "https://myzeddy.neocities.org/faq#training-time",
+        "https://myzeddy.neocities.org/docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "question": "What is the latest public owner checkpoint?",
+      "answer": "The latest committed aggregate inventory is checkpoint 900 with 1,526 weights and 220 hidden channels. The full interactive scan remains checkpoint 875.",
+      "sources": [
+        "https://myzeddy.neocities.org/data/seed-0/checkpoint-0900/summary.json",
+        "https://myzeddy.neocities.org/updates#zeddybase-checkpoints"
+      ]
+    },
+    {
+      "question": "Can MyZeddy actually start from zero learned weights?",
+      "answer": "Yes, the pinned sparse base engine test verifies an empty parameter dictionary, width 0, optimizer 0, meta-only archive, then direct and hidden-edge growth (0 → 1 → 3). It does not establish general intelligence.",
+      "sources": [
+        "https://myzeddy.neocities.org/zero-weight-verification",
+        "https://myzeddy.neocities.org/data/research/zero-weight-proof.json"
+      ]
+    },
+    {
+      "question": "How did Zeddybase grow and replay older lessons?",
+      "answer": "The owner seed 0 journal records nine completed 100-lesson sets, checkpoint growth/shrinkage, replay events and observed channels; Sleep 900 rejected all trial changes and ended with 1,526 weights and 220 channels.",
+      "sources": [
+        "https://myzeddy.neocities.org/zeddybase-updates",
+        "https://myzeddy.neocities.org/data/research/zeddybase-journal.json"
+      ]
+    }
+  ]
+}

@@ -7,3 +7,5 @@ This directory mirrors the published Neocities pages, scripts, open font assets,
 - [Official Android and source downloads](https://myzeddy.neocities.org/downloads.html)
 
 The generated offline ZIP and large APK/source release archives remain on Neocities instead of being duplicated here. For those links use the hosted downloads page. Open index.html in a browser or serve this directory locally. All other hosted source files are mirrored byte-for-byte.
+
+Research: [zero-weight proof](zero-weight-verification.html) · [Zeddybase journal](zeddybase-updates.html).

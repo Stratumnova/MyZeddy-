@@ -1,1 +1,875 @@
-{"schema":"myzeddy-public-file-manifest-v1","website":"https://myzeddy.neocities.org/","note":"Public website inventory; manifest excludes its own hash. Offline ZIP has its own internal manifest because HTML links are adapted for local use.","files":[{"path":"ab1d4b28b6015fe0b189887e3f6207ee.txt","url":"https://myzeddy.neocities.org/ab1d4b28b6015fe0b189887e3f6207ee.txt","bytes":32,"sha256":"925e897d58d47a8228f15603b78ca90839ccf34d7d12b4aec259a2f20bc53d75","mime":"text/plain"},{"path":"ai-index.json","url":"https://myzeddy.neocities.org/ai-index.json","bytes":5434,"sha256":"d8fa8c93e60963555fa6253908e496f303d80fa1beea1be675de7fc8213c804b","mime":"application/json"},{"path":"ai.html","url":"https://myzeddy.neocities.org/ai.html","bytes":6391,"sha256":"995ad79d4e44b5d48c5d6e28558b95613b0b7275ab4dd780fba2458be7b78817","mime":"text/html"},{"path":"app-walkthrough.html","url":"https://myzeddy.neocities.org/app-walkthrough.html","bytes":15631,"sha256":"57a521f6d05ac971842838ea9ab3b1a3cf251d9da52dd6c9017a0ba1396ab84f","mime":"text/html"},{"path":"assets/MyZeddy-Artificial-Intelligence-You-Own.png","url":"https://myzeddy.neocities.org/assets/MyZeddy-Artificial-Intelligence-You-Own.png","bytes":175227,"sha256":"4cd6adc8b1cb9b584c9ba149f5602be9822e0d20b8cf65459a848e4446be111a","mime":"image/png"},{"path":"assets/core.js","url":"https://myzeddy.neocities.org/assets/core.js","bytes":6796,"sha256":"a4dabf18a50ebeb565c3a7fc9190ae3ca27aa297db1a7e4026dd03a059874b0f","mime":"text/javascript"},{"path":"assets/emoji-data.js","url":"https://myzeddy.neocities.org/assets/emoji-data.js","bytes":267684,"sha256":"2e2bbf9c73b3cab747c9bd70f2094db0dd7f6ea91b58f456f9fb5468769b4c2d","mime":"text/javascript"},{"path":"assets/emoji-font-0.woff2","url":"https://myzeddy.neocities.org/assets/emoji-font-0.woff2","bytes":708608,"sha256":"cefc94c2f60f784c50b48bab499b4e9b1e7c3870f92091627555a35967b30552","mime":"font/woff2"},{"path":"assets/emoji-font-1.woff2","url":"https://myzeddy.neocities.org/assets/emoji-font-1.woff2","bytes":14804,"sha256":"493da8ddfce809a87ddff367d90ee3cc261d04ac661d42fc112a58b4564f6231","mime":"font/woff2"},{"path":"assets/emoji-font-10.woff2","url":"https://myzeddy.neocities.org/assets/emoji-font-10.woff2","bytes":10124,"sha256":"b1455b846ff433ea9227bb8bdba1c7f52220a2625a4a38c9a3bbe03e861bbdc5","mime":"font/woff2"},{"path":"assets/emoji-font-2.woff2","url":"https://myzeddy.neocities.org/assets/emoji-font-2.woff2","bytes":64932,"sha256":"93770e84e6445000a5f3d90cebe6a984bed388fe1a04ca36317591086a353030","mime":"font/woff2"},{"path":"assets/emoji-font-3.woff2","url":"https://myzeddy.neocities.org/assets/emoji-font-3.woff2","bytes":163148,"sha256":"a77e72ab68384883bbc9cf6c0ad6c8f5b74a9e4e771d6509f4759f22b2d43a52","mime":"font/woff2"},{"path":"assets/emoji-font-4.woff2","url":"https://myzeddy.neocities.org/assets/emoji-font-4.woff2","bytes":100760,"sha256":"dce8680d145b4648107691b584d79d3ee7ba9c5a1971071c1a27383dbdc5c211","mime":"font/woff2"},{"path":"assets/emoji-font-5.woff2","url":"https://myzeddy.neocities.org/assets/emoji-font-5.woff2","bytes":121144,"sha256":"423e5f7a09beb7f8f07f0c3562995ea4d599d08dc9d74927ccdc4aac54930a94","mime":"font/woff2"},{"path":"assets/emoji-font-6.woff2","url":"https://myzeddy.neocities.org/assets/emoji-font-6.woff2","bytes":124640,"sha256":"bfd2a6fb3a14b3cc7078e6601b7ce8994edc439a3f2b71b01acd29def51e0140","mime":"font/woff2"},{"path":"assets/emoji-font-7.woff2","url":"https://myzeddy.neocities.org/assets/emoji-font-7.woff2","bytes":211652,"sha256":"b5cee5fd7d4827d1c2edbd3e1033266465dc3361207ce7e150a9c7c33501de5a","mime":"font/woff2"},{"path":"assets/emoji-font-8.woff2","url":"https://myzeddy.neocities.org/assets/emoji-font-8.woff2","bytes":423936,"sha256":"26c5b4221e4a6d7836d7c37b5f966306170deaad4483ac256260e24560746764","mime":"font/woff2"},{"path":"assets/emoji-font-9.woff2","url":"https://myzeddy.neocities.org/assets/emoji-font-9.woff2","bytes":140992,"sha256":"22f4056a092170716a6e49afce7b2ef97eab80033b37137c45c0ca1ca31b1c54","mime":"font/woff2"},{"path":"assets/emoji-font.css","url":"https://myzeddy.neocities.org/assets/emoji-font.css","bytes":7486,"sha256":"fee44cadb6493ee023407dd43e9c786a208fead30749979633eca1c8be525647","mime":"text/css"},{"path":"assets/emoji.js","url":"https://myzeddy.neocities.org/assets/emoji.js","bytes":2956,"sha256":"e1083b732c66365d39f111a667d94c10a1385e5c70c7c6a5c4f96fc9376a453f","mime":"text/javascript"},{"path":"assets/explorer/PHASER-LICENSE.md","url":"https://myzeddy.neocities.org/assets/explorer/PHASER-LICENSE.md","bytes":1120,"sha256":"080f3d5539e766bb556df5b8e86c4f5d581ece35c692b80956ca352b84d29134","mime":"text/markdown"},{"path":"assets/explorer/app.js","url":"https://myzeddy.neocities.org/assets/explorer/app.js","bytes":17370,"sha256":"dd457f79a4d4da21da264b7f89cfa4e002bd6b7079ec7a5560efd8e300851fce","mime":"text/javascript"},{"path":"assets/explorer/brain.js","url":"https://myzeddy.neocities.org/assets/explorer/brain.js","bytes":5726,"sha256":"4ebf6573bcac65a0771385da1878f3c550043a5d9177376fe194742a00d2c36f","mime":"text/javascript"},{"path":"assets/explorer/faq.js","url":"https://myzeddy.neocities.org/assets/explorer/faq.js","bytes":707,"sha256":"bd36f2313a8ffa53917f336d7dc9a467363d29373517a8d73d68222bff3d0306","mime":"text/javascript"},{"path":"assets/explorer/owner-reference.js","url":"https://myzeddy.neocities.org/assets/explorer/owner-reference.js","bytes":1429373,"sha256":"17ea806289888b5a2dbdec8e22e243dcd3c83f1f1de79f474c783eba4ee289b7","mime":"text/javascript"},{"path":"assets/explorer/owner-reference.zip","url":"https://myzeddy.neocities.org/assets/explorer/owner-reference.zip","bytes":1072003,"sha256":"7402dfded6820adbd037959f50d46eeaab73075c306847f350632690631d3db4","mime":"application/zip"},{"path":"assets/explorer/parser.js","url":"https://myzeddy.neocities.org/assets/explorer/parser.js","bytes":7808,"sha256":"a6ba932be6b6c1ff829e4c389c8a15615d1140daa122e13feed6f67aaafa97f6","mime":"text/javascript"},{"path":"assets/explorer/phaser.min.js","url":"https://myzeddy.neocities.org/assets/explorer/phaser.min.js","bytes":1196122,"sha256":"e92ddef111ba42e92d316979c732311757093688ea1810591cb7aa2858eba7a7","mime":"text/javascript"},{"path":"assets/explorer/style.css","url":"https://myzeddy.neocities.org/assets/explorer/style.css","bytes":8864,"sha256":"006db5ae04cc76dccd87fe4fc2bc2515186326b0bfaf010c8668bfd62803ae15","mime":"text/css"},{"path":"assets/guildcraft-qr.png","url":"https://myzeddy.neocities.org/assets/guildcraft-qr.png","bytes":1823,"sha256":"8791714c8012046c7f354631ffbbec7e8abec5fafcd98695ba650cc8af1ddea9","mime":"image/png"},{"path":"assets/lab.js","url":"https://myzeddy.neocities.org/assets/lab.js","bytes":5014,"sha256":"55c8b67e98cf69aed9695057316f8cc36c51195107f3934ee10e60c695ad2bb2","mime":"text/javascript"},{"path":"assets/observatory.js","url":"https://myzeddy.neocities.org/assets/observatory.js","bytes":8606,"sha256":"dae9269dd9b330e7db90fb544c0cfeb01a70d345b303cd1a422f66a99c735378","mime":"text/javascript"},{"path":"assets/offline.js","url":"https://myzeddy.neocities.org/assets/offline.js","bytes":198,"sha256":"772bada7b3dd70417761fa591dfd1ec7f880810ade9944ea2654a1a476f8707a","mime":"text/javascript"},{"path":"assets/screens/myzeddy-brain.png","url":"https://myzeddy.neocities.org/assets/screens/myzeddy-brain.png","bytes":117685,"sha256":"4206537d8559de93463f57039fae8f2668d18f2506b5fbc3be90518874849300","mime":"image/png"},{"path":"assets/screens/myzeddy-chat.png","url":"https://myzeddy.neocities.org/assets/screens/myzeddy-chat.png","bytes":86961,"sha256":"a38bf0e5a22624d366efcf02a41ad9c11e2a44074ccf4c3c914bcfb0e8e6c3ae","mime":"image/png"},{"path":"assets/screens/myzeddy-home.png","url":"https://myzeddy.neocities.org/assets/screens/myzeddy-home.png","bytes":204044,"sha256":"6e07f0ca7d98ee2fe18e1ee423b9adef16f962c041613ef2885454b00c2fb0de","mime":"image/png"},{"path":"assets/screens/myzeddy-pathways.png","url":"https://myzeddy.neocities.org/assets/screens/myzeddy-pathways.png","bytes":338306,"sha256":"476033f274a765a20ed4b8ee2960b72885e60b0b2ccbb960941ed2601d8ed69a","mime":"image/png"},{"path":"assets/screens/myzeddy-settings.png","url":"https://myzeddy.neocities.org/assets/screens/myzeddy-settings.png","bytes":251836,"sha256":"63681f0c4d3b4a99306d4e162913eb9f462d636da8101e106ccb91d7557f2683","mime":"image/png"},{"path":"assets/screens/seed0-100.png","url":"https://myzeddy.neocities.org/assets/screens/seed0-100.png","bytes":177504,"sha256":"89a98bda1f338d62463b23c0cd064eee69ae4a91ed1454e6f5809e8f0ca4b0da","mime":"image/png"},{"path":"assets/screens/seed0-225.png","url":"https://myzeddy.neocities.org/assets/screens/seed0-225.png","bytes":202513,"sha256":"4f4e9d3214729a89f16a196ac61828b9fe658661549f9eb25475b897e63412ac","mime":"image/png"},{"path":"assets/screens/seed0-250.png","url":"https://myzeddy.neocities.org/assets/screens/seed0-250.png","bytes":203378,"sha256":"4d52930876d0816fa08048eff4b388f7cc43f2a2a1790509d6632afc481bd0bb","mime":"image/png"},{"path":"assets/screens/seed0-275.png","url":"https://myzeddy.neocities.org/assets/screens/seed0-275.png","bytes":204503,"sha256":"8e36b70e80632b45d4729d13c130f74a45a6f1a5268ae908885006d68c29d35e","mime":"image/png"},{"path":"assets/screens/seed0-300.png","url":"https://myzeddy.neocities.org/assets/screens/seed0-300.png","bytes":186542,"sha256":"4449ea2f73823f7070f350e481c93662f02a9dd04000b735cef4a26b2a636965","mime":"image/png"},{"path":"assets/screens/seed0-birth.png","url":"https://myzeddy.neocities.org/assets/screens/seed0-birth.png","bytes":202062,"sha256":"d53ce63006415c683d0c124e7cfa088ca85e3089997168af8588e9d8bd8e1d9e","mime":"image/png"},{"path":"assets/screens/seed0-ready.png","url":"https://myzeddy.neocities.org/assets/screens/seed0-ready.png","bytes":171664,"sha256":"45832d997416c874037bf32f2c72538770cb27e1a02310811d0751dd488959b2","mime":"image/png"},{"path":"assets/screens/workshop-exams.png","url":"https://myzeddy.neocities.org/assets/screens/workshop-exams.png","bytes":213456,"sha256":"95363d917e71fab360eceb3187d3c44666a271f396785ac70aa2ffe1811ac118","mime":"image/png"},{"path":"assets/screens/workshop-home.png","url":"https://myzeddy.neocities.org/assets/screens/workshop-home.png","bytes":228856,"sha256":"509503bbb39b5b70f88b394aef6b68cffd2b199499e74cf5ae18fc1ce6e6206b","mime":"image/png"},{"path":"assets/screens/workshop-lessons.png","url":"https://myzeddy.neocities.org/assets/screens/workshop-lessons.png","bytes":122125,"sha256":"01f2c472c6f78b58c42cd10692de921bfe6dd0c0abbb513140bd83d12bd9495a","mime":"image/png"},{"path":"assets/screens/workshop-queue.png","url":"https://myzeddy.neocities.org/assets/screens/workshop-queue.png","bytes":186382,"sha256":"2d7f8537be44ab3898683fa2f5d4e36806b71a34e5b9301ce65d60cfb7910c01","mime":"image/png"},{"path":"assets/screens/workshop-review.png","url":"https://myzeddy.neocities.org/assets/screens/workshop-review.png","bytes":143434,"sha256":"22293215a791b6232919e9342ac9403f66d1205841dc1c5a3af56aa181387b4d","mime":"image/png"},{"path":"assets/screens/workshop-settings.png","url":"https://myzeddy.neocities.org/assets/screens/workshop-settings.png","bytes":258588,"sha256":"f290d6ccda257b00a20f8cda2550ef7dc10fb8c9d38e043e07ca62dbb54c62db","mime":"image/png"},{"path":"checkpoints.json","url":"https://myzeddy.neocities.org/checkpoints.json","bytes":5726,"sha256":"0cc0a78468972b7c5dc3969a21a7c08fb9cd3165372c80ea50d4b58d5a611a58","mime":"application/json"},{"path":"data/seed-0/checkpoint-0875/README.md","url":"https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/README.md","bytes":1147,"sha256":"2574276c6f7c06dbd07266a37a55dccdfd42440b5dd6ffc28a2489296018e63d","mime":"text/markdown"},{"path":"data/seed-0/checkpoint-0875/byte-coverage.json","url":"https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/byte-coverage.json","bytes":25379,"sha256":"bc8bae4a94f33a6b10f9caee9bd9265618d5c2290ee8d76c408ab513b6662683","mime":"application/json"},{"path":"data/seed-0/checkpoint-0875/comparison.json","url":"https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/comparison.json","bytes":102233,"sha256":"207e3e076dbce9ae3f951a16e2be42672155d168f8c3e7ba46649bf5f02f6a1a","mime":"application/json"},{"path":"data/seed-0/checkpoint-0875/eos.json","url":"https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/eos.json","bytes":8174,"sha256":"1594c1d9e0c1414f03dbefd1b873e394db32c71c58dd91a192f9d09f2d1bb780","mime":"application/json"},{"path":"data/seed-0/checkpoint-0875/hidden-channels.json","url":"https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/hidden-channels.json","bytes":25635,"sha256":"347ba258059ad118e1f038af3ac14bf248eeb4c1010f24636a66732b1b1942fa","mime":"application/json"},{"path":"data/seed-0/checkpoint-0875/memory.json","url":"https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/memory.json","bytes":707,"sha256":"91b6d2bc71a599e18f8947f7d9e0d84dcbb63ed391638340a3af336198ba530a","mime":"application/json"},{"path":"data/seed-0/checkpoint-0875/methodology.md","url":"https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/methodology.md","bytes":971,"sha256":"a201769d258b517cad723b521bdf4667cc3f34dc9334340ab434caa61a32de48","mime":"text/markdown"},{"path":"data/seed-0/checkpoint-0875/pathways.csv","url":"https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/pathways.csv","bytes":58430,"sha256":"003bf67b5e99416f67af7681228562a21666e49696d41da6141850cb18821c9f","mime":"text/csv"},{"path":"data/seed-0/checkpoint-0875/pathways.json","url":"https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/pathways.json","bytes":132133,"sha256":"bf278980cf4e5549a8afacbc1a0f3903b6587586034e25862c3f1c9f7a6867cc","mime":"application/json"},{"path":"data/seed-0/checkpoint-0875/summary.json","url":"https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/summary.json","bytes":629,"sha256":"8d3741ec057dacc185386112718c2643dade50199d5fb9fef07cffa84fab18cc","mime":"application/json"},{"path":"data/seed-0/checkpoint-0900/summary.json","url":"https://myzeddy.neocities.org/data/seed-0/checkpoint-0900/summary.json","bytes":465,"sha256":"f14cac4fe3bb1e99e086e983c5af27afacd0fea7ce8d1ead23ae7a8b2a0c2d00","mime":"application/json"},{"path":"docs/ARCHITECTURE.md","url":"https://myzeddy.neocities.org/docs/ARCHITECTURE.md","bytes":3645,"sha256":"773f9db778435994547db3c55df4703b9ecd58aa1b1521bf965e0fb177fdf0b0","mime":"text/markdown"},{"path":"docs/BUILD.md","url":"https://myzeddy.neocities.org/docs/BUILD.md","bytes":2004,"sha256":"fb2c87a13c2d080ecd5c3fab2e61732b887c129f371576723651bfa6014eea94","mime":"text/markdown"},{"path":"docs/CITATION.cff","url":"https://myzeddy.neocities.org/docs/CITATION.cff","bytes":299,"sha256":"1ea6ac9fc1a329fe83df9ccb4569cf101370960c0964304fe21c10d5ff8d727e","mime":"application/octet-stream"},{"path":"docs/CONNECT-AN-AI.md","url":"https://myzeddy.neocities.org/docs/CONNECT-AN-AI.md","bytes":4195,"sha256":"d4ff504902e55c77e79c6bcdf6b697401dd461b17a69c3b6119d93db7fb5bcf6","mime":"text/markdown"},{"path":"docs/CONNECT-AN-AI.pdf","url":"https://myzeddy.neocities.org/docs/CONNECT-AN-AI.pdf","bytes":43576,"sha256":"5ab80d53b8c474f167ba4f3d49912240dec6c4c598b01eba46cce22b9d8fdd7a","mime":"application/pdf"},{"path":"docs/DOWNLOADS.md","url":"https://myzeddy.neocities.org/docs/DOWNLOADS.md","bytes":633,"sha256":"84d80136bc3b737f6ab2969f9aac278c0faad6ca923d3b0770087b917be1487f","mime":"text/markdown"},{"path":"docs/HARDWARE-GUARDS.md","url":"https://myzeddy.neocities.org/docs/HARDWARE-GUARDS.md","bytes":2535,"sha256":"9b392c9410dc8c4be4405fe992db78b1acfd5996a93f2233ae02cc4130542c5c","mime":"text/markdown"},{"path":"docs/LICENSE","url":"https://myzeddy.neocities.org/docs/LICENSE","bytes":579,"sha256":"efc06f4510187e5450d290a50e70f4759f85d320f07c9bb38bcdb84be7bd0af9","mime":"application/octet-stream"},{"path":"docs/MODEL_CARD.md","url":"https://myzeddy.neocities.org/docs/MODEL_CARD.md","bytes":2593,"sha256":"84a2ca87634271b215ad0007c3c66ce7acd66c813576fb167132fcfd3baec621","mime":"text/markdown"},{"path":"docs/OBSERVATORY-PATHWAYS.md","url":"https://myzeddy.neocities.org/docs/OBSERVATORY-PATHWAYS.md","bytes":5898,"sha256":"6164456cf61439a5dc0ea6cc4c29d1f49cfbb95a7ea39a57184d7ec036c27b73","mime":"text/markdown"},{"path":"docs/README.md","url":"https://myzeddy.neocities.org/docs/README.md","bytes":3793,"sha256":"2aaa579beff729c6605b86da32f14ecfbff27a0e853509df361cddce5ae4d3b0","mime":"text/markdown"},{"path":"docs/RELEASE-0.2.4.md","url":"https://myzeddy.neocities.org/docs/RELEASE-0.2.4.md","bytes":1086,"sha256":"f89f446e783aa5032e158745f988a66cf37b7a7c7d5902f7c04098bc534db24a","mime":"text/markdown"},{"path":"docs/RELEASE-0.2.5.md","url":"https://myzeddy.neocities.org/docs/RELEASE-0.2.5.md","bytes":1496,"sha256":"1acb59ded575777d2b6a37e72429e5a297251117cdae1bacd149d8cc44e64796","mime":"text/markdown"},{"path":"docs/RELEASE-0.2.6.md","url":"https://myzeddy.neocities.org/docs/RELEASE-0.2.6.md","bytes":630,"sha256":"037896297d442c4cd00281e721e4023e8dc56ca8dc306c8514d1fc9591589fe4","mime":"text/markdown"},{"path":"docs/RESEARCH-HISTORY.md","url":"https://myzeddy.neocities.org/docs/RESEARCH-HISTORY.md","bytes":2119,"sha256":"1ab6ce2a66f2573c283573958a2124d91a483202cd7d34e87212510cbf768343","mime":"text/markdown"},{"path":"docs/SEALED-EXAMS.md","url":"https://myzeddy.neocities.org/docs/SEALED-EXAMS.md","bytes":3227,"sha256":"9915a1a5c6ff93c8bfe729cd521e8ec0230c94048a230f0ccaf94843ec9fb4af","mime":"text/markdown"},{"path":"docs/SEALED-EXAMS.pdf","url":"https://myzeddy.neocities.org/docs/SEALED-EXAMS.pdf","bytes":3968,"sha256":"b2c5fa2f35b39d33f7c019c54633ed06d18bcb2b829271229df0742038ba950f","mime":"application/pdf"},{"path":"docs/START-HERE.md","url":"https://myzeddy.neocities.org/docs/START-HERE.md","bytes":3878,"sha256":"923bd2598c795f92fb0fe418ac662efdadd90f5be2364c811037a62d608d5a92","mime":"text/markdown"},{"path":"docs/START-HERE.pdf","url":"https://myzeddy.neocities.org/docs/START-HERE.pdf","bytes":34747,"sha256":"a6b296a6947ecd5bf326b77a3f0aa42dc9317f9f6740bd278bc5e2e3607ec0b1","mime":"application/pdf"},{"path":"docs/Zeddy101.md","url":"https://myzeddy.neocities.org/docs/Zeddy101.md","bytes":6783,"sha256":"fd712a3008ecca1e93bcf008b19b6f1bf19ebcfded7da27ea38a1484288b0f1c","mime":"text/markdown"},{"path":"docs/Zeddy101.pdf","url":"https://myzeddy.neocities.org/docs/Zeddy101.pdf","bytes":42942,"sha256":"a8654b57a304e8abe3042c089655ce67c2876fdc0cfd558441d3816385a4d5c1","mime":"application/pdf"},{"path":"docs/emoji-font-license.txt","url":"https://myzeddy.neocities.org/docs/emoji-font-license.txt","bytes":4330,"sha256":"500bb1ccf43df7bbb522112f9133a52b16e1c35e809632f5d8609b179152de5b","mime":"text/plain"},{"path":"docs/exam-template.json","url":"https://myzeddy.neocities.org/docs/exam-template.json","bytes":248,"sha256":"2a5b9bfba257db72fd85039f58a8d3570f6c522f222bbc66d9c7d804df9f6954","mime":"application/json"},{"path":"docs/unicode-license.txt","url":"https://myzeddy.neocities.org/docs/unicode-license.txt","bytes":1995,"sha256":"e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96","mime":"text/plain"},{"path":"downloads.html","url":"https://myzeddy.neocities.org/downloads.html","bytes":8021,"sha256":"bfc41e0dd0dd80ffe6a8f34a26c0f8e190984cc05c0d978742835973cf8e882e","mime":"text/html"},{"path":"emoji.html","url":"https://myzeddy.neocities.org/emoji.html","bytes":4945,"sha256":"cccb71210951545b2b69447dfd2c1b81dece5ce5dc56455c5c9aa540f31e8dba","mime":"text/html"},{"path":"exams.html","url":"https://myzeddy.neocities.org/exams.html","bytes":5973,"sha256":"98ed189d1d17c66c893018744ab22b2df9a428d15c51350b18454b253852de7d","mime":"text/html"},{"path":"faq.html","url":"https://myzeddy.neocities.org/faq.html","bytes":17596,"sha256":"9948a4309f2066b5b9c008f6ea1c1a68a7a41a11ee6e66f9663ac880e7e95b54","mime":"text/html"},{"path":"feed.xml","url":"https://myzeddy.neocities.org/feed.xml","bytes":861,"sha256":"058cf45883127445dd3275593ec0e54ceb5723c7f4ef08d76dd9a1fc897a4608","mime":"application/xml"},{"path":"glossary.md","url":"https://myzeddy.neocities.org/glossary.md","bytes":1041,"sha256":"be6c9a836f9c53117d5068545529b1c97afda2744094de5c09fa94a68abe13d7","mime":"text/markdown"},{"path":"guide.html","url":"https://myzeddy.neocities.org/guide.html","bytes":11244,"sha256":"71d64707466291ce14ae84994f9634fbd4a5d6c83ab167db9fa3211d9b9798db","mime":"text/html"},{"path":"index.html","url":"https://myzeddy.neocities.org/index.html","bytes":7748,"sha256":"843140e0da60e6a18fd48d5da5ef6af9806c85989f6a76334cecd7d8c485c3df","mime":"text/html"},{"path":"lab.html","url":"https://myzeddy.neocities.org/lab.html","bytes":5517,"sha256":"9639b29b1bd47868d4d9f703a6301d384f591972ad3791ffa4888128a24b7bd3","mime":"text/html"},{"path":"llms-full.txt","url":"https://myzeddy.neocities.org/llms-full.txt","bytes":55108,"sha256":"136cfd8311cb5773ebd1ebe0191309037c0b4fbd1834fe0bb92e18e9d970faba","mime":"text/plain"},{"path":"llms.txt","url":"https://myzeddy.neocities.org/llms.txt","bytes":9532,"sha256":"c7e3fd6193bb29471de82b20ed940a189152626051e15bf52121be1b76606cf5","mime":"text/plain"},{"path":"not_found.html","url":"https://myzeddy.neocities.org/not_found.html","bytes":1149,"sha256":"39494953d002e3942281f2d736730e3b5d58b4a90e48043da2edf14670bde9f6","mime":"text/html"},{"path":"observatory-xray.html","url":"https://myzeddy.neocities.org/observatory-xray.html","bytes":13548,"sha256":"8d59a923e86175c4d75bcde9d9dd29fa06437f9070c1866909795fa822a12fb4","mime":"text/html"},{"path":"observatory.html","url":"https://myzeddy.neocities.org/observatory.html","bytes":11404,"sha256":"c0e5fb06a24b513e53489c65bb723911745b6d6be2a3b7c8f60cc3232a5430f2","mime":"text/html"},{"path":"offline.zip","url":"https://myzeddy.neocities.org/offline.zip","bytes":8291574,"sha256":"7c36461b4154eca4d1d98ed3df55c7e2d9011128753a2b022b8d8fd85b1af083","mime":"application/zip"},{"path":"privacy.html","url":"https://myzeddy.neocities.org/privacy.html","bytes":3387,"sha256":"f4755e3869d2f1f25d0eecb95dbe6bc9c9b2c9f0819ef9e6011f937ed46eb17a","mime":"text/html"},{"path":"project.json","url":"https://myzeddy.neocities.org/project.json","bytes":2873,"sha256":"73c9aee44ac11181b78dbab333b7e97b852dd6734c83f4d15069125089e272ea","mime":"application/json"},{"path":"releases.json","url":"https://myzeddy.neocities.org/releases.json","bytes":1036,"sha256":"842ea34a5bb2f2284106b854cbfc0a7a24af81ce6da4410b7a87207e89e65044","mime":"application/json"},{"path":"releases/MyZeddy-Optional-Patch-0.2.7.zip","url":"https://myzeddy.neocities.org/releases/MyZeddy-Optional-Patch-0.2.7.zip","bytes":24232255,"sha256":"4c4fceaa0759e06541a63a33efc5be84d7f840f1b7d4ddd4a473c9e2de371656","mime":"application/zip"},{"path":"releases/MyZeddy-Standalone-0.2.6.zip","url":"https://myzeddy.neocities.org/releases/MyZeddy-Standalone-0.2.6.zip","bytes":25983814,"sha256":"8ac0bd997f33381cac0217abbc869212f9b224cfaab54429ea5e13eb0c1941d9","mime":"application/zip"},{"path":"releases/MyZeddy-source-0.2.6.zip","url":"https://myzeddy.neocities.org/releases/MyZeddy-source-0.2.6.zip","bytes":11326129,"sha256":"375c0ec58fe740c9a1232867ec60c3ea4cbeee8802b3a940cc6d4a49f889a2f3","mime":"application/zip"},{"path":"releases/SHA256SUMS.txt","url":"https://myzeddy.neocities.org/releases/SHA256SUMS.txt","bytes":380,"sha256":"5162a4a20a382ba8a4597bfe4f925f8d50fa7871aa28e3d6b387d0920df3c6f0","mime":"text/plain"},{"path":"releases/zeddybase-release-public.der","url":"https://myzeddy.neocities.org/releases/zeddybase-release-public.der","bytes":1290,"sha256":"c8139a23f7c90f7a2790762ea7d08aab07d6e4b39916acece5c7bd48a9df0175","mime":"application/octet-stream"},{"path":"research-index.json","url":"https://myzeddy.neocities.org/research-index.json","bytes":1739,"sha256":"2e8f6be75ee418b17994a9203219f3a5dc4cf4bf44c2db55635099e9a7057d49","mime":"application/json"},{"path":"research.html","url":"https://myzeddy.neocities.org/research.html","bytes":3737,"sha256":"e5e437dad388d698f5f28b9fc731e6b4b8e15c8aef67e812cdb70c8edfa9e0cd","mime":"text/html"},{"path":"robots.txt","url":"https://myzeddy.neocities.org/robots.txt","bytes":251,"sha256":"e491795149f31ef22f58c07dfea6c28ba562c593c901ab60f52b2ec71bf4d619","mime":"text/plain"},{"path":"sitemap.xml","url":"https://myzeddy.neocities.org/sitemap.xml","bytes":5621,"sha256":"a77e0f69336f04e4a60b4da12978c0e0641e398890c26784499dc9aaa1993a8c","mime":"application/xml"},{"path":"style.css","url":"https://myzeddy.neocities.org/style.css","bytes":7361,"sha256":"a2d50805c93ec1df9b6d6cb2fa83722f25aa4ffdae66b12a72abc0fed02b5e0d","mime":"text/css"},{"path":"updates.html","url":"https://myzeddy.neocities.org/updates.html","bytes":10068,"sha256":"7127eeadb6878bd40b12ab013e650f9266402f27a5fae5c05d41588e9a92e661","mime":"text/html"},{"path":"zeddy101.html","url":"https://myzeddy.neocities.org/zeddy101.html","bytes":11244,"sha256":"71d64707466291ce14ae84994f9634fbd4a5d6c83ab167db9fa3211d9b9798db","mime":"text/html"}]}
+{
+  "schema": "myzeddy-public-file-manifest-v1",
+  "website": "https://myzeddy.neocities.org/",
+  "note": "Public website inventory; manifest excludes its own hash. Offline ZIP has its own internal manifest because HTML links are adapted for local use.",
+  "files": [
+    {
+      "path": "ab1d4b28b6015fe0b189887e3f6207ee.txt",
+      "url": "https://myzeddy.neocities.org/ab1d4b28b6015fe0b189887e3f6207ee.txt",
+      "bytes": 32,
+      "sha256": "925e897d58d47a8228f15603b78ca90839ccf34d7d12b4aec259a2f20bc53d75",
+      "mime": "text/plain"
+    },
+    {
+      "path": "ai-index.json",
+      "url": "https://myzeddy.neocities.org/ai-index.json",
+      "bytes": 7232,
+      "sha256": "753fd4a466e9ab1ffae8c0bc114ff2df3d7f18cf57173a41e5bcff7e7deff151",
+      "mime": "application/json"
+    },
+    {
+      "path": "ai.html",
+      "url": "https://myzeddy.neocities.org/ai.html",
+      "bytes": 6678,
+      "sha256": "9521626ac55c021fc975f07c60e11f8ba141794ab34704c85b875f13116d004b",
+      "mime": "text/html"
+    },
+    {
+      "path": "app-walkthrough.html",
+      "url": "https://myzeddy.neocities.org/app-walkthrough.html",
+      "bytes": 15631,
+      "sha256": "57a521f6d05ac971842838ea9ab3b1a3cf251d9da52dd6c9017a0ba1396ab84f",
+      "mime": "text/html"
+    },
+    {
+      "path": "assets/MyZeddy-Artificial-Intelligence-You-Own.png",
+      "url": "https://myzeddy.neocities.org/assets/MyZeddy-Artificial-Intelligence-You-Own.png",
+      "bytes": 175227,
+      "sha256": "4cd6adc8b1cb9b584c9ba149f5602be9822e0d20b8cf65459a848e4446be111a",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/core.js",
+      "url": "https://myzeddy.neocities.org/assets/core.js",
+      "bytes": 6796,
+      "sha256": "a4dabf18a50ebeb565c3a7fc9190ae3ca27aa297db1a7e4026dd03a059874b0f",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/emoji-data.js",
+      "url": "https://myzeddy.neocities.org/assets/emoji-data.js",
+      "bytes": 267684,
+      "sha256": "2e2bbf9c73b3cab747c9bd70f2094db0dd7f6ea91b58f456f9fb5468769b4c2d",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/emoji-font-0.woff2",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font-0.woff2",
+      "bytes": 708608,
+      "sha256": "cefc94c2f60f784c50b48bab499b4e9b1e7c3870f92091627555a35967b30552",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/emoji-font-1.woff2",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font-1.woff2",
+      "bytes": 14804,
+      "sha256": "493da8ddfce809a87ddff367d90ee3cc261d04ac661d42fc112a58b4564f6231",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/emoji-font-10.woff2",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font-10.woff2",
+      "bytes": 10124,
+      "sha256": "b1455b846ff433ea9227bb8bdba1c7f52220a2625a4a38c9a3bbe03e861bbdc5",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/emoji-font-2.woff2",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font-2.woff2",
+      "bytes": 64932,
+      "sha256": "93770e84e6445000a5f3d90cebe6a984bed388fe1a04ca36317591086a353030",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/emoji-font-3.woff2",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font-3.woff2",
+      "bytes": 163148,
+      "sha256": "a77e72ab68384883bbc9cf6c0ad6c8f5b74a9e4e771d6509f4759f22b2d43a52",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/emoji-font-4.woff2",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font-4.woff2",
+      "bytes": 100760,
+      "sha256": "dce8680d145b4648107691b584d79d3ee7ba9c5a1971071c1a27383dbdc5c211",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/emoji-font-5.woff2",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font-5.woff2",
+      "bytes": 121144,
+      "sha256": "423e5f7a09beb7f8f07f0c3562995ea4d599d08dc9d74927ccdc4aac54930a94",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/emoji-font-6.woff2",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font-6.woff2",
+      "bytes": 124640,
+      "sha256": "bfd2a6fb3a14b3cc7078e6601b7ce8994edc439a3f2b71b01acd29def51e0140",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/emoji-font-7.woff2",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font-7.woff2",
+      "bytes": 211652,
+      "sha256": "b5cee5fd7d4827d1c2edbd3e1033266465dc3361207ce7e150a9c7c33501de5a",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/emoji-font-8.woff2",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font-8.woff2",
+      "bytes": 423936,
+      "sha256": "26c5b4221e4a6d7836d7c37b5f966306170deaad4483ac256260e24560746764",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/emoji-font-9.woff2",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font-9.woff2",
+      "bytes": 140992,
+      "sha256": "22f4056a092170716a6e49afce7b2ef97eab80033b37137c45c0ca1ca31b1c54",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/emoji-font.css",
+      "url": "https://myzeddy.neocities.org/assets/emoji-font.css",
+      "bytes": 7486,
+      "sha256": "fee44cadb6493ee023407dd43e9c786a208fead30749979633eca1c8be525647",
+      "mime": "text/css"
+    },
+    {
+      "path": "assets/emoji.js",
+      "url": "https://myzeddy.neocities.org/assets/emoji.js",
+      "bytes": 2956,
+      "sha256": "e1083b732c66365d39f111a667d94c10a1385e5c70c7c6a5c4f96fc9376a453f",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/explorer/PHASER-LICENSE.md",
+      "url": "https://myzeddy.neocities.org/assets/explorer/PHASER-LICENSE.md",
+      "bytes": 1120,
+      "sha256": "080f3d5539e766bb556df5b8e86c4f5d581ece35c692b80956ca352b84d29134",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "assets/explorer/app.js",
+      "url": "https://myzeddy.neocities.org/assets/explorer/app.js",
+      "bytes": 17370,
+      "sha256": "dd457f79a4d4da21da264b7f89cfa4e002bd6b7079ec7a5560efd8e300851fce",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/explorer/brain.js",
+      "url": "https://myzeddy.neocities.org/assets/explorer/brain.js",
+      "bytes": 5726,
+      "sha256": "4ebf6573bcac65a0771385da1878f3c550043a5d9177376fe194742a00d2c36f",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/explorer/faq.js",
+      "url": "https://myzeddy.neocities.org/assets/explorer/faq.js",
+      "bytes": 707,
+      "sha256": "bd36f2313a8ffa53917f336d7dc9a467363d29373517a8d73d68222bff3d0306",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/explorer/owner-reference.js",
+      "url": "https://myzeddy.neocities.org/assets/explorer/owner-reference.js",
+      "bytes": 1429373,
+      "sha256": "17ea806289888b5a2dbdec8e22e243dcd3c83f1f1de79f474c783eba4ee289b7",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/explorer/owner-reference.zip",
+      "url": "https://myzeddy.neocities.org/assets/explorer/owner-reference.zip",
+      "bytes": 1072003,
+      "sha256": "7402dfded6820adbd037959f50d46eeaab73075c306847f350632690631d3db4",
+      "mime": "application/zip"
+    },
+    {
+      "path": "assets/explorer/parser.js",
+      "url": "https://myzeddy.neocities.org/assets/explorer/parser.js",
+      "bytes": 7808,
+      "sha256": "a6ba932be6b6c1ff829e4c389c8a15615d1140daa122e13feed6f67aaafa97f6",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/explorer/phaser.min.js",
+      "url": "https://myzeddy.neocities.org/assets/explorer/phaser.min.js",
+      "bytes": 1196122,
+      "sha256": "e92ddef111ba42e92d316979c732311757093688ea1810591cb7aa2858eba7a7",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/explorer/style.css",
+      "url": "https://myzeddy.neocities.org/assets/explorer/style.css",
+      "bytes": 8864,
+      "sha256": "006db5ae04cc76dccd87fe4fc2bc2515186326b0bfaf010c8668bfd62803ae15",
+      "mime": "text/css"
+    },
+    {
+      "path": "assets/guildcraft-qr.png",
+      "url": "https://myzeddy.neocities.org/assets/guildcraft-qr.png",
+      "bytes": 1823,
+      "sha256": "8791714c8012046c7f354631ffbbec7e8abec5fafcd98695ba650cc8af1ddea9",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/lab.js",
+      "url": "https://myzeddy.neocities.org/assets/lab.js",
+      "bytes": 5014,
+      "sha256": "55c8b67e98cf69aed9695057316f8cc36c51195107f3934ee10e60c695ad2bb2",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/observatory.js",
+      "url": "https://myzeddy.neocities.org/assets/observatory.js",
+      "bytes": 8606,
+      "sha256": "dae9269dd9b330e7db90fb544c0cfeb01a70d345b303cd1a422f66a99c735378",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/offline.js",
+      "url": "https://myzeddy.neocities.org/assets/offline.js",
+      "bytes": 198,
+      "sha256": "772bada7b3dd70417761fa591dfd1ec7f880810ade9944ea2654a1a476f8707a",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "assets/screens/myzeddy-brain.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/myzeddy-brain.png",
+      "bytes": 117685,
+      "sha256": "4206537d8559de93463f57039fae8f2668d18f2506b5fbc3be90518874849300",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/myzeddy-chat.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/myzeddy-chat.png",
+      "bytes": 86961,
+      "sha256": "a38bf0e5a22624d366efcf02a41ad9c11e2a44074ccf4c3c914bcfb0e8e6c3ae",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/myzeddy-home.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/myzeddy-home.png",
+      "bytes": 204044,
+      "sha256": "6e07f0ca7d98ee2fe18e1ee423b9adef16f962c041613ef2885454b00c2fb0de",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/myzeddy-pathways.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/myzeddy-pathways.png",
+      "bytes": 338306,
+      "sha256": "476033f274a765a20ed4b8ee2960b72885e60b0b2ccbb960941ed2601d8ed69a",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/myzeddy-settings.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/myzeddy-settings.png",
+      "bytes": 251836,
+      "sha256": "63681f0c4d3b4a99306d4e162913eb9f462d636da8101e106ccb91d7557f2683",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/seed0-100.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/seed0-100.png",
+      "bytes": 177504,
+      "sha256": "89a98bda1f338d62463b23c0cd064eee69ae4a91ed1454e6f5809e8f0ca4b0da",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/seed0-225.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/seed0-225.png",
+      "bytes": 202513,
+      "sha256": "4f4e9d3214729a89f16a196ac61828b9fe658661549f9eb25475b897e63412ac",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/seed0-250.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/seed0-250.png",
+      "bytes": 203378,
+      "sha256": "4d52930876d0816fa08048eff4b388f7cc43f2a2a1790509d6632afc481bd0bb",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/seed0-275.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/seed0-275.png",
+      "bytes": 204503,
+      "sha256": "8e36b70e80632b45d4729d13c130f74a45a6f1a5268ae908885006d68c29d35e",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/seed0-300.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/seed0-300.png",
+      "bytes": 186542,
+      "sha256": "4449ea2f73823f7070f350e481c93662f02a9dd04000b735cef4a26b2a636965",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/seed0-birth.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/seed0-birth.png",
+      "bytes": 202062,
+      "sha256": "d53ce63006415c683d0c124e7cfa088ca85e3089997168af8588e9d8bd8e1d9e",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/seed0-ready.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/seed0-ready.png",
+      "bytes": 171664,
+      "sha256": "45832d997416c874037bf32f2c72538770cb27e1a02310811d0751dd488959b2",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/workshop-exams.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/workshop-exams.png",
+      "bytes": 213456,
+      "sha256": "95363d917e71fab360eceb3187d3c44666a271f396785ac70aa2ffe1811ac118",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/workshop-home.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/workshop-home.png",
+      "bytes": 228856,
+      "sha256": "509503bbb39b5b70f88b394aef6b68cffd2b199499e74cf5ae18fc1ce6e6206b",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/workshop-lessons.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/workshop-lessons.png",
+      "bytes": 122125,
+      "sha256": "01f2c472c6f78b58c42cd10692de921bfe6dd0c0abbb513140bd83d12bd9495a",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/workshop-queue.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/workshop-queue.png",
+      "bytes": 186382,
+      "sha256": "2d7f8537be44ab3898683fa2f5d4e36806b71a34e5b9301ce65d60cfb7910c01",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/workshop-review.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/workshop-review.png",
+      "bytes": 143434,
+      "sha256": "22293215a791b6232919e9342ac9403f66d1205841dc1c5a3af56aa181387b4d",
+      "mime": "image/png"
+    },
+    {
+      "path": "assets/screens/workshop-settings.png",
+      "url": "https://myzeddy.neocities.org/assets/screens/workshop-settings.png",
+      "bytes": 258588,
+      "sha256": "f290d6ccda257b00a20f8cda2550ef7dc10fb8c9d38e043e07ca62dbb54c62db",
+      "mime": "image/png"
+    },
+    {
+      "path": "checkpoints.json",
+      "url": "https://myzeddy.neocities.org/checkpoints.json",
+      "bytes": 5726,
+      "sha256": "0cc0a78468972b7c5dc3969a21a7c08fb9cd3165372c80ea50d4b58d5a611a58",
+      "mime": "application/json"
+    },
+    {
+      "path": "data/research/zeddybase-journal.json",
+      "url": "https://myzeddy.neocities.org/data/research/zeddybase-journal.json",
+      "bytes": 51024,
+      "sha256": "70bd7204c25b72292affcc5275a041c11a7c8a403c8aad36b94dc0759d40e3dd",
+      "mime": "application/json"
+    },
+    {
+      "path": "data/research/zero-weight-proof.json",
+      "url": "https://myzeddy.neocities.org/data/research/zero-weight-proof.json",
+      "bytes": 2642,
+      "sha256": "7df94596ddcb9e7774d7384444a8ce4217ffa55abcd683738b72fed0fa7f583e",
+      "mime": "application/json"
+    },
+    {
+      "path": "data/seed-0/checkpoint-0875/README.md",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/README.md",
+      "bytes": 1147,
+      "sha256": "2574276c6f7c06dbd07266a37a55dccdfd42440b5dd6ffc28a2489296018e63d",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "data/seed-0/checkpoint-0875/byte-coverage.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/byte-coverage.json",
+      "bytes": 25379,
+      "sha256": "bc8bae4a94f33a6b10f9caee9bd9265618d5c2290ee8d76c408ab513b6662683",
+      "mime": "application/json"
+    },
+    {
+      "path": "data/seed-0/checkpoint-0875/comparison.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/comparison.json",
+      "bytes": 102233,
+      "sha256": "207e3e076dbce9ae3f951a16e2be42672155d168f8c3e7ba46649bf5f02f6a1a",
+      "mime": "application/json"
+    },
+    {
+      "path": "data/seed-0/checkpoint-0875/eos.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/eos.json",
+      "bytes": 8174,
+      "sha256": "1594c1d9e0c1414f03dbefd1b873e394db32c71c58dd91a192f9d09f2d1bb780",
+      "mime": "application/json"
+    },
+    {
+      "path": "data/seed-0/checkpoint-0875/hidden-channels.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/hidden-channels.json",
+      "bytes": 25635,
+      "sha256": "347ba258059ad118e1f038af3ac14bf248eeb4c1010f24636a66732b1b1942fa",
+      "mime": "application/json"
+    },
+    {
+      "path": "data/seed-0/checkpoint-0875/memory.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/memory.json",
+      "bytes": 707,
+      "sha256": "91b6d2bc71a599e18f8947f7d9e0d84dcbb63ed391638340a3af336198ba530a",
+      "mime": "application/json"
+    },
+    {
+      "path": "data/seed-0/checkpoint-0875/methodology.md",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/methodology.md",
+      "bytes": 971,
+      "sha256": "a201769d258b517cad723b521bdf4667cc3f34dc9334340ab434caa61a32de48",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "data/seed-0/checkpoint-0875/pathways.csv",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/pathways.csv",
+      "bytes": 58430,
+      "sha256": "003bf67b5e99416f67af7681228562a21666e49696d41da6141850cb18821c9f",
+      "mime": "text/csv"
+    },
+    {
+      "path": "data/seed-0/checkpoint-0875/pathways.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/pathways.json",
+      "bytes": 132133,
+      "sha256": "bf278980cf4e5549a8afacbc1a0f3903b6587586034e25862c3f1c9f7a6867cc",
+      "mime": "application/json"
+    },
+    {
+      "path": "data/seed-0/checkpoint-0875/summary.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0875/summary.json",
+      "bytes": 629,
+      "sha256": "8d3741ec057dacc185386112718c2643dade50199d5fb9fef07cffa84fab18cc",
+      "mime": "application/json"
+    },
+    {
+      "path": "data/seed-0/checkpoint-0900/summary.json",
+      "url": "https://myzeddy.neocities.org/data/seed-0/checkpoint-0900/summary.json",
+      "bytes": 465,
+      "sha256": "f14cac4fe3bb1e99e086e983c5af27afacd0fea7ce8d1ead23ae7a8b2a0c2d00",
+      "mime": "application/json"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "url": "https://myzeddy.neocities.org/docs/ARCHITECTURE.md",
+      "bytes": 3645,
+      "sha256": "773f9db778435994547db3c55df4703b9ecd58aa1b1521bf965e0fb177fdf0b0",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/BUILD.md",
+      "url": "https://myzeddy.neocities.org/docs/BUILD.md",
+      "bytes": 2004,
+      "sha256": "fb2c87a13c2d080ecd5c3fab2e61732b887c129f371576723651bfa6014eea94",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/CITATION.cff",
+      "url": "https://myzeddy.neocities.org/docs/CITATION.cff",
+      "bytes": 299,
+      "sha256": "1ea6ac9fc1a329fe83df9ccb4569cf101370960c0964304fe21c10d5ff8d727e",
+      "mime": "application/octet-stream"
+    },
+    {
+      "path": "docs/CONNECT-AN-AI.md",
+      "url": "https://myzeddy.neocities.org/docs/CONNECT-AN-AI.md",
+      "bytes": 4195,
+      "sha256": "d4ff504902e55c77e79c6bcdf6b697401dd461b17a69c3b6119d93db7fb5bcf6",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/CONNECT-AN-AI.pdf",
+      "url": "https://myzeddy.neocities.org/docs/CONNECT-AN-AI.pdf",
+      "bytes": 43576,
+      "sha256": "5ab80d53b8c474f167ba4f3d49912240dec6c4c598b01eba46cce22b9d8fdd7a",
+      "mime": "application/pdf"
+    },
+    {
+      "path": "docs/DOWNLOADS.md",
+      "url": "https://myzeddy.neocities.org/docs/DOWNLOADS.md",
+      "bytes": 633,
+      "sha256": "84d80136bc3b737f6ab2969f9aac278c0faad6ca923d3b0770087b917be1487f",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/HARDWARE-GUARDS.md",
+      "url": "https://myzeddy.neocities.org/docs/HARDWARE-GUARDS.md",
+      "bytes": 2535,
+      "sha256": "9b392c9410dc8c4be4405fe992db78b1acfd5996a93f2233ae02cc4130542c5c",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/LICENSE",
+      "url": "https://myzeddy.neocities.org/docs/LICENSE",
+      "bytes": 579,
+      "sha256": "efc06f4510187e5450d290a50e70f4759f85d320f07c9bb38bcdb84be7bd0af9",
+      "mime": "application/octet-stream"
+    },
+    {
+      "path": "docs/MODEL_CARD.md",
+      "url": "https://myzeddy.neocities.org/docs/MODEL_CARD.md",
+      "bytes": 2593,
+      "sha256": "84a2ca87634271b215ad0007c3c66ce7acd66c813576fb167132fcfd3baec621",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/OBSERVATORY-PATHWAYS.md",
+      "url": "https://myzeddy.neocities.org/docs/OBSERVATORY-PATHWAYS.md",
+      "bytes": 5898,
+      "sha256": "6164456cf61439a5dc0ea6cc4c29d1f49cfbb95a7ea39a57184d7ec036c27b73",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/README.md",
+      "url": "https://myzeddy.neocities.org/docs/README.md",
+      "bytes": 3793,
+      "sha256": "2aaa579beff729c6605b86da32f14ecfbff27a0e853509df361cddce5ae4d3b0",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/RELEASE-0.2.4.md",
+      "url": "https://myzeddy.neocities.org/docs/RELEASE-0.2.4.md",
+      "bytes": 1086,
+      "sha256": "f89f446e783aa5032e158745f988a66cf37b7a7c7d5902f7c04098bc534db24a",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/RELEASE-0.2.5.md",
+      "url": "https://myzeddy.neocities.org/docs/RELEASE-0.2.5.md",
+      "bytes": 1496,
+      "sha256": "1acb59ded575777d2b6a37e72429e5a297251117cdae1bacd149d8cc44e64796",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/RELEASE-0.2.6.md",
+      "url": "https://myzeddy.neocities.org/docs/RELEASE-0.2.6.md",
+      "bytes": 630,
+      "sha256": "037896297d442c4cd00281e721e4023e8dc56ca8dc306c8514d1fc9591589fe4",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/RESEARCH-HISTORY.md",
+      "url": "https://myzeddy.neocities.org/docs/RESEARCH-HISTORY.md",
+      "bytes": 2119,
+      "sha256": "1ab6ce2a66f2573c283573958a2124d91a483202cd7d34e87212510cbf768343",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/SEALED-EXAMS.md",
+      "url": "https://myzeddy.neocities.org/docs/SEALED-EXAMS.md",
+      "bytes": 3227,
+      "sha256": "9915a1a5c6ff93c8bfe729cd521e8ec0230c94048a230f0ccaf94843ec9fb4af",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/SEALED-EXAMS.pdf",
+      "url": "https://myzeddy.neocities.org/docs/SEALED-EXAMS.pdf",
+      "bytes": 3968,
+      "sha256": "b2c5fa2f35b39d33f7c019c54633ed06d18bcb2b829271229df0742038ba950f",
+      "mime": "application/pdf"
+    },
+    {
+      "path": "docs/START-HERE.md",
+      "url": "https://myzeddy.neocities.org/docs/START-HERE.md",
+      "bytes": 3878,
+      "sha256": "923bd2598c795f92fb0fe418ac662efdadd90f5be2364c811037a62d608d5a92",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/START-HERE.pdf",
+      "url": "https://myzeddy.neocities.org/docs/START-HERE.pdf",
+      "bytes": 34747,
+      "sha256": "a6b296a6947ecd5bf326b77a3f0aa42dc9317f9f6740bd278bc5e2e3607ec0b1",
+      "mime": "application/pdf"
+    },
+    {
+      "path": "docs/ZEDDYBASE-UPDATES.md",
+      "url": "https://myzeddy.neocities.org/docs/ZEDDYBASE-UPDATES.md",
+      "bytes": 5596,
+      "sha256": "d455ca52097a5fdb08432a411cb63b30a271dd5538a87ea23817e3bb38ba669f",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/ZERO-WEIGHT-VERIFICATION.md",
+      "url": "https://myzeddy.neocities.org/docs/ZERO-WEIGHT-VERIFICATION.md",
+      "bytes": 2359,
+      "sha256": "8e8de5fe97a4b0c803b5d7fbb38fe2ead0904b036259d0267f54b765c707d38b",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/Zeddy101.md",
+      "url": "https://myzeddy.neocities.org/docs/Zeddy101.md",
+      "bytes": 6783,
+      "sha256": "fd712a3008ecca1e93bcf008b19b6f1bf19ebcfded7da27ea38a1484288b0f1c",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "docs/Zeddy101.pdf",
+      "url": "https://myzeddy.neocities.org/docs/Zeddy101.pdf",
+      "bytes": 42942,
+      "sha256": "a8654b57a304e8abe3042c089655ce67c2876fdc0cfd558441d3816385a4d5c1",
+      "mime": "application/pdf"
+    },
+    {
+      "path": "docs/emoji-font-license.txt",
+      "url": "https://myzeddy.neocities.org/docs/emoji-font-license.txt",
+      "bytes": 4330,
+      "sha256": "500bb1ccf43df7bbb522112f9133a52b16e1c35e809632f5d8609b179152de5b",
+      "mime": "text/plain"
+    },
+    {
+      "path": "docs/exam-template.json",
+      "url": "https://myzeddy.neocities.org/docs/exam-template.json",
+      "bytes": 248,
+      "sha256": "2a5b9bfba257db72fd85039f58a8d3570f6c522f222bbc66d9c7d804df9f6954",
+      "mime": "application/json"
+    },
+    {
+      "path": "docs/unicode-license.txt",
+      "url": "https://myzeddy.neocities.org/docs/unicode-license.txt",
+      "bytes": 1995,
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "mime": "text/plain"
+    },
+    {
+      "path": "docs/verify_zero_weights.py.txt",
+      "url": "https://myzeddy.neocities.org/docs/verify_zero_weights.py.txt",
+      "bytes": 3288,
+      "sha256": "acf3c1a7c7e23e9eaac0d629e7fa1d6ab82056a1dff0ced60f33b0f199f870ca",
+      "mime": "text/plain"
+    },
+    {
+      "path": "downloads.html",
+      "url": "https://myzeddy.neocities.org/downloads.html",
+      "bytes": 8021,
+      "sha256": "bfc41e0dd0dd80ffe6a8f34a26c0f8e190984cc05c0d978742835973cf8e882e",
+      "mime": "text/html"
+    },
+    {
+      "path": "emoji.html",
+      "url": "https://myzeddy.neocities.org/emoji.html",
+      "bytes": 4945,
+      "sha256": "cccb71210951545b2b69447dfd2c1b81dece5ce5dc56455c5c9aa540f31e8dba",
+      "mime": "text/html"
+    },
+    {
+      "path": "exams.html",
+      "url": "https://myzeddy.neocities.org/exams.html",
+      "bytes": 5973,
+      "sha256": "98ed189d1d17c66c893018744ab22b2df9a428d15c51350b18454b253852de7d",
+      "mime": "text/html"
+    },
+    {
+      "path": "faq.html",
+      "url": "https://myzeddy.neocities.org/faq.html",
+      "bytes": 17883,
+      "sha256": "3445ca294bb3a5d18d528c95f60cfc08baca1558faf8410374740e4dda43219b",
+      "mime": "text/html"
+    },
+    {
+      "path": "feed.xml",
+      "url": "https://myzeddy.neocities.org/feed.xml",
+      "bytes": 861,
+      "sha256": "058cf45883127445dd3275593ec0e54ceb5723c7f4ef08d76dd9a1fc897a4608",
+      "mime": "application/xml"
+    },
+    {
+      "path": "glossary.md",
+      "url": "https://myzeddy.neocities.org/glossary.md",
+      "bytes": 1041,
+      "sha256": "be6c9a836f9c53117d5068545529b1c97afda2744094de5c09fa94a68abe13d7",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "guide.html",
+      "url": "https://myzeddy.neocities.org/guide.html",
+      "bytes": 11244,
+      "sha256": "71d64707466291ce14ae84994f9634fbd4a5d6c83ab167db9fa3211d9b9798db",
+      "mime": "text/html"
+    },
+    {
+      "path": "index.html",
+      "url": "https://myzeddy.neocities.org/index.html",
+      "bytes": 8035,
+      "sha256": "a87cb816c00f3e4c4a42c872fb586b69716026172e6fd065e272172816bf639d",
+      "mime": "text/html"
+    },
+    {
+      "path": "lab.html",
+      "url": "https://myzeddy.neocities.org/lab.html",
+      "bytes": 5517,
+      "sha256": "9639b29b1bd47868d4d9f703a6301d384f591972ad3791ffa4888128a24b7bd3",
+      "mime": "text/html"
+    },
+    {
+      "path": "llms-full.txt",
+      "url": "https://myzeddy.neocities.org/llms-full.txt",
+      "bytes": 56148,
+      "sha256": "7e7a68b961fc7f0ca847f7973ca868534b28da78edf09ebb4175ca3b7dc953bc",
+      "mime": "text/plain"
+    },
+    {
+      "path": "llms.txt",
+      "url": "https://myzeddy.neocities.org/llms.txt",
+      "bytes": 10572,
+      "sha256": "1537b04a656a10b88f1c54aa44b857b479c7cab1cad4dd23c30eae210e2d91ef",
+      "mime": "text/plain"
+    },
+    {
+      "path": "not_found.html",
+      "url": "https://myzeddy.neocities.org/not_found.html",
+      "bytes": 1149,
+      "sha256": "39494953d002e3942281f2d736730e3b5d58b4a90e48043da2edf14670bde9f6",
+      "mime": "text/html"
+    },
+    {
+      "path": "observatory-xray.html",
+      "url": "https://myzeddy.neocities.org/observatory-xray.html",
+      "bytes": 13835,
+      "sha256": "4e433f7a785095c2ccf0b6c1e9433c2c61971a6d13f47526999e2fe695c3407d",
+      "mime": "text/html"
+    },
+    {
+      "path": "observatory.html",
+      "url": "https://myzeddy.neocities.org/observatory.html",
+      "bytes": 11691,
+      "sha256": "a3baf09640f51b099e36ddfec0b27dbe02acece4e8e7320b605771c3889702a8",
+      "mime": "text/html"
+    },
+    {
+      "path": "offline.zip",
+      "url": "https://myzeddy.neocities.org/offline.zip",
+      "bytes": 8316087,
+      "sha256": "b16d740f87afcaeabf5abd5215ad18d1f09a2ff5a41f2e7d19fbce36ac148c78",
+      "mime": "application/zip"
+    },
+    {
+      "path": "privacy.html",
+      "url": "https://myzeddy.neocities.org/privacy.html",
+      "bytes": 3387,
+      "sha256": "f4755e3869d2f1f25d0eecb95dbe6bc9c9b2c9f0819ef9e6011f937ed46eb17a",
+      "mime": "text/html"
+    },
+    {
+      "path": "project.json",
+      "url": "https://myzeddy.neocities.org/project.json",
+      "bytes": 3552,
+      "sha256": "4ae21faff4f628de596e7ea13e312059841578d7bde2268d4156e9bfb8509d96",
+      "mime": "application/json"
+    },
+    {
+      "path": "releases.json",
+      "url": "https://myzeddy.neocities.org/releases.json",
+      "bytes": 1036,
+      "sha256": "842ea34a5bb2f2284106b854cbfc0a7a24af81ce6da4410b7a87207e89e65044",
+      "mime": "application/json"
+    },
+    {
+      "path": "releases/MyZeddy-Optional-Patch-0.2.7.zip",
+      "url": "https://myzeddy.neocities.org/releases/MyZeddy-Optional-Patch-0.2.7.zip",
+      "bytes": 24232255,
+      "sha256": "4c4fceaa0759e06541a63a33efc5be84d7f840f1b7d4ddd4a473c9e2de371656",
+      "mime": "application/zip"
+    },
+    {
+      "path": "releases/MyZeddy-Standalone-0.2.6.zip",
+      "url": "https://myzeddy.neocities.org/releases/MyZeddy-Standalone-0.2.6.zip",
+      "bytes": 25983814,
+      "sha256": "8ac0bd997f33381cac0217abbc869212f9b224cfaab54429ea5e13eb0c1941d9",
+      "mime": "application/zip"
+    },
+    {
+      "path": "releases/MyZeddy-source-0.2.6.zip",
+      "url": "https://myzeddy.neocities.org/releases/MyZeddy-source-0.2.6.zip",
+      "bytes": 11326129,
+      "sha256": "375c0ec58fe740c9a1232867ec60c3ea4cbeee8802b3a940cc6d4a49f889a2f3",
+      "mime": "application/zip"
+    },
+    {
+      "path": "releases/SHA256SUMS.txt",
+      "url": "https://myzeddy.neocities.org/releases/SHA256SUMS.txt",
+      "bytes": 380,
+      "sha256": "5162a4a20a382ba8a4597bfe4f925f8d50fa7871aa28e3d6b387d0920df3c6f0",
+      "mime": "text/plain"
+    },
+    {
+      "path": "releases/zeddybase-release-public.der",
+      "url": "https://myzeddy.neocities.org/releases/zeddybase-release-public.der",
+      "bytes": 1290,
+      "sha256": "c8139a23f7c90f7a2790762ea7d08aab07d6e4b39916acece5c7bd48a9df0175",
+      "mime": "application/octet-stream"
+    },
+    {
+      "path": "research-index.json",
+      "url": "https://myzeddy.neocities.org/research-index.json",
+      "bytes": 2843,
+      "sha256": "43cfbe38f4953a3476208c8c570e03a0afa3b7a82e3164b9b5e338de7730dcd7",
+      "mime": "application/json"
+    },
+    {
+      "path": "research.html",
+      "url": "https://myzeddy.neocities.org/research.html",
+      "bytes": 4024,
+      "sha256": "0fc2a750271def4e3c57baee3fd11f81fb75ced244230762ff2ff659f5158645",
+      "mime": "text/html"
+    },
+    {
+      "path": "robots.txt",
+      "url": "https://myzeddy.neocities.org/robots.txt",
+      "bytes": 251,
+      "sha256": "e491795149f31ef22f58c07dfea6c28ba562c593c901ab60f52b2ec71bf4d619",
+      "mime": "text/plain"
+    },
+    {
+      "path": "sitemap.xml",
+      "url": "https://myzeddy.neocities.org/sitemap.xml",
+      "bytes": 6389,
+      "sha256": "0689fb0e8dd4d5d51d2a59bf05fa55059900bdff1e312c87debe8ca4aeb5826c",
+      "mime": "application/xml"
+    },
+    {
+      "path": "style.css",
+      "url": "https://myzeddy.neocities.org/style.css",
+      "bytes": 7361,
+      "sha256": "a2d50805c93ec1df9b6d6cb2fa83722f25aa4ffdae66b12a72abc0fed02b5e0d",
+      "mime": "text/css"
+    },
+    {
+      "path": "updates.html",
+      "url": "https://myzeddy.neocities.org/updates.html",
+      "bytes": 10355,
+      "sha256": "52c181233a5e9440f82b441521ca78a440ddf667f962e0d066438a0199b2117a",
+      "mime": "text/html"
+    },
+    {
+      "path": "zeddy101.html",
+      "url": "https://myzeddy.neocities.org/zeddy101.html",
+      "bytes": 11244,
+      "sha256": "71d64707466291ce14ae84994f9634fbd4a5d6c83ab167db9fa3211d9b9798db",
+      "mime": "text/html"
+    },
+    {
+      "path": "zeddybase-updates.html",
+      "url": "https://myzeddy.neocities.org/zeddybase-updates.html",
+      "bytes": 13486,
+      "sha256": "2e86dd49dcb12c433463f69963aa739df1c838ac5b867c8dc78a6ed66c15a993",
+      "mime": "text/html"
+    },
+    {
+      "path": "zero-weight-verification.html",
+      "url": "https://myzeddy.neocities.org/zero-weight-verification.html",
+      "bytes": 6574,
+      "sha256": "0e1593d41c2b6c4cc71169bae31d5e9e94d8ce9f3ecf4ab2fbde8b73565891b6",
+      "mime": "text/html"
+    }
+  ]
+}

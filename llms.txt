@@ -97,3 +97,15 @@ In conventional machine learning, an epoch is one complete pass through a traini
 Measure progress at committed checkpoints using held-out exams, correct byte prefixes, autonomous answers and learned STOP. Choose a small milestone, train, inspect and repeat; do not assume a particular weight count or number of hours guarantees fluent conversation.
 
 [FAQ](https://myzeddy.neocities.org/faq#training-time). Checkpoint 900: 1,526 weights, 220 hidden channels, aggregate inventory only. The full reference map remains checkpoint 875. [Latest aggregate](https://myzeddy.neocities.org/data/seed-0/checkpoint-0900/summary.json).
+
+## Reproducible zero-weight evidence and Zeddybase research journal
+
+- [zero-weight-verification](https://myzeddy.neocities.org/zero-weight-verification)
+- [zeddybase-updates](https://myzeddy.neocities.org/zeddybase-updates)
+- [docs/verify_zero_weights.py.txt](https://myzeddy.neocities.org/docs/verify_zero_weights.py.txt)
+- [docs/ZERO-WEIGHT-VERIFICATION.md](https://myzeddy.neocities.org/docs/ZERO-WEIGHT-VERIFICATION.md)
+- [docs/ZEDDYBASE-UPDATES.md](https://myzeddy.neocities.org/docs/ZEDDYBASE-UPDATES.md)
+- [data/research/zero-weight-proof.json](https://myzeddy.neocities.org/data/research/zero-weight-proof.json)
+- [data/research/zeddybase-journal.json](https://myzeddy.neocities.org/data/research/zeddybase-journal.json)
+
+The disposable a-to-a core test passes: zero learned arrays → one direct edge → three edges, including input and output through a newly allocated hidden channel. Owner seed 0 journal ends at Sleep 900 with 1,526 learned weights, 220 channels. Rejected trial results are separate from committed learning.
