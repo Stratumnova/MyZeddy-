@@ -261,6 +261,8 @@ public class MainActivity extends Activity {
 
         btn(body,"🎲  Generate checked questions",false,()->generator());
         btn(body,"📥  Import Markdown lesson pack",false,()->importPack());
+        btn(body,"Make files with GPT",false,this::packHelp);
+        if(n==0)btn(body,"Restore archived draft",false,this::restoreDraft);
         if(n>0)btn(body,"📤  Export draft as Markdown",false,()->act("draft-export",new JSONObject(),this::saveDocument));
 
         btn(body,"📋 Sealed exams",false,()->{examOpen=true;render();});
@@ -276,7 +278,17 @@ public class MainActivity extends Activity {
     void review(){headline("Review your set","Four packets of 25 lessons. No automatic continuation.");JSONArray r=rows();LinearLayout c=col(body,PANEL);
         LinearLayout selection=row(c);for(int i=0;i<4;i++){final int p=i;TextView v=new TextView(this);v.setText("Packet "+(i+1));v.setGravity(Gravity.CENTER);v.setTextSize(13);v.setTextColor(packet==i?ACCENT:MUTED);v.setPadding(0,dp(12),0,dp(12));selection.addView(v,new LinearLayout.LayoutParams(0,-2,1));v.setOnClickListener(w->navigate(tab,p));}
         if(r.length()<=packet*25)text(c,"No lessons in this packet yet.",16,MUTED,false);
-        for(int i=packet*25;i<Math.min(r.length(),(packet+1)*25);i++){final int index=i;JSONArray a=r.optJSONArray(i);if(a==null)continue;LinearLayout line=row(c);TextView v=new TextView(this);v.setText((i+1)+".  "+a.optString(1)+"  →  "+a.optString(2));v.setTextColor(TEXT);v.setTextSize(18);v.setPadding(0,dp(10),0,dp(10));line.addView(v,new LinearLayout.LayoutParams(0,-2,1));TextView del=new TextView(this);del.setText("✕");del.setTextSize(18);del.setTextColor(MUTED);del.setGravity(Gravity.CENTER);line.addView(del,new LinearLayout.LayoutParams(dp(42),dp(48)));del.setContentDescription("Delete lesson "+(i+1));del.setOnClickListener(w->new AlertDialog.Builder(this).setTitle("Delete this draft lesson?").setNegativeButton("Cancel",null).setPositiveButton("Delete",(d,b)->act("draft-delete",obj("index",index),this::update)).show());}
+        for(int i=packet*25;i<Math.min(r.length(),(packet+1)*25);i++){final int index=i;JSONArray a=r.optJSONArray(i);if(a==null)continue;LinearLayout line=row(c);TextView v=new TextView(this);v.setText((i+1)+".  "+a.optString(1)+"  →  "+a.optString(2));v.setTextColor(TEXT);v.setTextSize(18);v.setPadding(0,dp(10),0,dp(10));v.setOnClickListener(w->editLesson(index));line.addView(v,new LinearLayout.LayoutParams(0,-2,1));TextView del=new TextView(this);del.setText("✕");del.setTextSize(18);del.setTextColor(MUTED);del.setGravity(Gravity.CENTER);line.addView(del,new LinearLayout.LayoutParams(dp(42),dp(48)));del.setContentDescription("Delete lesson "+(i+1));del.setOnClickListener(w->new AlertDialog.Builder(this).setTitle("Delete this draft lesson?").setNegativeButton("Cancel",null).setPositiveButton("Delete",(d,b)->act("draft-delete",obj("index",index),this::update)).show());}
+        if(r.length()>0){
+            text(body,"Tap a lesson to edit it. Use × to delete one.",14,MUTED,false);
+            if(packet*25<r.length())btn(body,"Delete packet "+(packet+1)+" · "+Math.min(25,r.length()-packet*25)+" lessons",false,()->{
+                JSONObject a=draftArgs("packet");
+                try{a.put("index",packet);}catch(Exception e){return;}
+                changeDraft(a,"Delete packet "+(packet+1)+"?");
+            });
+            btn(body,"Archive and clear draft",false,()->changeDraft(draftArgs("archive"),"Archive and clear?"));
+            btn(body,"Clear entire draft · "+r.length(),false,()->changeDraft(draftArgs("clear"),"Delete all draft lessons?"));
+        }
         btn(body,"📤  Export lesson pack",false,()->act("draft-export",new JSONObject(),this::saveDocument));
         btn(body,"🗂️  Add complete set to queue",true,()->act("queue-preview",new JSONObject(),checked->previewDialog("Queue checked set",checked,()->act("queue-add",obj("approved_sha256",checked.optString("sha256")),d->{draft=d;gotoTab(3);}))));
         btn(body,"✅  Validate draft",true,()->act("draft-check",new JSONObject(),d->new AlertDialog.Builder(this).setTitle("Draft validation passed").setMessage(d.optInt("count")+" lessons · "+d.optInt("complete_packets")+" complete packets\n"+d.optInt("exams_checked")+" sealed exams checked without revealing content.\n"+(d.optBoolean("complete_set")?"Complete 100-lesson draft.":"Complete the set before release.")).setPositiveButton("OK",null).show()));
@@ -288,7 +300,7 @@ public class MainActivity extends Activity {
         showSettingsReview(c);btn(c,"📖 Zeddy101 help",false,()->openHelp());
         LinearLayout hw=col(body,PANEL);text(hw,"📱 Hardware guards",19,TEXT,true);text(hw,"Optional device-local limits. All custom guards are off by default; Android manages device resources.",14,MUTED,false);btn(hw,school?"View hardware guards":"Review or adjust hardware guards",false,()->act("hardware-get",new JSONObject(),this::hardwareDialog));
 
-        if(!hatched()&&!status.optBoolean("running")&&status.optInt("unconfirmed")==0){LinearLayout look=col(body,PANEL);text(look,"Personalize Zeddy",19,TEXT,true);text(look,"Choose Zeddy’s appearance and menu icons before birth. These are cosmetic only.",14,MUTED,false);btn(look,school?"Personalize in MyZeddy":"Choose emojis",false,()->{if(school)openOther();else personalize();});}
+        if(!status.optBoolean("running")&&status.optInt("unconfirmed")==0){LinearLayout look=col(body,PANEL);text(look,"Personalize Zeddy",19,TEXT,true);text(look,"Choose Zeddy’s appearance and menu icons whenever training is idle. These are cosmetic only.",14,MUTED,false);btn(look,school?"Personalize in MyZeddy":"Choose emojis",false,()->{if(school)openOther();else personalize();});}
         btn(body,"🧩 Emoji kitchen",false,()->emojiKitchen());
         LinearLayout storage=col(body,PANEL);text(storage,"📁 Shared folder",19,TEXT,true);text(storage,"Select or create Documents/MyZeddy in MyZeddy. Both apps export here; live weights stay private.",14,MUTED,false);btn(storage,"Choose shared folder",false,()->chooseWorkspace());
         if(!school){
@@ -452,6 +464,86 @@ public class MainActivity extends Activity {
         act(action,obj("offset",offset),r->{String md="# Zeddybase "+title+"\n\nCommitted data unless marked trial telemetry.\n\n```json\n"+r.toString()+"\n```\n";JSONObject report=obj("filename","Zeddybase-"+action+"-"+offset+".md");try{report.put("markdown",md);}catch(Exception ignored){}AlertDialog.Builder d=new AlertDialog.Builder(this).setTitle(title).setMessage("Page starting at "+offset+". Export this page for your assistant.").setNegativeButton("Close",null).setNeutralButton("Save Markdown",(x,y)->saveDocument(report));if(!r.isNull("next_offset"))d.setPositiveButton("Next page",(x,y)->xrayPage(action,title,r.optInt("next_offset")));d.show();});
     }
     void reportPicker(){new AlertDialog.Builder(this).setTitle("Save run report").setItems(new String[]{"Before run (pre)","During run (latest committed save)","After run (post)"},(d,w)->act("run-report",obj("phase",new String[]{"pre","during","post"}[w]),this::saveDocument)).setNegativeButton("Cancel",null).show();}
+    void packHelp(){
+        String prompt="Make two downloadable UTF-8 files for MyZeddy. lessons.md (max 64 KiB) must have exactly one fenced json block containing {\"schema\":\"zeddy-lessons-v1\",\"rows\":[[\"manual\",\"question\",\"answer\"]]}. Use my 1–100 Q/A pairs in order, up to 4096 bytes per field. exam.json must be plain JSON {\"title\":\"My Exam\",\"items\":[{\"subject\":\"Skill\",\"prompt\":\"new question\",\"answer\":\"expected answer\"}]}. Use 1–250 unique unseen prompts, no overlap with lessons, fields up to 2048 bytes, title 1–60 English letters or digits and spaces starting with a letter or digit. Replace examples. Preserve exact whitespace, case and emoji. Use nonempty strings. Never append EOS. Ask for missing instructions. Verify counts and overlap.";
+        new AlertDialog.Builder(this).setTitle("Make files with GPT")
+            .setMessage("Copy the request and paste it into your assistant with your lesson pairs and exam goals. Save both files.\n\n1. Import the .md in Workshop and validate it. Each run takes 100 lessons.\n2. In Sealed exams, import the .json, review, save and seal it.\n3. Add the complete set to the queue and choose its exam.\n\nThe copied request contains no personal lessons or exam data.")
+            .setNegativeButton("Close",null).setPositiveButton("Copy request",(d,w)->{
+                android.content.ClipboardManager cm=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("MyZeddy",prompt));
+                toast("Request copied.");
+            }).show();
+    }
+
+    JSONObject draftArgs(String op){
+        JSONObject a=obj("op",op);
+        try{a.put("expected",rows());}catch(Exception e){throw new IllegalStateException(e);}
+        return a;
+    }
+
+    void changeDraft(JSONObject a,String title){
+        act("draft-manage",a,r->{
+            JSONArray next=r.optJSONArray("rows");
+            StringBuilder msg=new StringBuilder(rows().length()+" → "+next.length()+" lessons. Queue and learned weights stay unchanged.");
+            if(a.optString("op").equals("archive"))msg.append("\nSaved privately on this device. Export Markdown for a portable copy.");
+            if(a.optString("op").equals("packet"))msg.append("\nLater lessons move up.");
+            if(next.length()>0)msg.append("\n\n").append(next.toString());
+            new AlertDialog.Builder(this).setTitle(title).setMessage(msg.toString())
+                .setNegativeButton("Cancel",null).setPositiveButton("Confirm",(d,w)->{
+                    try{a.put("confirm",true);a.put("token",r.getString("token"));}
+                    catch(Exception e){toast("Refresh and retry.");return;}
+                    act("draft-manage",a,v->{packet=0;update(v);});
+                }).show();
+        });
+    }
+
+    void editLesson(int i){
+        JSONArray item=rows().optJSONArray(i);
+        JSONObject a=draftArgs("edit");
+        LinearLayout form=new LinearLayout(this);form.setOrientation(LinearLayout.VERTICAL);
+        EditText q=input(form,"Question"),ans=input(form,"Answer");
+        q.setText(item.optString(1));ans.setText(item.optString(2));
+        new AlertDialog.Builder(this).setTitle("Edit lesson "+(i+1)).setView(form)
+            .setNegativeButton("Cancel",null).setPositiveButton("Review",(d,w)->{
+                try{a.put("index",i);a.put("question",q.getText().toString());a.put("answer",ans.getText().toString());}
+                catch(Exception e){toast("Check both fields.");return;}
+                changeDraft(a,"Save as a manual lesson?");
+            }).show();
+    }
+
+    void restoreDraft(){
+        act("draft-manage",draftArgs("archives"),r->{
+            JSONArray names=r.optJSONArray("names");
+            if(names.length()==0){toast("No archived drafts.");return;}
+            String[] options=new String[names.length()];
+            for(int i=0;i<options.length;i++)options[i]=names.optString(i).substring(0,15)+" UTC";
+            new AlertDialog.Builder(this).setTitle("Restore private draft").setItems(options,(d,i)->{
+                JSONObject a=draftArgs("restore");
+                try{a.put("name",names.getString(i));}catch(Exception e){return;}
+                changeDraft(a,"Restore these lessons?");
+            }).setNegativeButton("Cancel",null).show();
+        });
+    }
+
+    void chooseImport(String md){
+        if(rows().length()==0){appendImport(md);return;}
+        new AlertDialog.Builder(this).setTitle("Import into "+rows().length()+" draft lessons")
+            .setMessage("Replace removes the current draft after review. Export or archive first to keep a copy.")
+            .setNegativeButton("Cancel",null).setNeutralButton("Append",(d,w)->appendImport(md))
+            .setPositiveButton("Replace all",(d,w)->{
+                JSONObject a=draftArgs("replace");
+                try{a.put("markdown",md);}catch(Exception e){return;}
+                changeDraft(a,"Replace entire draft?");
+            }).show();
+    }
+    void appendImport(String md){
+        JSONObject args=obj("markdown",md);
+        act("import-check",args,r->previewDialog("Import checked lessons",r,()->{
+            try{args.put("approved_sha256",r.optString("sha256"));}catch(Exception e){return;}
+            act("draft-import",args,this::update);
+        }));
+    }
+
     void importPack(){if(busy)return;documentPending=true;Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("*/*");try{startActivityForResult(i,PICK_MD);}catch(Exception e){documentPending=false;toast("No file picker available.");}}
     void saveDocument(JSONObject d){act("workspace-status",new JSONObject(),r->{if(r.optBoolean("configured"))new AlertDialog.Builder(this).setTitle("Save Markdown").setItems(new String[]{"Shared MyZeddy folder","Choose another location"},(a,b)->{if(b==0)act("workspace-export",d,x->toast("Saved to shared MyZeddy folder."));else saveDocumentPicker(d);}).setNegativeButton("Cancel",null).show();else saveDocumentPicker(d);});}
     void saveDocumentPicker(JSONObject d){pendingMd=d.optString("markdown");if(pendingMd.isEmpty()){toast("There is no report to save.");return;}
@@ -488,7 +580,7 @@ public class MainActivity extends Activity {
         if(req==PICK_WORKSPACE){try{int flags=data.getFlags()&(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);if(flags!=(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION))throw new SecurityException("Read and write folder access required.");getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);act("workspace-configure",obj("uri",uri.toString()),r->toast("Shared MyZeddy workspace created."));}catch(Exception e){toast("Folder permission failed: "+e.getMessage());}return;}
         if(req==SAVE_MD){final String md=pendingMd;pendingMd="";busy=true;io.execute(()->{try(OutputStream o=getContentResolver().openOutputStream(uri,"wt")){if(o==null)throw new IOException("Cannot open file");o.write(md.getBytes(StandardCharsets.UTF_8));o.flush();runOnUiThread(()->{busy=false;toast("Document saved.");});}catch(Exception e){runOnUiThread(()->{busy=false;toast("Save failed: "+e.getMessage());});}});return;}
         if(req!=PICK_MD&&req!=PICK_EXAM)return;busy=true;io.execute(()->{try(InputStream in=getContentResolver().openInputStream(uri)){if(in==null)throw new IOException("Cannot open file");ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){if(b.size()+n>(req==PICK_EXAM?400000:65536))throw new IOException("File too large");b.write(buf,0,n);}String md=StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(b.toByteArray())).toString();
-            runOnUiThread(()->{busy=false;if(req==PICK_EXAM){JSONObject e=obj("text",md);try{e.put("format","json");}catch(Exception ex){}act("exam-preview",e,r->examReview(r.optJSONObject("doc"),r.optString("approval"),false));return;}JSONObject args=obj("markdown",md);act("import-check",args,r->previewDialog("Import checked lessons",r,()->{try{args.put("approved_sha256",r.optString("sha256"));}catch(Exception ignored){}act("draft-import",args,this::update);}));});
+            runOnUiThread(()->{busy=false;if(req==PICK_EXAM){JSONObject e=obj("text",md);try{e.put("format","json");}catch(Exception ex){}act("exam-preview",e,r->examReview(r.optJSONObject("doc"),r.optString("approval"),false));return;}chooseImport(md);});
         }catch(Exception e){runOnUiThread(()->{busy=false;toast("Import failed: "+e.getMessage());});}});
     }
     void previewDialog(String title,JSONObject checked,Runnable accept){JSONArray rows=checked.optJSONArray("rows");if(rows==null||rows.length()==0){toast("No eligible lessons.");return;}StringBuilder text=new StringBuilder(rows.length()+" checked lessons. "+(title.startsWith("Queue")?"This saves a planned run, not a released set.":"This only adds to the draft.")+"\n\n");

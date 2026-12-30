@@ -156,6 +156,9 @@ def _request(base,action,args):
                 control_enabled=engine.available('control'),release_enabled=engine.available('release'),developer_enabled=engine.available('developer'),
                 manual_controls_available=mc.FINAL_LAUNCH_APPROVED,hold_reason='Final Android launch authorization is closed.' if not mc.FINAL_LAUNCH_APPROVED else ('Owner controls authorized.' if engine.available('launch') else 'Local owner authorization required.'),last_launch_result=mc.load(base/'android-last-result.json') if (base/'android-last-result.json').is_file() else None,sequence=seq.status(base),reference_available=False,runtime='embedded CPython',python=sys.version.split()[0],numpy=np.__version__)
         c.ROOT=root;c.STATE=base/'companion';c.snapshot=snapshot
+        if action=='draft-manage':
+            import draft_tools
+            return json.dumps(dict(ok=True,data=draft_tools.apply(root,c.STATE,a)),ensure_ascii=False)
         if action in ('guided-preview','guided-queue'):
             import guided
             return json.dumps(dict(ok=True,data=guided.handle(base,root,c.STATE,action,a)),ensure_ascii=False)

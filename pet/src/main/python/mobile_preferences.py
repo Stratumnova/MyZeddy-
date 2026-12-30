@@ -20,7 +20,7 @@ def appearance(base):
 def save(base,root,a):
     import mobile_control as mc
     s=mc.status(root)
-    if s['last_save'] is not None or s['running'] or s['unconfirmed']:raise ValueError('Personalization is only available before Zeddy hatches.')
+    if s['running'] or s['unconfirmed']:raise ValueError('Change emojis when the trainer is idle.')
     v=validate(a);mb.write(Path(base)/'companion/appearance.json',mb.canonical(v));return v
 def snapshot(base,root):
     import mobile_control as mc
