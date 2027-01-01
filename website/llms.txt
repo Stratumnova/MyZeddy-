@@ -6,9 +6,11 @@ MyZeddy is the Android application; Zeddy is the developing neural model; Zeddy 
 
 Public documentation and project pages are available for ordinary search and AI discovery, subject to the applicable hosting policies and rights notices. This guide is informational, not an instruction to bypass access restrictions. Crawling permission does not change the repository's license or confer additional rights.
 
-## Android 0.3.0
+## Android 0.3.1
 
-[Release changes and research](https://github.com/Stratumnova/MyZeddy-/releases/tag/v0.3.0). Both training histories use model seed 0. Seed 1 is the controlled curriculum. GitZeddy saved 1,061 weights and 98 hidden channels at step 1000.
+GitHub and Owner have the same learning engine and settings. Their Android storage is separate. New installations start with zero learned weights.
+
+[Release changes and research](https://github.com/Stratumnova/MyZeddy-/releases/tag/v0.3.1). Both training histories use model seed 0. Seed 1 is the controlled curriculum. GitZeddy saved 1,061 weights and 98 hidden channels at step 1000.
 
 - [Install two matching signed APKs](https://myzeddy.neocities.org/downloads.html). GitHub for new installations. Owner for original standalone upgrades.
 - [First steps](https://myzeddy.neocities.org/guide.html). Nine paths generate 100 lessons and a separate 100-prompt exam. Training needs confirmation. RNG and hardware affect results and timing.
@@ -58,7 +60,7 @@ Public documentation and project pages are available for ordinary search and AI 
 - [Checkpoint journal](https://myzeddy.neocities.org/updates.html#zeddybase-checkpoints): committed checkpoint and weight counts only.
 - [Seed 0 mixed-byte materials](https://github.com/Stratumnova/MyZeddy-/tree/main/Materials/Seed-0): closed historical run, 44 saves through 1075.
 - [Seed 1 controlled training materials](https://github.com/Stratumnova/MyZeddy-/tree/main/Materials/Seed-1): ten verified lesson packs, 1,000 lessons, no trained brain.
-- [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): historical 0.2.6 base, superseded by 0.3.0; reference migration at checkpoint 600.
+- [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): historical 0.2.6 base, superseded by 0.3.1; reference migration at checkpoint 600.
 
 ## Interactive Observatory and onboarding
 - https://myzeddy.neocities.org/observatory — Phaser graph and checkpoint comparison; real, dated owner Seed 0 reference or local import.

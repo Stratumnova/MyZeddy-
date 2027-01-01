@@ -1,0 +1,44 @@
+name: Publish signed MyZeddy 0.3.1
+on:
+  push:
+    branches: [release/0.3.1]
+    paths: ['.github/workflows/publish-031.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify signed public updates before release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xdelta3
+          git fetch --depth=1 origin 5e52951809e6b2c72612d71a15111d3681ed8ced
+          git checkout FETCH_HEAD -- delivery031
+          mkdir old dist
+          gh release download v0.3.0 -p '*.apk' -D old
+          (cd old && sha256sum -c ../releases/0.3.0-apks.sha256)
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          for edition in GitHub Owner; do
+            expected=d3b431d5739490addb5de60a7804d52ebec47d48620d1c6aa34faefe4ff1eccf
+            if [ "$edition" = Owner ]; then expected=c8139a23f7c90f7a2790762ea7d08aab07d6e4b39916acece5c7bd48a9df0175; fi
+            for app in MyZeddy ZeddyWorkshop; do
+              file=$app-$edition.apk
+              cat delivery031/$file.delta.* >"$file.delta"
+              xdelta3 -d -s "old/$file" "$file.delta" "dist/$file"
+              "$signer" verify --print-certs "dist/$file" | grep -Fi "$expected"
+            done
+          done
+          for edition in GitHub Owner; do
+            unzip -p "dist/MyZeddy-$edition.apk" assets/runtime.zip | sha256sum | grep -F b84db89c42b48ac8ed702b6db8cd07ce68015fc0cca9ac9350c52c5340852e86
+          done
+          python3 -B tools/paired_zip.py dist
+          cp releases/SHA256SUMS.txt dist/
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          gh release create v0.3.1 --target "$GITHUB_SHA" --title "MyZeddy 0.3.1 · Shared GitZeddy engine" --notes-file releases/0.3.1.md dist/*.apk dist/*.zip dist/SHA256SUMS.txt
