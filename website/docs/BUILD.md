@@ -1,4 +1,4 @@
-# Build Android 0.2.9
+# Build Android 0.3.0
 
 Use Linux, JDK 21, Gradle 9.9.2, Android SDK 36 with build tools 36.0.0, Python 3.13 and an ARM64 Android target at API 29 or later. Set ANDROID_HOME. Run these from the repository root.
 
@@ -7,4 +7,4 @@ Use Linux, JDK 21, Gradle 9.9.2, Android SDK 36 with build tools 36.0.0, Python 
 3. For private builds use your own signing key for both matching packages. Self-signed builds cannot update official installs. Keep private keys outside the project. See SIGNING.md for official certificates.
 4. For planner checks install NumPy in the host Python environment and run python3 -B tests/check_guided.py. The tests generate plans, reject stale approvals and compare all training and test prompts without starting a trainer.
 
-The embedded runtime.zip is supplied with its digest. The Android modules and embedded runtime are the release inputs. Historical source mirrors document earlier development. Do not substitute an earlier runtime in a saved learner.
+Gradle runs tools/runtime030.py to patch the pinned 0.2.9 base archive in tools/runtime-base and generate runtime.zip and its digest. Run python3 -B tools/runtime030.py then python3 -B tests/check_030.py for isolated checks. The Android modules and embedded runtime are the release inputs. Historical source mirrors document earlier development. Do not substitute an earlier runtime in a saved learner.

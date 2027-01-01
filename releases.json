@@ -1,44 +1,44 @@
 {
-  "base_version": "0.2.9",
+  "base_version": "0.3.0",
   "optional_patch": null,
   "downloads": "https://myzeddy.neocities.org/downloads.html",
-  "sha256_manifest": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/SHA256SUMS.txt",
+  "sha256_manifest": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.3.0/SHA256SUMS.txt",
   "files": [
     {
-      "filename": "MyZeddy-GitHub-0.2.9.zip",
-      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/MyZeddy-GitHub-0.2.9.zip",
-      "sha256": "3fa4dee3a94beca4495a0386952ebc98ed089912052fc7d437a0b7e5f923f905",
-      "bytes": 39298720
+      "filename": "MyZeddy-GitHub-0.3.0.zip",
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.3.0/MyZeddy-GitHub-0.3.0.zip",
+      "sha256": "108c2a1962cf8d5cbb5472213bf4e0e9bdf4ffa909a247784582bb6832786b6d",
+      "bytes": 39336796
     },
     {
       "filename": "MyZeddy-GitHub.apk",
-      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/MyZeddy-GitHub.apk",
-      "sha256": "dbd3cee087a49369603a5b874f00becdcda1f551244e9f2d448ed7e41f48995c",
-      "bytes": 35143200
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.3.0/MyZeddy-GitHub.apk",
+      "sha256": "c5084ff62aad0d53d02acda49fc978828a69f58ec635f365806064fa674b4b76",
+      "bytes": 35159584
     },
     {
-      "filename": "MyZeddy-Owner-0.2.9.zip",
-      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/MyZeddy-Owner-0.2.9.zip",
-      "sha256": "e9f40770db2206de377ee18237a51b65507d8d7ff1f591ba5ec0b93b32d0418b",
-      "bytes": 39306846
+      "filename": "MyZeddy-Owner-0.3.0.zip",
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.3.0/MyZeddy-Owner-0.3.0.zip",
+      "sha256": "569b41988d008059f291e275d91479b49f9ec32921fdea2f0dd0237b825f24ce",
+      "bytes": 39344922
     },
     {
       "filename": "MyZeddy-Owner.apk",
-      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/MyZeddy-Owner.apk",
-      "sha256": "2e90adca82ea5e966e9bcb5ca0d70d0e94a3d6b591f3b98a32face0686cc6be6",
-      "bytes": 35147300
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.3.0/MyZeddy-Owner.apk",
+      "sha256": "421dc0f99ba63e77ee5c6fc84f44ebf29460b2c0d5073d98c248067c8024929c",
+      "bytes": 35163684
     },
     {
       "filename": "ZeddyWorkshop-GitHub.apk",
-      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/ZeddyWorkshop-GitHub.apk",
-      "sha256": "9ddb81bc2776ca35621674ec351db00e41422c7828c9de4ed589ea092fff1347",
-      "bytes": 2712154
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.3.0/ZeddyWorkshop-GitHub.apk",
+      "sha256": "9833a1d58319ac721d9e136f1df0c97e3f7b23ebf2d740792939cad25b85051d",
+      "bytes": 2732634
     },
     {
       "filename": "ZeddyWorkshop-Owner.apk",
-      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.2.9/ZeddyWorkshop-Owner.apk",
-      "sha256": "3bf6056b76589e8037b55973642ebc0f75a1765f3868a1da4909a82ba416a674",
-      "bytes": 2716254
+      "url": "https://github.com/Stratumnova/MyZeddy-/releases/download/v0.3.0/ZeddyWorkshop-Owner.apk",
+      "sha256": "0a1fa86fc5cb574a1d79f247fb6455cfc257d53fcc3a67dd0ba8b1dd29893490",
+      "bytes": 2736734
     }
   ],
   "archives": [

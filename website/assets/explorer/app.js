@@ -11,7 +11,7 @@ function setScan(x,demo=false,owner=false){
  scan=P.validate(x);isDemo=demo;index=scan.snapshots.length-1;base=Math.max(0,index-1);selected=null;focus=null;byteFocus=null;offset=0;stopPlay();
  const opts=scan.snapshots.map((s,i)=>option(i,'Checkpoint '+s.step));
  $('checkpoint').replaceChildren(...opts.map(e=>e.cloneNode(true)));$('baseline').replaceChildren(...opts);$('scrub').max=scan.snapshots.length-1;
- $('source-badge').className='pill'+(demo?'':' real');txt('source-badge',demo?'Illustrative sample · not owner data':owner?'Owner reference · Seed 0':'Local analysis export');
+ $('source-badge').className='pill'+(demo?'':' real');txt('source-badge',demo?'Illustrative sample · not owner data':owner?(owner===2?'Controlled · Seed 1':'Mixed bytes · Seed 0'):'Local analysis export');
  txt('status',(demo?'Loaded a deterministic synthetic example. No live model data.':'Loaded '+String(scan.model||'Zeddy').slice(0,100)+' · '+scan.engine)+' · '+scan.snapshots.length+' checkpoint(s). '+(scan.captured_utc?'Captured '+scan.captured_utc+'. ':'')+(owner?'Public reference file, not a live feed. Your own imports stay local.':'No file leaves the browser.'));
  $('scan-content').hidden=false;$('csv').disabled=false;
  $('family').value='';$('sign').value='';$('search').value='';
@@ -89,6 +89,15 @@ async function loadOwner(){const epoch=++browseEpoch;txt('status','Loading the p
  if(!ownerFile){if(window.MYZEDDY_REFERENCE_ZIP){ownerFile=new Blob([Uint8Array.from(atob(window.MYZEDDY_REFERENCE_ZIP),c=>c.charCodeAt(0))]);}else{let r=await fetch('assets/explorer/owner-reference.zip',{cache:'no-cache'});if(!r.ok)throw Error('Reference not available');ownerFile=await r.blob();}}
  const data=await P.read(ownerFile);if(epoch===browseEpoch)setScan(data,false,true);
  }catch(e){if(epoch===browseEpoch)txt('status','Reference unavailable: '+e.message+'. You can open your own export or download and open the reference ZIP manually.');}}
+$('controlled').onclick=async function(){
+ const epoch=++browseEpoch;stopPlay();txt('status','Loading controlled curriculum…');
+ try{
+  const r=await fetch('assets/explorer/controlled-1000.zip');
+  if(!r.ok)throw Error('Scan unavailable');
+  const next=await P.read(await r.blob());
+  if(epoch===browseEpoch)setScan(next,false,2);
+ }catch(e){if(epoch===browseEpoch)txt('status','Could not open Seed 1. Download the GitZeddy scan and open it locally.');}
+};
 $('demo').onclick=loadOwner;$('clear').onclick=clearScan;
 $('checkpoint').onchange=()=>goto(+$('checkpoint').value);$('baseline').onchange=()=>{base=+$('baseline').value;render()};$('scrub').oninput=()=>goto(+$('scrub').value);
 $('back').onclick=()=>{stopPlay();goto(index-1)};$('forward').onclick=()=>{stopPlay();goto(index+1)};

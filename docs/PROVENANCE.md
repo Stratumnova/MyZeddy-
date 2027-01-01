@@ -1,3 +1,11 @@
+# MyZeddy 0.3.0 · 1 January 2027
+
+[Tagged build inputs](https://github.com/Stratumnova/MyZeddy-/tree/v0.3.0) · [both Android builds](https://github.com/Stratumnova/MyZeddy-/actions/runs/53211439033) · [signed release verification](https://github.com/Stratumnova/MyZeddy-/actions/runs/53211629814) · [checksums](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.3.0/SHA256SUMS.txt)
+
+Signed offline with the existing edition certificates. The public patch changes completion and byte tracking on the 0.2.9 runtime. The separate research engine has additional changes.
+
+[Seed 1 controlled scan](https://myzeddy.neocities.org/assets/explorer/controlled-1000.zip) · SHA-256 e57b87efca2bc8a9a5b690b290e061fc709a4a8fdc5e4ce3eb72539c164adf3b. This analysis export covers GitZeddy saves 0 through 1,000 in 25-lesson steps. Every neural and governance digest was checked. It contains signed edges and byte counts, without raw checkpoint files or exam items. Both histories use initialization seed 0.
+
 # Build and data provenance · 29 December 2026
 
 ## Android

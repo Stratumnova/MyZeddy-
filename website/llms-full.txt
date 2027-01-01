@@ -6,7 +6,9 @@ MyZeddy is the Android application; Zeddy is the developing neural model; Zeddy 
 
 Public documentation and project pages are available for ordinary search and AI discovery, subject to the applicable hosting policies and rights notices. This guide is informational, not an instruction to bypass access restrictions. Crawling permission does not change the repository's license or confer additional rights.
 
-## Android 0.2.9
+## Android 0.3.0
+
+[Release changes and research](https://github.com/Stratumnova/MyZeddy-/releases/tag/v0.3.0). Both training histories use model seed 0. Seed 1 is the controlled curriculum. GitZeddy saved 1,061 weights and 98 hidden channels at step 1000.
 
 - [Install two matching signed APKs](https://myzeddy.neocities.org/downloads.html). GitHub for new installations. Owner for original standalone upgrades.
 - [First steps](https://myzeddy.neocities.org/guide.html). Nine paths generate 100 lessons and a separate 100-prompt exam. Training needs confirmation. RNG and hardware affect results and timing.
@@ -54,8 +56,9 @@ Public documentation and project pages are available for ordinary search and AI 
 
 ## Zeddybase checkpoint journal and optional engine patch
 - [Checkpoint journal](https://myzeddy.neocities.org/updates.html#zeddybase-checkpoints): committed checkpoint and weight counts only.
-- [Seed 1 training materials](https://github.com/Stratumnova/MyZeddy-/tree/main/Materials/Seed-1): ten verified lesson packs, 1,000 lessons, no trained brain.
-- [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): historical 0.2.6 base, superseded by 0.2.9; reference migration at checkpoint 600.
+- [Seed 0 mixed-byte materials](https://github.com/Stratumnova/MyZeddy-/tree/main/Materials/Seed-0): closed historical run, 44 saves through 1075.
+- [Seed 1 controlled training materials](https://github.com/Stratumnova/MyZeddy-/tree/main/Materials/Seed-1): ten verified lesson packs, 1,000 lessons, no trained brain.
+- [Optional 0.2.7 patch](https://myzeddy.neocities.org/downloads.html#optional-patch): historical 0.2.6 base, superseded by 0.3.0; reference migration at checkpoint 600.
 
 ## Interactive Observatory and onboarding
 - https://myzeddy.neocities.org/observatory — Phaser graph and checkpoint comparison; real, dated owner Seed 0 reference or local import.
@@ -125,7 +128,8 @@ Checkpoint 200 was the first saved point with a complete training response (1 of
 - [Owner scans from 0 to 1,075](https://myzeddy.neocities.org/assets/explorer/owner-reference.zip)
 - [Provenance](https://myzeddy.neocities.org/docs/PROVENANCE.md)
 
-# Your first set with MyZeddy 0.2.9
+
+# Your first set with MyZeddy 0.3.0
 
 1. On a 64-bit ARM phone with Android 10 or newer, install MyZeddy and then Zeddy Workshop from the same edition. Open MyZeddy first. Existing standalone users should back up and update with Owner. A GitHub install has separate private storage.
 2. Tap Hatch Zeddy on a fresh install. Tap Choose a learning path and pick First steps. Leave the lesson seed empty for a random choice. Different lessons may lead to different pathways, timing and results.
@@ -135,7 +139,12 @@ Checkpoint 200 was the first saved point with a complete training response (1 of
 
 Open ? for the button guide. Support is available at https://myzeddy.neocities.org/faq.html
 
-# Control reference · 0.2.9
+## Answer cutoff
+
+In MyZeddy Settings between runs, hold automatic progression and choose Auto, Manual or Fixed. Auto uses the longest target in the released curriculum plus extra characters, within your minimum and maximum. Manual applies through the next normal set completion and then returns to Auto. Fixed persists. Each field accepts 1–512, with zero also allowed for extra. A low ceiling can prevent valid answers. Larger values can increase Sleep time. Settings are device-local. A forced cutoff never earns STOP.
+
+
+# Control reference · 0.3.0
 
 Controls appear when available. Use ? for Help and ↻ to refresh.
 
@@ -163,8 +172,8 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 
 | Control | What happens |
 |---|---|
-| Chat / Ask | Send your prompt to the current learner. Early answers may be empty, repeated or incomplete. Asking is separate from adding a lesson. |
-| Brain / View pathways | Inspect learned connections. Next 100 shows the next page of connections. Direct links connect bytes, hidden channels combine signals and recurrent links carry information between steps. A connection alone cannot prove a correct answer. |
+| Chat / Send / Clear chat | The latest 100 exchanges stay on your device until cleared. History is display only. Send your prompt to the current learner. Early answers may be empty, repeated or incomplete. Asking is separate from adding a lesson. |
+| Brain / View pathways | View characters, UTF-8 bytes, incident counts and hidden hubs. Raw edge weights retains the paged list. Direct links connect bytes, hidden channels combine signals and recurrent links carry information between steps. A connection alone cannot prove a correct answer. |
 | Next page / Back | Move through a long list or return to the prior view. Android Back also returns to the preceding screen. |
 | Export X-ray | Choose Brain inventory for counts, Pathways for edges, Characters for byte coverage, Training answers for responses, Sleep events for replay, Checkpoint history for changes or Exam aggregates for held-out scores. |
 | Export Observatory scan ZIP / Metrics only / Include lesson text | Create a portable scan. Use metrics for sharing. Including lesson text can expose private material. Review before sharing. |
@@ -209,7 +218,7 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 | Choose a learning path / Preview lessons / Seal and queue | Use the same nine paths described under MyZeddy. This handles the exam too. Return to MyZeddy to release the set. |
 | Lessons / Add lesson / Copy one character exactly | Enter a question and expected answer or use a single character as both. Check spaces and punctuation before adding. |
 | Load optional starter character set / Load | Bring starter material into the editor. Review the draft before accepting any replacement. |
-| Generate checked questions / Check preview | Generate lessons with the manual builder and inspect its proposed rows. Use the guided path for an automatically attached exam. |
+| Generate checked questions / Check preview | Choose digits, arithmetic, letters or mixed basics. Review the exact draft. Byte drills remain optional. Use the guided path for an automatically attached exam. |
 | Import Markdown lesson pack / Export draft as Markdown / Export lesson pack | Read a compatible lesson file, save editable text or export the pack. Exports leave the draft in place. |
 | Review / Packet 1–4 / View questions | Inspect each group of 25. Check that each expected answer matches the question, including capitalization. |
 | Add from Review / Edit / Save / Delete | Add from Review opens the completed draft for queuing. Edit changes a row, Save keeps the edit and × or Delete removes a lesson. Review again before queuing. |
@@ -249,7 +258,12 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 | Copy pair as text / Save PNG | Copy the two characters or save the rendered image. Text and pictures are different formats. |
 | OK / Understood / Close / Cancel / Confirm | Dismiss a message, abandon the proposed action or accept the specific action described in the dialog. Read destructive warnings before confirming. |
 
-# Build Android 0.2.9
+## Answer cutoff
+
+In MyZeddy Settings between runs, hold automatic progression and choose Auto, Manual or Fixed. Auto uses the longest target in the released curriculum plus extra characters, within your minimum and maximum. Manual applies through the next normal set completion and then returns to Auto. Fixed persists. Each field accepts 1–512, with zero also allowed for extra. A low ceiling can prevent valid answers. Larger values can increase Sleep time. Settings are device-local. A forced cutoff never earns STOP.
+
+
+# Build Android 0.3.0
 
 Use Linux, JDK 21, Gradle 9.9.2, Android SDK 36 with build tools 36.0.0, Python 3.13 and an ARM64 Android target at API 29 or later. Set ANDROID_HOME. Run these from the repository root.
 
@@ -258,9 +272,10 @@ Use Linux, JDK 21, Gradle 9.9.2, Android SDK 36 with build tools 36.0.0, Python 
 3. For private builds use your own signing key for both matching packages. Self-signed builds cannot update official installs. Keep private keys outside the project. See SIGNING.md for official certificates.
 4. For planner checks install NumPy in the host Python environment and run python3 -B tests/check_guided.py. The tests generate plans, reject stale approvals and compare all training and test prompts without starting a trainer.
 
-The embedded runtime.zip is supplied with its digest. The Android modules and embedded runtime are the release inputs. Historical source mirrors document earlier development. Do not substitute an earlier runtime in a saved learner.
+Gradle runs tools/runtime030.py to patch the pinned 0.2.9 base archive in tools/runtime-base and generate runtime.zip and its digest. Run python3 -B tools/runtime030.py then python3 -B tests/check_030.py for isolated checks. The Android modules and embedded runtime are the release inputs. Historical source mirrors document earlier development. Do not substitute an earlier runtime in a saved learner.
 
-# Release identities · 0.2.9 (21)
+
+# Release identities · 0.3.0 (23)
 
 | Edition | App ID prefix | SHA-256 signing certificate |
 |---|---|---|
@@ -268,6 +283,15 @@ The embedded runtime.zip is supplied with its digest. The Android modules and em
 | GitHub | com.thepit.zeddybase.community | d3b431d5739490addb5de60a7804d52ebec47d48620d1c6aa34faefe4ff1eccf |
 
 Append .pet for MyZeddy and .school for Workshop. Check each with apksigner verify --print-certs. Both members of a pair must use the corresponding certificate. Signing keys stay outside GitHub. Back up before updating. An update must retain both ID and certificate and increase the version code.
+
+
+# MyZeddy 0.3.0 · 1 January 2027
+
+[Tagged build inputs](https://github.com/Stratumnova/MyZeddy-/tree/v0.3.0) · [both Android builds](https://github.com/Stratumnova/MyZeddy-/actions/runs/53211439033) · [signed release verification](https://github.com/Stratumnova/MyZeddy-/actions/runs/53211629814) · [checksums](https://github.com/Stratumnova/MyZeddy-/releases/download/v0.3.0/SHA256SUMS.txt)
+
+Signed offline with the existing edition certificates. The public patch changes completion and byte tracking on the 0.2.9 runtime. The separate research engine has additional changes.
+
+[Seed 1 controlled scan](https://myzeddy.neocities.org/assets/explorer/controlled-1000.zip) · SHA-256 e57b87efca2bc8a9a5b690b290e061fc709a4a8fdc5e4ce3eb72539c164adf3b. This analysis export covers GitZeddy saves 0 through 1,000 in 25-lesson steps. Every neural and governance digest was checked. It contains signed edges and byte counts, without raw checkpoint files or exam items. Both histories use initialization seed 0.
 
 # Build and data provenance · 29 December 2026
 
@@ -283,6 +307,7 @@ The earlier reference was trained on the original standalone application and cha
 - [Analysis ZIP](https://myzeddy.neocities.org/assets/explorer/owner-reference.zip) · SHA-256 46d1e93beb3f86484a0b95ed813cb39f47698c5961e3587d31a10e18f1c8d3f2. Captured 2026-12-29T22:27:52.074316+00:00. The full timeline is compiled from the owner's signed-weight observations across 44 joint saves. The standard app export can have a shorter history.
 - [Checkpoint index](https://myzeddy.neocities.org/checkpoints.json) · every 25 lessons. Neural and governance digests and the parent chain were checked. Sealed report digests were compared with committed administration records. Only counts are public. The scan includes pathway values, byte and character exposure, numeric metrics and Sleep summaries. It excludes lesson text, exam content, private restore state and optimizer values.
 - [Set journal](https://myzeddy.neocities.org/zeddybase-updates.html) · ten completed sets. Counts at 1,025–1,075 are interim observations. The first cross-link date records the first committed observation, not a specific causal lesson.
+
 
 # System architecture
 ## Components and data flow

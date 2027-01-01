@@ -1,4 +1,4 @@
-# Control reference · 0.2.9
+# Control reference · 0.3.0
 
 Controls appear when available. Use ? for Help and ↻ to refresh.
 
@@ -26,8 +26,8 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 
 | Control | What happens |
 |---|---|
-| Chat / Ask | Send your prompt to the current learner. Early answers may be empty, repeated or incomplete. Asking is separate from adding a lesson. |
-| Brain / View pathways | Inspect learned connections. Next 100 shows the next page of connections. Direct links connect bytes, hidden channels combine signals and recurrent links carry information between steps. A connection alone cannot prove a correct answer. |
+| Chat / Send / Clear chat | The latest 100 exchanges stay on your device until cleared. History is display only. Send your prompt to the current learner. Early answers may be empty, repeated or incomplete. Asking is separate from adding a lesson. |
+| Brain / View pathways | View characters, UTF-8 bytes, incident counts and hidden hubs. Raw edge weights retains the paged list. Direct links connect bytes, hidden channels combine signals and recurrent links carry information between steps. A connection alone cannot prove a correct answer. |
 | Next page / Back | Move through a long list or return to the prior view. Android Back also returns to the preceding screen. |
 | Export X-ray | Choose Brain inventory for counts, Pathways for edges, Characters for byte coverage, Training answers for responses, Sleep events for replay, Checkpoint history for changes or Exam aggregates for held-out scores. |
 | Export Observatory scan ZIP / Metrics only / Include lesson text | Create a portable scan. Use metrics for sharing. Including lesson text can expose private material. Review before sharing. |
@@ -72,7 +72,7 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 | Choose a learning path / Preview lessons / Seal and queue | Use the same nine paths described under MyZeddy. This handles the exam too. Return to MyZeddy to release the set. |
 | Lessons / Add lesson / Copy one character exactly | Enter a question and expected answer or use a single character as both. Check spaces and punctuation before adding. |
 | Load optional starter character set / Load | Bring starter material into the editor. Review the draft before accepting any replacement. |
-| Generate checked questions / Check preview | Generate lessons with the manual builder and inspect its proposed rows. Use the guided path for an automatically attached exam. |
+| Generate checked questions / Check preview | Choose digits, arithmetic, letters or mixed basics. Review the exact draft. Byte drills remain optional. Use the guided path for an automatically attached exam. |
 | Import Markdown lesson pack / Export draft as Markdown / Export lesson pack | Read a compatible lesson file, save editable text or export the pack. Exports leave the draft in place. |
 | Review / Packet 1–4 / View questions | Inspect each group of 25. Check that each expected answer matches the question, including capitalization. |
 | Add from Review / Edit / Save / Delete | Add from Review opens the completed draft for queuing. Edit changes a row, Save keeps the edit and × or Delete removes a lesson. Review again before queuing. |
@@ -111,3 +111,7 @@ Controls appear when available. Use ? for Help and ↻ to refresh.
 | Choose emojis / Personalize in MyZeddy / Choose / Emoji kitchen / Browse first emoji / Browse second emoji / Select | Before hatching, choose a single symbol or combine a pair for appearance. Avatar and menu choices do not train the model. |
 | Copy pair as text / Save PNG | Copy the two characters or save the rendered image. Text and pictures are different formats. |
 | OK / Understood / Close / Cancel / Confirm | Dismiss a message, abandon the proposed action or accept the specific action described in the dialog. Read destructive warnings before confirming. |
+
+## Answer cutoff
+
+In MyZeddy Settings between runs, hold automatic progression and choose Auto, Manual or Fixed. Auto uses the longest target in the released curriculum plus extra characters, within your minimum and maximum. Manual applies through the next normal set completion and then returns to Auto. Fixed persists. Each field accepts 1–512, with zero also allowed for extra. A low ceiling can prevent valid answers. Larger values can increase Sleep time. Settings are device-local. A forced cutoff never earns STOP.
