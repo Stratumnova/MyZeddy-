@@ -13,15 +13,16 @@ def release(root,rows,entry,expected,birth,first_preview):
         if sha(root/rc.RUN_FILE)!=expected['config_sha'] or sha(root/rc.SETTINGS_FILE)!=expected['settings_sha']:raise ValueError('Release state changed; review again.')
         if rc.training(cfg) or any(pm.scan(root,'z111/engine/r12_launch.py','python')):raise ValueError('Trainer active or ambiguous.')
         if (root/mra.MANIFEST).read_bytes()!=mra.manifest_bytes(rc.E,root):raise ValueError('Engine integrity check failed.')
-        run=Path(cfg['run_dir']);why=rn.waiting_problem(run)
+        run=Path(cfg['run_dir']);why=rn.rollback_problem(run) or rn.waiting_problem(run)
         if why or rn.read_stop(run) or (run/'owner-pause.json').exists():raise ValueError('Waiting intervention; resolve it first.')
         if len(rows)!=100:raise ValueError('A set requires exactly 100 lessons.')
         name='app-'+entry['id']
         if birth:
             if cfg['lessons']!=0 or cfg.get('curriculum_file') or cfg.get('birth_from') or run.exists():raise ValueError('Birth requires untouched, unreleased zero state.')
             old=[];c2=copy.deepcopy(cfg)
-            st.update(seed=0,share_mode='owner',stop_share=.5,space_share=.055,watch_keys=[],changes=[],revision='zeddybase-seed0',set_by='Owner: Seed 0 curriculum settings',meaning='Personal Zeddy clean birth; no prior model state inherited.')
-            st['changes']=[dict(time=time.strftime('%Y-%m-%d %H:%M:%S UTC',time.gmtime()),operator='Zed',name='birth',seed=0,stop_share=.5,space_share=.055)]
+            adaptive=shares.character_shares(shares.fair_share(rows))
+            st.update(seed=0,share_mode='owner',stop_share=adaptive['stop_share'],space_share=adaptive['space_share'],watch_keys=[],changes=[],revision='zeddybase-seed0',set_by='Owner: Seed 0 curriculum settings',meaning='Personal Zeddy clean birth; no prior model state inherited.')
+            st['changes']=[dict(time=time.strftime('%Y-%m-%d %H:%M:%S UTC',time.gmtime()),operator='Zed',name='birth',seed=0,stop_share=adaptive['stop_share'],space_share=adaptive['space_share'])]
             c2['lineage']=[];c2['growth_groups']=[dict(group=1,start=1,end=100,allowances=cfg['growth_groups'][0]['allowances'])]
             c2['birth']='Seed 0, zero inherited weights; release prepared, not launched.'
         else:
@@ -34,6 +35,11 @@ def release(root,rows,entry,expected,birth,first_preview):
             if not timeline or timeline[-1]['joint_sha256']!=expected['joint_sha']:raise ValueError('Committed chain changed.')
             report=run.with_name(run.name+'-exam')/f'exam-g1-{step:05d}.json'
             if not report.is_file() or report.is_symlink() or sha(report)!=expected.get('exam_report_sha'):raise ValueError('Exam review changed; review again.')
+            from mobile_exam import read,admin
+            result=read(root,step)
+            if not result['available'] or result['report_sha']!=expected.get('exam_report_sha') or result['passed']!=expected.get('exam_passed'):raise ValueError('Verified exam evidence changed.')
+            why=admin(root).evidence_problem(root)
+            if why:raise ValueError(why)
             old=json.loads((root/cfg['curriculum_file']).read_bytes())
             if rc.digest(old)!=cfg['curriculum_sha256']:raise ValueError('Plan digest mismatch.')
             c2=copy.deepcopy(cfg);c2.setdefault('lineage',[]).append(dict(sha256=cfg['curriculum_sha256'],plan=cfg['curriculum_file'],lessons_kept=len(old),pack=name))
@@ -46,5 +52,6 @@ def release(root,rows,entry,expected,birth,first_preview):
         if birth:
             sp.validate(st);shares.check(st,new);files[rc.SETTINGS_FILE]=rc.run_bytes(st)
             files[mra.MANIFEST]=mra.manifest_bytes(rc.E,root,overrides=files)
+        if rc.SETTINGS_FILE in files:st=json.loads(files[rc.SETTINGS_FILE])
         rc.publish(files,new_only)
         return dict(plan=rel,lessons=len(new),seed=st['seed'],stop_share=st['stop_share'],space_share=st['space_share'],launched=False)

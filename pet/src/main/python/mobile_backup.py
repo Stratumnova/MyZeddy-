@@ -106,7 +106,7 @@ def check_tree(root,archive,source_root):
         raise ValueError('Unexpected non-state member: '+n[:120])
     cfg=json.loads((root/'z111/engine/r12-run.json').read_bytes());st=json.loads((root/'z111/engine/z111-settings.json').read_bytes())
     if cfg.get('run_id')!='zeddybase' or cfg.get('run_dir')!=str(Path(source_root)/'runs/zeddybase') or cfg.get('birth_from'):raise ValueError('Backup run identity invalid.')
-    sp.validate(st)
+    sp.validate(st,json.loads((root/'z111/engine/settings-policy.json').read_bytes()))
     audit=json.loads((root/mra.MANIFEST).read_bytes());want=json.loads(mra.manifest_bytes(root/'z111/engine',root))
     want['dependency_sha256']={str(Path(source_root)/Path(k).relative_to(root)):h for k,h in want['dependency_sha256'].items()}
     if audit!=want:raise ValueError('Backup release manifest mismatch.')
@@ -238,6 +238,10 @@ def migrate(base):
             if set(actual_delta)!={'z111/engine/byte_tracking.py','z111/engine/completion_candidate.py'}:raise ValueError('Unexpected upgrade contents.')
             reviewed_scoring_pair=True
             scoring_delta=actual_delta
+        unified = oldsum in ['56c7d70d0aadb2415376c87eefcbabd3ea03ac6aa36250ba8895f8b273bc3dda', '20b531965b6ce60a8b1c3ddc35281b37218c86a774fa1e1034ffb63e53b0a21b', 'ea9f5286a3dfbc4a7e602e09da56a3d564e3181743ffcbb427a75b587168401b'] and newsum=='b84db89c42b48ac8ed702b6db8cd07ce68015fc0cca9ac9350c52c5340852e86'
+        if unified:
+            reviewed_scoring_pair=True
+            scoring_delta=actual_delta
         if reviewed_scoring_pair:
             if actual_delta!=scoring_delta:raise ValueError('Scoring migration member digest mismatch.')
         elif old_members.keys()!=new_members.keys() or (delta and delta not in approved):
@@ -250,6 +254,26 @@ def migrate(base):
         idle(base,root)
         check_tree(root,old,str(root))
         d=new_archive(base);shutil.copytree(root,d/'new-workspace',ignore=shutil.ignore_patterns('__pycache__','*.pyc','*.lock'))
+        if unified:
+            sub=d/'new-workspace/z111/engine'
+            settings=sub/'z111-settings.json'
+            st=json.loads(settings.read_bytes())
+            with zipfile.ZipFile(new) as nz:policy=json.loads(nz.read('z111/engine/settings-policy.json'))
+            if any(st.get(k)!=v for k,v in policy['policy_fixed'].items()):
+                st.update(policy['policy_fixed'])
+                st['changes'].append(dict(name='engine_upgrade',version='0.3.1',previous=oldsum))
+                with zipfile.ZipFile(new) as nz:
+                    template=json.loads(nz.read('z111/engine/z111-settings.json'))
+                for k in ('memory_rule','reward_rule','share_rule','sleep_rule','revision','meaning'):st[k]=template[k]
+                if st['share_mode']=='owner':
+                    cfg=json.loads((sub/'r12-run.json').read_bytes())
+                    rows=json.loads((d/'new-workspace'/cfg['curriculum_file']).read_bytes()) if cfg.get('curriculum_file') else []
+                    from collections import Counter
+                    counts=Counter(c for _,_,answer in rows for c in answer)
+                    stop=min(.1,max(.02,max(counts.values(),default=0)/len(rows))) if rows else .1
+                    if st['stop_share']==.5:st['stop_share']=stop
+                    if st['space_share']==.055:st['space_share']=1.
+                write(settings,canonical(st))
         (d/'new-companion').mkdir()
         with zipfile.ZipFile(new) as nz:
             for n in (actual_delta if reviewed_scoring_pair else delta):

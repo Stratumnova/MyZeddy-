@@ -6,11 +6,11 @@ E = Path(__file__).resolve().parent
 S = json.loads((E / 'z111-settings.json').read_text())
 assert isinstance(S['seed'], int) and not isinstance(S['seed'], bool) and S['seed'] >= 0 and S['share_mode'] in ('auto_balanced', 'owner') and S['runaway_cap_chars'] == 8
 src = (E / 'structural_candidate.py').read_text()
-assert "trial[f'r:{j}:{j}']=.3" in src and "keep=level>=2 and answers_ok and context_ok and loss_ok and margin_ok and improves" in src and "recurrent_gain>1e-8 and" not in src
+assert "trial[f'r:{j}:{j}']=.3" in src and "policy_rules.choose(a,base,keys,len(initial),best)" in src and "recurrent_gain>1e-8 and" not in src
 import completion_candidate as cc
 from engine_candidate import *
 assert cc.RUNAWAY_CAP == 8
-m = Model() if 'Model' in dir() else None
+m = CompletionBranch()
 if m is not None:
     m.params['d:97:97'] = np.array([5.])          # a -> a forever: a runaway
     o = cc.observe(m, b'a', 64)
@@ -29,6 +29,8 @@ except sp.ShareError: pass
 tr=(E / 'trainer_candidate.py').read_text()
 assert '<.0025 or step%100==0' in tr   # wake growth on after every Sleep
 sc = (E / 'structural_candidate.py').read_text()
-assert 'sleep_context_allowance_pct' in sc and 'context_lost_ids' in sc and 'answers_ok' in sc and 'improves' in sc
-assert S['sleep_context_allowance_pct'] == 13 and S['sleep_loss_allowance_pct'] == 0.1 and S['sleep_margin_allowance_pct'] == 1 and S['sleep_answers_lost_max'] == 10 and S['sleep_answers_gained_min'] == 3
-print('PASS seed 28: seed 27 Sleep rule (13% context, 0.1% loss, 1% margin, loss or margin improves, up to 10 lost for 3 gained), , wake growth on after Sleep,, relaxed memory test + loops 0.3, runaway cap 8 characters, balanced stop/space share')
+import sleep_policy as rules
+assert 'context_lost_ids' in sc and 'policy_rules.trade' in sc
+assert S['sleep_context_allowance_pct']==13 and S['sleep_loss_allowance_pct']==.1
+assert S['sleep_margin_allowance_pct']==25 and rules.L==30 and rules.G==40
+print('PASS personal Sleep settings, wake growth, 0.3 loops, runaway cap, share bounds')

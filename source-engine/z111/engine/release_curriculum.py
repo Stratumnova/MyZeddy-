@@ -9,7 +9,7 @@
   python3 -I release_curriculum.py --recover                finish or undo a release that a crash interrupted
 Everything is validated first (curriculum_policy.py: plan size, lessons, built-in answer checks, repeated questions, accepted
 answers, every catalogued sealed exam; share_policy.py: stop/space shares; set_length 100). Only then are the new plan, the
-run file, the settings (auto_balanced only) and the integrity manifest published, together, as one recoverable release
+run file, the adaptive settings and the integrity manifest published, together, as one recoverable release
 (release_journal.py). A release can write ONLY those files, and never overwrites a plan, a lesson set, a sealed exam, the
 accepted-answers list or anything else. A refusal or a crash leaves the previous release exactly as it was. Refused while the
 run is training. Prints counts only, never exam text."""
@@ -78,6 +78,12 @@ def build(run, rows, plan_rel=None, new_plan=None):
                 if st2[k] != v:
                     st2['changes'].append(dict(time=time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime()), operator='auto (Zed rule: best balance)',
                                                name=k, old=st2[k], new=v, pack=run['curriculum_file'], fair_share=fair)); st2[k] = v
+        if sp.mode_of(st2)=='owner':
+            sp.check(st2,rows)
+            for k,v in sp.character_shares(fair_x).items():
+                if st2[k]!=v:
+                    st2['changes'].append(dict(time=time.strftime('%Y-%m-%d %H:%M:%S UTC',time.gmtime()),operator='adaptive character share',name=k,old=st2[k],new=v,pack=run['curriculum_file'],fair_share=fair))
+                    st2[k]=v
         sp.check(st2, rows)
         stp.validate(st2)   # Batch 02: every setting has a role and a valid value, before anything is published
     except (cp.CurriculumError, sp.ShareError, stp.SettingsError) as e: raise Refused(str(e))

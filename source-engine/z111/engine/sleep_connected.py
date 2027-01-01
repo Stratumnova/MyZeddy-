@@ -5,7 +5,7 @@ import numpy as np
 from regulated_growth_candidate import regulated_grow
 from connected_governance import Controller
 from completion_candidate import training_targets,observe
-def sleep(controller,items,recent,authorize,clock,correction=None,skills=None,wake=None):
+def sleep(controller,items,recent,authorize,clock,correction=None,skills=None,wake=None,allowance=0):
     if not items or not recent or not set(recent)<=set(items):raise ValueError("presented scope")
     m,o=controller.model,controller.opt
     def seq(k):
@@ -36,7 +36,10 @@ def sleep(controller,items,recent,authorize,clock,correction=None,skills=None,wa
             else:
                 _,g=tm.loss_and_grad(s,b);to.update(g,1)
     after=tc.assess(items);newlocal=loss(tm,chosen);newret=loss(tm,prior)
-    keep=(newlocal<local and (ret is None or newret<=ret+1e-10) and set(base["retained"])<=set(after["retained"]))
+    import sleep_policy as rules
+    pairs={i:(q,a) for i,(q,a,_) in items.items()}
+    exchange=rules.trade(pairs,base["retained"],after["retained"],len(m.params),allowance,rules.profile(m,pairs),rules.profile(tm,pairs))
+    keep=(newlocal<local and (ret is None or newret<=ret+1e-10) and exchange["ok"])
     # Optional rehabilitation is separate from ordinary replay; same-state neutral comparison.
     rehab=None
     if correction is not None:raise PermissionError("rehabilitation requires independently bound post-replay checkpoint")
@@ -46,4 +49,4 @@ def sleep(controller,items,recent,authorize,clock,correction=None,skills=None,wa
         m.params.clear();m.params.update(tm.params);m.width=tm.width
         m.peak_train_sat=tm.peak_train_sat;m.peak_exam_sat=tm.peak_exam_sat;m.sat_counts=tm.sat_counts
         o.m=to.m;o.v=to.v;controller.reward=tc.reward
-    return dict(accepted=keep,chosen=chosen,added=added if keep else [],local_before=local,local_after=newlocal,retention_before=ret,retention_after=newret,behavior_before=base,behavior_trial=after,rehabilitation=rehab,sleep_updates=clock+(updates if keep else 0))
+    return dict(accepted=keep,trade=exchange,chosen=chosen,added=added if keep else [],local_before=local,local_after=newlocal,retention_before=ret,retention_after=newret,behavior_before=base,behavior_trial=after,rehabilitation=rehab,sleep_updates=clock+(updates if keep else 0))

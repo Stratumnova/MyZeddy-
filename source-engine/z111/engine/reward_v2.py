@@ -1,6 +1,6 @@
 """zeddy111 training-only reward (Zed 2026-12-24). Replaces the R12-zz points/debt/streak reward.
-Per skill, a reward level (percent) moves one step per answer: up after a wrong answer (push harder), down after a
-right one (push gentler), capped at +/- reward_cap_pct. The Adam step size of that lesson is 1 + level/100.
+Each position-matched character reduces correction pressure. Only an exact completed
+answer receives stop credit. The Adam scale stays bounded by reward_cap_pct.
 Empty or space-only answers add the steep hit on top, at most steep_hit_cap_per_set times per set; the next one
 raises an intervene flag instead. No streak escalation. All numbers come from z111-settings.json."""
 from dataclasses import dataclass
@@ -58,14 +58,15 @@ class RewardV2:
         key=(skill,lesson)
         if key in self.state and step<self.state[key]["step"]:raise ValueError("nonmonotonic step")
         level=self.level(skill);hit=steep(obs) and outcome!="complete";intervene=False;added=0.
-        if outcome=="complete":level-=STEP
-        else:
-            level+=STEP
+        from character_credit import score
+        credit=score(obs,target,float(SETTINGS["stop_share"]))
+        level+=-STEP if outcome=="complete" else STEP*(1.-credit)
+        if outcome!="complete":
             if hit:
                 if self.steep_count(step)<STEEP_CAP:added=STEEP;level+=STEEP
                 else:intervene=True
         level=max(-CAP,min(CAP,level))
-        r=dict(positive=100. if outcome=="complete" else 0.,debt=max(0.,level),streak=0 if outcome=="complete" else 1,
+        r=dict(positive=100.*credit,debt=max(STEP*(1.-credit) if outcome!="complete" else 0.,level),streak=0 if outcome=="complete" else 1,
                step=step,level=level,steep=bool(hit),steep_added=added,outcome=outcome,scale=scale_of(level))
         self.state[key]=r
         h=self.history.setdefault(skill,[]);h.append(int(outcome=="complete"));del h[:-50]

@@ -7,7 +7,7 @@ import numpy as np
 SETTINGS=json.loads(Path(__file__).with_name("z111-settings.json").read_text())
 SPACE=32
 def target_weight(b):
-    """zeddy111 (Zed 2026-12-24): stop and space train at their own small share; every other answer byte at 1.0."""
+    """Single-byte weight. Full sequences use character_credit.weights."""
     return float(SETTINGS["stop_share"]) if b==COMPLETE else float(SETTINGS["space_share"]) if b==SPACE else 1.
 class CompletionBranch(ZeddyPureBranch):
     @staticmethod
@@ -35,7 +35,9 @@ class CompletionBranch(ZeddyPureBranch):
         rows,cache=self.forward(token_ids);edges=self.edges()
         g={k:0. for k in self.params};start=prompt_len-1;last=len(token_ids)-2
         if len(token_ids)-1-start<=0:raise ValueError("no targets")
-        wt=lambda t:target_weight(token_ids[t+1])
+        from character_credit import weights
+        credit=weights(token_ids,prompt_len,target_weight(COMPLETE),target_weight(SPACE))
+        wt=lambda t:credit[t-start]
         count=sum(wt(t) for t in range(start,len(token_ids)-1))
         loss=0.;future={};candidates={};residual=[]
         for t in reversed(range(len(token_ids))):

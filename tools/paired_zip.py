@@ -1,9 +1,9 @@
-"""Bundle signed 0.3.0 releases under one folder per edition. Run from repo root."""
+"""Bundle signed 0.3.1 releases under one folder per edition. Run from repo root."""
 from pathlib import Path
 import hashlib, zipfile, sys
 out=Path(sys.argv[1])
 for edition in ('GitHub','Owner'):
-    prefix='MyZeddy-'+edition+'-0.3.0'
+    prefix='MyZeddy-'+edition+'-0.3.1'
     apks=[out/(app+'-'+edition+'.apk') for app in ('MyZeddy','ZeddyWorkshop')]
     parts={'START-HERE.txt':Path('docs/START-HERE.md').read_bytes(),'BUTTONS.md':Path('docs/BUTTONS.md').read_bytes()}
     parts['SHA256SUMS.txt']=''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in apks).encode()

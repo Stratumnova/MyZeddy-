@@ -28,7 +28,9 @@ def _cycle(c,items,recent,meta,wake,authorize,correction=None,skills=None,automa
         return sum(model.loss_and_grad(list(q)+list(training_targets(a)),len(q))[0] for q,a,_ in items.values())/len(items)
     baseline_loss=mean_loss(copy.deepcopy(m))
     def budget(n,a,source):return n+a-len(initial)<=500
-    ordinary=sleep(tc,items,recent,budget,md.get("sleep_updates",0),skills=skills,wake=wake)
+    import sleep_policy as rules
+    allowance=rules.last_gain(meta,{i:(q,a) for i,(q,a,_) in items.items()},wake)
+    ordinary=sleep(tc,items,recent,budget,md.get("sleep_updates",0),skills=skills,wake=wake,allowance=allowance)
     md["sleep_updates"]=ordinary["sleep_updates"]
     births=md.setdefault("reward_births",{});bsl=md.setdefault("birth_sleeps",{})
     for k in set(tm.params)-initial:births[k]=wake;bsl[k]=md.get("sleep_cycles",0)+1  # its birth Sleep does not count
@@ -60,15 +62,18 @@ def _cycle(c,items,recent,meta,wake,authorize,correction=None,skills=None,automa
     accepted=bool(ordinary["accepted"] or structural["accepted"] or (rehab and rehab["accepted"]))
     final=tc.assess(items)
     final_loss=mean_loss(tm)
-    retention_ok=set(baseline["retained"])<=set(final["retained"]) and final_loss<=baseline_loss+1e-10
+    import sleep_policy as rules
+    keys=rules.pairs(seqs)
+    exchange=rules.trade(keys,baseline["retained"],final["retained"],len(initial),allowance,rules.profile(m,keys),rules.profile(tm,keys))
+    retention_ok=exchange['ok'] and final_loss<=baseline_loss+1e-10
     accepted=accepted and retention_ok
     stage_accepted=bool(ordinary["accepted"] or structural["accepted"] or (rehab and rehab["accepted"]))
     if accepted and added:accepted=bool(authorize(len(initial),len(added),"combined_sleep"))
     # Zeddybase B01: record every stage's decision and why the Sleep was kept or rolled back. Read-only on m and tm.
     lost=sorted(set(baseline["retained"])-set(final["retained"]));gained=sorted(set(final["retained"])-set(baseline["retained"]))
     import sleep_diagnostics
-    refused=None if accepted else ("no stage accepted a change" if not stage_accepted else "final check: right answers lost" if lost else "final check: loss rose" if final_loss>baseline_loss+1e-10 else "growth authorization refused")
-    decision=dict(ordinary=bool(ordinary["accepted"]),structural=bool(structural["accepted"]),rehabilitation=bool(rehab and rehab["accepted"]),
+    refused=None if accepted else ("no stage accepted a change" if not stage_accepted else "final check: right answers lost" if not exchange["ok"] else "final check: loss rose" if final_loss>baseline_loss+1e-10 else "growth authorization refused")
+    decision=dict(trade=exchange,ordinary=bool(ordinary["accepted"]),structural=bool(structural["accepted"]),rehabilitation=bool(rehab and rehab["accepted"]),
                   final_retention_ok=bool(retention_ok),final_loss_rise=final_loss-baseline_loss,lost_lessons=lost,gained_lessons=gained,
                   committed=bool(accepted),refused_by=refused,retention_kind="autonomous exact answer + learned stop",
                   status="committed" if accepted else "trial rolled back (diagnostic record only; no learning state kept)",

@@ -25,7 +25,7 @@ class GrowthAudit:
             h,z=m.tick(k,h,edges)
         return (int(obs.terminated and obs.raw==target),margin/len(s[p:]),exact/len(s[p:]))
     
-def regulated_grow(model,optimizer,sequence,prompt_len,authorize,paired_trial_scale=1.,contrast=None,seqs=None,sleep=False):
+def regulated_grow(model,optimizer,sequence,prompt_len,authorize,paired_trial_scale=1.,contrast=None,seqs=None,sleep=False,eos_only=False):
     m=model;opt=optimizer;reward=GrowthAudit();cfg={"paired_trial_scale":paired_trial_scale}
     authorize_original=authorize
     def gate(n,added,source):
@@ -37,12 +37,13 @@ def regulated_grow(model,optimizer,sequence,prompt_len,authorize,paired_trial_sc
      rows,cache=m.forward(s);edges=m.edges();outs=collections.defaultdict(list)
      for _,kind,idx,w in edges:
       if kind=='o':outs[idx[0]].append((idx[1],w))
-     extra=collections.defaultdict(float);future={};n=sum(target_weight(s[t+1]) for t in range(p-1,len(s)-1))
+     extra=collections.defaultdict(float);future={};from character_credit import weights
+     credit=weights(s,p,target_weight(256),target_weight(32));n=sum(credit)
      for t in reversed(range(len(s)-1)):
       b,prev,h=cache[t];dh=dict(future);future={}
       if p-1<=t<len(s)-1:
        base,pr,_=m.prob(rows[t]);target=s[t+1]
-       tw=target_weight(target)
+       tw=credit[t-p+1]
        for j,oo in outs.items():dh[j]=dh.get(j,0.)+sum(tw*w*(pr.get(k,base)-(k==target))/n for k,w in oo)
       for j,v in dh.items():
        v*=1-h.get(j,0.)**2;extra[f'i:{b}:{j}']+=v
@@ -59,6 +60,8 @@ def regulated_grow(model,optimizer,sequence,prompt_len,authorize,paired_trial_sc
       e,b,t=max(res);j=m.width;v=(math.sqrt(opt.lr*e) if sleep else math.sqrt(opt.lr*min(e,CLIP))*FRACTION)*cfg["paired_trial_scale"]
       count=sum(1 for k in m.params if k.startswith(f'i:{b}:') and f'o:{k.split(":")[2]}:{t}' in m.params)
       if not count:pp.append(([(f'i:{b}:{j}',v),(f'o:{j}:{t}',v)],1.))
+     if eos_only:
+      pp=[x for f in "do" for x in [v for v in groups[f] if v[0][0][0].endswith(":256")][:2]]
      if contrast is not None:
       pp=[x for x in pp if x[0][0][0].startswith('r:')]
       def joint():return float(np.mean([m.loss_and_grad(*seqs[i])[0] for i in contrast]))

@@ -12,7 +12,12 @@ cases=[(Observation(a,True),'complete'),(Observation(b'Po',True),'premature_eos'
 for o,want in cases:
  assert classify(o,a)==want
  assert score(o,a)['complete']==(want=='complete')
- assert RewardV2().observe('s',1,o,a,1)['positive']==(100. if want=='complete' else 0.)
+ from engine_candidate import target_weight
+ hits=sum(x==y for x,y in zip(a,o.raw))
+ expected=100. if want=='complete' else 100.*hits/(len(a)+target_weight(256))
+ event=RewardV2().observe('s',1,o,a,1)
+ assert abs(event['positive']-expected)<1e-10
+ if want!='complete':assert event['debt']>0
 s=score(Observation(b'PXw!',True),a);assert s['prefix']==1 and s['positions']==[True,False,True,True]
 items={1:(b'1',a,None),2:(b'2',a,None),3:(b'3',a,None)}
 obs={1:Observation(b'Po',True),2:Observation(a,True),3:Observation(b'PXw!',True)}

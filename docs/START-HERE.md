@@ -1,4 +1,6 @@
-# Your first set with MyZeddy 0.3.0
+# Your first set with MyZeddy 0.3.1
+
+Both editions share the same character credit, Sleep policy and controls. GitHub uses amber and Owner uses teal. Each has an independent learner. [Upgrade notes and research](https://github.com/Stratumnova/MyZeddy-/releases/tag/v0.3.1). Back up while idle and update the matching pair in place. Review settings and queued lessons before resuming.
 
 1. On a 64-bit ARM phone with Android 10 or newer, install MyZeddy and then Zeddy Workshop from the same edition. Open MyZeddy first. Existing standalone users should back up and update with Owner. A GitHub install has separate private storage.
 2. Tap Hatch Zeddy on a fresh install. Tap Choose a learning path and pick First steps. Leave the lesson seed empty for a random choice. Different lessons may lead to different pathways, timing and results.

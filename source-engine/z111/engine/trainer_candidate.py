@@ -116,6 +116,9 @@ class Trainer:
         self.skills[k]=skill
         seq=list(q)+list(training_targets(a))
         keys=regulated_grow(self.model,self.opt,seq,len(q),self.authorize) if self.meta["stall"] or self.meta["sat"]>=.8 else []
+        ob=observe(self.model,q)
+        if ob.raw.startswith(a) and not (ob.terminated and ob.raw==a):
+            keys+=regulated_grow(self.model,self.opt,seq,len(q),self.authorize,eos_only=True)
         for key in keys:self.meta["reward_births"][key]=step;self.meta.setdefault("birth_sleeps",{})[key]=self.meta.get("sleep_cycles",0)
         for key in keys:self.meta.setdefault("birth_values",{})[key]=[step,"wake",float(self.model.params[key][0])]
         self.opt.step+=self.meta["sleep_updates"]

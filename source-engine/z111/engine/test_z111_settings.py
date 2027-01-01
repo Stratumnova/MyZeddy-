@@ -34,4 +34,4 @@ assert keys and all(abs(float(m.params[k][0])) <= .0387 * .33 + 1e-12 for k in k
 # 6 trainer seed
 import trainer_candidate as tc
 assert tc.Trainer().rng.bit_generator.state == np.random.default_rng(S["seed"]).bit_generator.state   # the settings seed (0 is valid)
-print("PASS gate off, stop/space share 0.005 on every lesson, exact weighted loss, birth cap (clip 1 then 33%, Sleep unchanged), seed 28")
+print("PASS configured target gradients, EOS, birth protection and seed checks")

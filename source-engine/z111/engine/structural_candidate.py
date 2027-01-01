@@ -8,7 +8,7 @@ def reorganize(m,opt,meta,seqs,seen,audit,authorize,wake,protection=50,reward_co
     ids=sorted(seen)
     if not ids:return {'accepted':False,'reason':'empty history','added':[]}
     def snapshot():
-        return ({k:v.copy() for k,v in m.params.items()},copy.deepcopy(opt.m),copy.deepcopy(opt.v),m.width,opt.step,m.peak_train_sat,m.peak_exam_sat,copy.deepcopy(meta),m.sat_counts,copy.deepcopy(reward_controller.reward) if reward_controller is not None else None)
+        return ({k:v.copy() for k,v in m.params.items()},copy.deepcopy(opt.m),copy.deepcopy(opt.v),m.width,opt.step,m.peak_train_sat,m.peak_exam_sat,copy.deepcopy(meta),copy.deepcopy(m.sat_counts),copy.deepcopy(reward_controller.reward) if reward_controller is not None else None)
     def restore(s):
         p,om,ov,w,step,ts,es,md,sat,reward=s
         if reward_controller is not None:reward_controller.reward=reward
@@ -64,6 +64,13 @@ def reorganize(m,opt,meta,seqs,seen,audit,authorize,wake,protection=50,reward_co
             if len(answers)>=8:break
         if len(replay)>=16:break
     replay=sorted(replay,key=ownership_priority,reverse=True)[:16];attempts=[];initial=set(m.params)
+    import sleep_policy as policy_rules
+    keys=policy_rules.pairs({i:seqs[i] for i in ids})
+    old_profile=policy_rules.profile(m,keys)
+    distinct={keys[i]:i for i in base[0]}
+    allowance=policy_rules.last_gain(meta,keys,wake)
+    temporary_limit=max(policy_rules.limit(len(initial)),allowance)
+    best=None
     for level in range(1,6):
         emit("structural_level",level=level,replay=replay)
         restore(copy.deepcopy(original));added=[]
@@ -100,12 +107,17 @@ def reorganize(m,opt,meta,seqs,seen,audit,authorize,wake,protection=50,reward_co
                 for k,v in proposals.items():
                     m.params[k]=np.array([v]);opt.m[k]=np.zeros(1);opt.v[k]=np.zeros(1);added.append(k)
                 m.width+=len(channels)
-            # Stage replacement paths at zero output gain; transfer only when
-            # every previously correct lesson survives the actual forward pass.
+            # Stage replacement paths at zero output gain; allow bounded trial losses before full evaluation.
             proposed={k:m.params[k].copy() for k in added if k.startswith('o:')}
             for k in proposed:m.params[k][:]=0.
             def retained():
-                return all(audit(m,*seqs[i])[0] for i in base[0])
+                # Temporary movement is permitted on this isolated copy only.
+                if len(distinct)<=temporary_limit:return True
+                losses=0
+                for i in distinct.values():
+                    losses+=not audit(m,*seqs[i])[0]
+                    if losses>temporary_limit:return False
+                return True
             def guarded(change):
                 before=snapshot()
                 change()
@@ -139,24 +151,25 @@ def reorganize(m,opt,meta,seqs,seen,audit,authorize,wake,protection=50,reward_co
             ablated=measure()
             for k,v in recurrent_weights.items():m.params[k][:]=v
             recurrent_gain=trial[4]-ablated[4]
-            # seed 27 keep rule (Zed 2026-12-25), every number a setting in z111-settings.json:
-            # context count may drop up to sleep_context_allowance_pct; loss may rise up to sleep_loss_allowance_pct;
-            # context margin (use) may drop up to sleep_margin_allowance_pct; loss OR margin must improve;
-            # right answers: none lost, or up to sleep_answers_lost_max lost when at least sleep_answers_gained_min are gained.
-            import json as _j, pathlib as _pl
-            _S=_j.loads((_pl.Path(__file__).resolve().parent/'z111-settings.json').read_text())
-            _lost=base[0]-trial[0];_gained=trial[0]-base[0]
-            answers_ok=not _lost or (len(_lost)<=_S['sleep_answers_lost_max'] and len(_gained)>=_S['sleep_answers_gained_min'])
-            context_ok=trial[3]>=base[3]*(1-_S['sleep_context_allowance_pct']/100)-1e-9
-            loss_ok=trial[1]<=base[1]*(1+_S['sleep_loss_allowance_pct']/100)+1e-10
-            margin_ok=trial[4]>=base[4]-abs(base[4])*_S['sleep_margin_allowance_pct']/100-1e-10
-            improves=trial[1]<base[1]-1e-12 or trial[4]>base[4]+1e-12
-            keep=level>=2 and answers_ok and context_ok and loss_ok and margin_ok and improves
-            attempts.append(dict(level=level,accepted=bool(keep),loss=trial[1],correct=len(trial[0]),context=trial[3],context_margin=trial[4],recurrent_gain=recurrent_gain,added=len(added),lost_ids=sorted(base[0]-trial[0]),gained_ids=sorted(trial[0]-base[0]),transfers=transfers,blocked=blocked,context_lost_ids=sorted(base[5]-trial[5]),context_gained_ids=sorted(trial[5]-base[5]),checks=dict(answers=bool(answers_ok),context=bool(context_ok),loss=bool(loss_ok),margin=bool(margin_ok),improves=bool(improves))))
-            attempts[-1].update(checks=dict(level_2_plus=level>=2,answers=bool(answers_ok),context=bool(context_ok),loss=bool(loss_ok),margin=bool(margin_ok),improves=bool(improves)),
-                                inner_guard=dict(transfers=transfers,blocked=blocked))  # Zeddybase B01: log only; decides nothing
-            emit("structural_decision",level=level,result=attempts[-1])
-            if keep:
+            exchange=policy_rules.trade(keys,base[0],trial[0],len(initial),allowance,old_profile,policy_rules.profile(m,keys))
+            a=dict(level=level,accepted=False,loss=trial[1],correct=len(trial[0]),context=trial[3],
+                   context_margin=trial[4],recurrent_gain=recurrent_gain,added=len(added),
+                   lost_ids=sorted(base[0]-trial[0]),gained_ids=sorted(trial[0]-base[0]),
+                   transfers=transfers,blocked=blocked,context_lost_ids=sorted(base[5]-trial[5]),
+                   context_gained_ids=sorted(trial[5]-base[5]),trade=exchange,
+                   inner_guard=dict(transfers=transfers,blocked=blocked))
+            attempts.append(a)
+            eligible=policy_rules.choose(a,base,keys,len(initial),best)
+            emit('structural_evaluated',level=level,result=a)
+            if eligible:
+                best=a
+                saved=(snapshot(),list(added),updates)
+            if level<5:continue
+            if best is not None:best['accepted']=True
+            for record in attempts:emit("structural_decision",level=record["level"],result=record)
+            if best is not None:
+                state,added,updates=saved
+                restore(state)
                 def reset_trial():
                     pending=snapshot()
                     policy=copy.deepcopy(meta.get('growth_policy',{}))

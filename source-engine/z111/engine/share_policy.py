@@ -5,7 +5,7 @@ Rules (unchanged in meaning; now enforced the same way everywhere):
 - share_mode must be exactly 'owner' or 'auto_balanced'. Missing, misspelled or unknown modes are refused.
 - stop_share and space_share must be real JSON numbers (not true/false, not text), finite, above 0 and at or below the cap.
 - Cap: owner mode 1.0 (the engine's own ceiling); auto_balanced half the plan's fair share.
-- Fair share = min(count of the most common answer byte, lessons) / lessons, counted over the UTF-8 answer bytes of the
+- Fair share = min(count of the most common answer character, lessons) / lessons, counted over the UTF-8 answer bytes of the
   whole plan. Exact arithmetic (fractions), no tolerance. Shares are read as the decimal written in the settings file
   (0.029 means exactly 29/1000). Rounding to 6 decimals is for display only, never for the check.
 - auto_balanced value: a quarter of the fair share rounded down to 0.001, never below 0.005, never above half the fair
@@ -38,7 +38,8 @@ def answer_byte_counts(rows):
 
 def fair_share(rows):
     """Exact fair share of a plan as a Fraction (capped at 1)."""
-    c = answer_byte_counts(rows)
+    answer_byte_counts(rows)
+    c = collections.Counter(ch for row in rows for ch in row[2])
     if not c: raise ShareError('plan has no answer bytes (stop-only lessons are not supported)')
     return Fraction(min(c.most_common(1)[0][1], len(rows)), len(rows))
 
@@ -84,3 +85,6 @@ def auto_value(fair):
         raise ShareError(f'auto_balanced cannot release this plan: its fair share {display(fair)} gives a ceiling of '
                          f'{ceiling / 1000:.3f}, below the 0.005 floor. Use owner mode with an owner-chosen share, or change the plan.')
     return v / 1000
+
+def character_shares(fair):
+    return dict(stop_share=max(.02,min(.10,float(fair))),space_share=1.)

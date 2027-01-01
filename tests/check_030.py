@@ -43,8 +43,34 @@ for s in ['A   U+0041','IN 2   OUT 1','To H3','From H3','H3 → H4','195 · 0xC3
 a=Path('pet/build/answer-assets/runtime.zip')
 assert hashlib.sha256(a.read_bytes()).hexdigest() in Path('pet/src/main/python/mobile_backup.py').read_text()
 with zipfile.ZipFile('tools/runtime-base/runtime.zip') as old,zipfile.ZipFile(a) as new:
-    assert old.namelist()==new.namelist()
-    assert {k for k in old.namelist() if old.getinfo(k).CRC!=new.getinfo(k).CRC}=={'z111/engine/byte_tracking.py','z111/engine/completion_candidate.py'}
-    for name in ('completion_candidate.py','byte_tracking.py'):
-        assert new.read('z111/engine/'+name)==Path('source-engine/z111/engine',name).read_bytes()
-print('PASS: limits, STOP, UTF-8, 200 generated batches, pathways, two-file payload delta')
+    before=set(old.namelist())
+    assert len(new.namelist())==len(set(new.namelist()))
+    assert before<=set(new.namelist())
+    assert set(new.namelist())-before=={'z111/engine/character_credit.py','z111/engine/sleep_policy.py'}
+    changed={k for k in new.namelist() if k not in before or old.getinfo(k).CRC!=new.getinfo(k).CRC}
+    assert len(changed)==20,len(changed)
+    for name in changed:
+        assert name.startswith(('bridge/','z111/engine/'))
+        assert new.read(name)==Path('source-apps' if name.startswith('bridge/') else 'source-engine',name).read_bytes()
+    st=json.loads(new.read('z111/engine/z111-settings.json'))
+    policy=json.loads(new.read('z111/engine/settings-policy.json'))
+    assert all(st[k]==v for k,v in policy['policy_fixed'].items())
+    assert st['sleep_margin_allowance_pct']==25
+import share_policy as shares
+for a,v in [('A',.1),('🔴',.1)]:
+    assert shares.character_shares(shares.fair_share([[1,'copy',a]]))==dict(stop_share=v,space_share=1.)
+assert shares.character_shares(shares.fair_share([[i,'copy',chr(1000+i)] for i in range(100)]))['stop_share']==.02
+print('PASS limits, STOP, UTF-8, 200 batches, pathways, shared runtime, adaptive settings')
+import character_credit as credit,sleep_policy as sleep
+assert credit.weights(list('A🥚 '.encode())+[256],0,.04,1.)==[1,.25,.25,.25,.25,1,.04]
+assert 0<credit.score(ask('ax',1,False),b'a',.1)<1
+assert credit.score(ask('a',1),b'a',.1)==1
+keys={i:(str(i).encode(),bytes([i])) for i in range(100)}
+assert sleep.trade(keys,range(30),range(30,70),100,0)['ok']
+assert not sleep.trade(keys,range(30),range(30,69),100,0)['ok']
+assert not sleep.trade(keys,range(31),range(31,80),100,0)['ok']
+before=dict(peak=10,premature=1,runaway=1)
+after=dict(before,peak=9)
+assert sleep.trade(keys,[1,2],[2],100,1,before,after)['reason']=='latch'
+assert not sleep.trade(keys,[1,2],[2],100,1,before,dict(after,runaway=2))['ok']
+print('PASS character credit, answer exchanges, latch guard')

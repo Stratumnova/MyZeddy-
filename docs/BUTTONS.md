@@ -1,4 +1,4 @@
-# Control reference · 0.3.0
+# Control reference · 0.3.1
 
 Controls appear when available. Use ? for Help and ↻ to refresh.
 

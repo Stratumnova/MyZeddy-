@@ -18,6 +18,24 @@ class Controller:
         event=self.reward.observe(skill,lesson,obs,answer,step)
         loss,g=self.model.loss_and_grad(list(prompt)+list(training_targets(answer)),len(prompt))
         # Reward points -> Adam step-size multiplier (adam-policy.json); stored for Sleep replay.
+        # Auxiliary stop timing loss on existing learned EOS outputs only.
+        seq=list(prompt)+list(answer)
+        rows,cache=self.model.forward(seq)
+        for t in range(len(prompt)-1,len(seq)):
+            b,prev,h=cache[t]; z=rows[t]
+            gap=z.get(256,0.)-max(z.get(i,0.) for i in range(256))
+            if t<len(seq)-1:
+                pressure=2.*max(0.,gap+.05)
+                if obs.terminated and len(obs.raw)<len(answer):pressure+=1.
+            elif obs.raw.startswith(answer):
+                pressure=-min(1.,max(0.,.05-gap))
+                if obs.raw==answer and obs.terminated:pressure*=1.25
+            else:continue
+            for key in g:
+                if not key.endswith(':256'):continue
+                kind,idx,_=key.split(':')
+                if kind=='o':g[key][0]+=pressure*h.get(int(idx),0.)
+                elif kind=='d' and int(idx)==b:g[key][0]+=pressure
         scale=reward_adam.multiplier(event)
         self.reward.state[(skill,lesson)]["scale"]=scale
         decay=event["decay"] if event["earned"]<0 else 0.0

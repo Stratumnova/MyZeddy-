@@ -1,12 +1,12 @@
 {
-  "revision": "z111-s28-1",
-  "set_by": "Zed, 2026-12-25 (chat with Claude)",
-  "meaning": "Every training setting Zed chose for zeddy111. Owner-only; change with owner.py set <name> <value> at a pause (logged in changes). Inference and exams never read this file except for reporting.",
-  "seed": 28,
+  "revision": "character-pass-v1",
+  "set_by": "MyZeddy 0.3.1",
+  "meaning": "Adaptive character credit and per-pass Sleep policy",
+  "seed": 0,
   "eos_gate": false,
-  "stop_share": 0.5,
-  "space_share": 0.25,
-  "share_rule": "Stop (EOS) and space targets train every lesson at this weight; every other answer byte trains at 1.0. share_mode is exactly 'owner' or 'auto_balanced'; anything else is refused. owner: Zed's own shares are kept as set, each above 0 and at most 1.0 (the engine's ceiling). auto_balanced: release_curriculum.py sets both to a quarter of the plan's fair share (rounded down to 0.001), never below 0.005 and never above half the fair share, and logs it in changes; when 0.005 is above that ceiling the release is refused (E05). Release, owner.py and the trainer all use z111/engine/share_policy.py: exact arithmetic on the decimal written here, no tolerance (Zeddybase Batch 01, 2026-12-26).",
+  "stop_share": 0.1,
+  "space_share": 1.0,
+  "share_rule": "GitZeddy owner plan: one per Unicode scalar including space, divided across bytes. EOS relative to one character is the most common character count per lesson, bounded to 2-10%, recomputed on release.",
   "reward_step_pct": 1,
   "reward_step_range": [
     1,
@@ -14,7 +14,7 @@
   ],
   "reward_cap_pct": 25,
   "reward_special_cap_pct": 33,
-  "reward_rule": "Per skill, a reward level moves reward_step_pct toward harder pushing on each wrong answer and toward gentler pushing on each right answer, capped at +/- reward_cap_pct. Adam step size = 1 + level/100. Weights listed in watch_keys get the special case: up to +/- reward_special_cap_pct at the same level (pre-surgery correction).",
+  "reward_rule": "Per subject, lower pressure by one step for exact completion. Otherwise raise by the missed fraction, keeping incomplete answers eligible for correction. Only exact completion earns EOS credit. Existing steep hit and scale bounds remain.",
   "watch_keys": [],
   "steep_hit_points": 1,
   "steep_hit_range": [
@@ -32,186 +32,14 @@
     "activation": 0.9,
     "share_of_lessons": 0.5
   },
-  "changes": [
-    {
-      "time": "2026-12-25 18:48:33 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "stop_share",
-      "old": 0.005,
-      "new": 0.055,
-      "pack": "z111/curriculum/sets/set1.json",
-      "fair_share": 0.22
-    },
-    {
-      "time": "2026-12-25 18:48:33 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "space_share",
-      "old": 0.005,
-      "new": 0.055,
-      "pack": "z111/curriculum/sets/set1.json",
-      "fair_share": 0.22
-    },
-    {
-      "time": "2026-12-25 19:00:37 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "stop_share",
-      "old": 0.055,
-      "new": 0.072,
-      "pack": "z111/curriculum/sets/plan-00200-set2.json",
-      "fair_share": 0.29
-    },
-    {
-      "time": "2026-12-25 19:00:37 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "space_share",
-      "old": 0.055,
-      "new": 0.072,
-      "pack": "z111/curriculum/sets/plan-00200-set2.json",
-      "fair_share": 0.29
-    },
-    {
-      "time": "2026-12-25 19:03:17 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "stop_share",
-      "old": 0.072,
-      "new": 0.053,
-      "pack": "z111/curriculum/sets/plan-00300-set3.json",
-      "fair_share": 0.213333
-    },
-    {
-      "time": "2026-12-25 19:03:17 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "space_share",
-      "old": 0.072,
-      "new": 0.053,
-      "pack": "z111/curriculum/sets/plan-00300-set3.json",
-      "fair_share": 0.213333
-    },
-    {
-      "time": "2026-12-25 19:11:58 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "stop_share",
-      "old": 0.053,
-      "new": 0.04,
-      "pack": "z111/curriculum/sets/plan-00400-set4.json",
-      "fair_share": 0.16
-    },
-    {
-      "time": "2026-12-25 19:11:58 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "space_share",
-      "old": 0.053,
-      "new": 0.04,
-      "pack": "z111/curriculum/sets/plan-00400-set4.json",
-      "fair_share": 0.16
-    },
-    {
-      "time": "2026-12-25 19:36:51 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "stop_share",
-      "old": 0.04,
-      "new": 0.032,
-      "pack": "z111/curriculum/sets/plan-00500-set5.json",
-      "fair_share": 0.128
-    },
-    {
-      "time": "2026-12-25 19:36:51 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "space_share",
-      "old": 0.04,
-      "new": 0.032,
-      "pack": "z111/curriculum/sets/plan-00500-set5.json",
-      "fair_share": 0.128
-    },
-    {
-      "time": "2026-12-25 20:16:50 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "stop_share",
-      "old": 0.032,
-      "new": 0.028,
-      "pack": "z111/curriculum/sets/plan-00600-set6.json",
-      "fair_share": 0.113333
-    },
-    {
-      "time": "2026-12-25 20:16:50 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "space_share",
-      "old": 0.032,
-      "new": 0.028,
-      "pack": "z111/curriculum/sets/plan-00600-set6.json",
-      "fair_share": 0.113333
-    },
-    {
-      "time": "2026-12-25 21:35:56 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "stop_share",
-      "old": 0.028,
-      "new": 0.033,
-      "pack": "z111/curriculum/sets/plan-00700-set7.json",
-      "fair_share": 0.132857
-    },
-    {
-      "time": "2026-12-25 21:35:56 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "space_share",
-      "old": 0.028,
-      "new": 0.033,
-      "pack": "z111/curriculum/sets/plan-00700-set7.json",
-      "fair_share": 0.132857
-    },
-    {
-      "time": "2026-12-26 00:48:29 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "stop_share",
-      "old": 0.033,
-      "new": 0.029,
-      "pack": "z111/curriculum/sets/plan-00800-set8.json",
-      "fair_share": 0.11625
-    },
-    {
-      "time": "2026-12-26 00:48:29 UTC",
-      "operator": "auto (Zed rule: best balance)",
-      "name": "space_share",
-      "old": 0.033,
-      "new": 0.029,
-      "pack": "z111/curriculum/sets/plan-00800-set8.json",
-      "fair_share": 0.11625
-    },
-    {
-      "time": "2026-12-26 17:04:04 UTC",
-      "operator": "Zed",
-      "name": "share_mode",
-      "old": "auto_balanced",
-      "new": "owner",
-      "at_save": 800,
-      "reason": "set 9 = set 3 again for the stop"
-    },
-    {
-      "time": "2026-12-26 17:04:04 UTC",
-      "operator": "Zed",
-      "name": "stop_share",
-      "old": 0.029,
-      "new": 0.5,
-      "at_save": 800,
-      "reason": "set 9 = set 3 again for the stop"
-    },
-    {
-      "time": "2026-12-26 17:04:04 UTC",
-      "operator": "Zed",
-      "name": "space_share",
-      "old": 0.029,
-      "new": 0.25,
-      "at_save": 800,
-      "reason": "set 9 = set 3 again for the stop"
-    }
-  ],
+  "changes": [],
   "share_mode": "owner",
   "runaway_cap_chars": 8,
-  "memory_rule": "Relaxed memory test at Sleep (level 2+ kept when loss, retention and margin do not get worse; recurrent-gain test dropped); new memory self-loops start at 0.3.",
+  "memory_rule": "Compare levels 1-5 independently against the pre-pass model and retain one eligible state. Level 1 is replay only. No shared margin budget.",
   "sleep_context_allowance_pct": 13,
   "sleep_loss_allowance_pct": 0.1,
-  "sleep_margin_allowance_pct": 1,
-  "sleep_answers_lost_max": 10,
-  "sleep_answers_gained_min": 3,
-  "sleep_rule": "Sleep keeps a memory structure (level 2+) when: context count drops no more than sleep_context_allowance_pct; loss rises no more than sleep_loss_allowance_pct; context margin drops no more than sleep_margin_allowance_pct; loss or margin improves; and no right answer is lost, or up to sleep_answers_lost_max are lost while at least sleep_answers_gained_min are gained. Each decision logs the context lessons lost and gained. All five numbers are owner settings (Zed: start loose, walk back later; prune as needed)."
+  "sleep_margin_allowance_pct": 25,
+  "sleep_answers_lost_max": 30,
+  "sleep_answers_gained_min": 40,
+  "sleep_rule": "Independent per-level margin drop in score units <= 25% of pre-pass parameter count. Distinct pair exchanges and latch checks in sleep_policy.py. Final aggregate loss must not rise. Ordinary trade loses at most floor(30% of pre-pass weights) with at least ceil(4 gains per 3 actual losses). Latch exception capped at last committed Sleep net distinct correct gain, zero after a rollback."
 }

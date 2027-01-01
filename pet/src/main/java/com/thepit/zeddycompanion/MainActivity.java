@@ -19,7 +19,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
-    static final int BG=0xff100e13, PANEL=0xff211c26, PANEL2=0xff2d2634, TEXT=0xfff7eee3, MUTED=0xffc1b6c4, ACCENT=0xffffbb70, GREEN=0xff9de3b2, ERROR=0xffff9797;
+    int BG=0xff100e13, PANEL=0xff211c26, PANEL2=0xff2d2634, TEXT=0xfff7eee3, MUTED=0xffc1b6c4, ACCENT=0xffffbb70, GREEN=0xff9de3b2, ERROR=0xffff9797;
     String PET,SCHOOL,pair; static final String CLASS="com.thepit.zeddycompanion.MainActivity";
 
     final ExecutorService io=Executors.newSingleThreadExecutor();
@@ -30,6 +30,7 @@ public class MainActivity extends Activity {
     interface Result {void run(JSONObject data);}
     int dp(float v){return Math.round(v*getResources().getDisplayMetrics().density);}
     @Override public void onCreate(Bundle b){super.onCreate(b);pair=getPackageName().substring(0,getPackageName().lastIndexOf("."));PET=pair+".pet";SCHOOL=pair+".school";school=getPackageName().equals(SCHOOL);
+        if(pair.endsWith(".standalone")){BG=0xff0b1921;PANEL=0xff132b36;PANEL2=0xff1a3947;ACCENT=0xff66e0cf;GREEN=0xffb2e5ff;}
         if(b!=null){pendingBackupHash=b.getString("backup.hash","");pendingScanHash=b.getString("scan.hash","");emojiA=b.getString("emoji.a","🐣");emojiB=b.getString("emoji.b","💚");tab=b.getInt("nav.tab",0);packet=b.getInt("nav.packet",0);helpOpen=b.getBoolean("nav.help",false);examOpen=b.getBoolean("nav.exam",false);history.restore(b.getIntArray("nav.history"));}
         if(b==null&&school&&getIntent().getBooleanExtra("open_queue",false))tab=3;
         getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);refresh();}
@@ -393,7 +394,7 @@ public class MainActivity extends Activity {
     }
     void chooseWorkspace(){if(school){toast("Choose the folder in MyZeddy settings.");openOther();return;}documentPending=true;Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);try{startActivityForResult(i,PICK_WORKSPACE);}catch(Exception e){documentPending=false;toast("Folder picker unavailable.");}}
     void settings(){headline("Settings","Shared by MyZeddy and Workshop.");LinearLayout c=col(body,PANEL);
-        text(c,"🐣  Model: "+status.optString("run"),18,TEXT,true);text(c,"Seed 0 · Your own Zeddy",14,MUTED,false);
+        text(c,"🐣  Model: "+status.optString("run"),18,TEXT,true);text(c,"Model seed 0 · "+(pair.endsWith(".standalone")?"Owner Edition":"GitHub Edition")+"",14,MUTED,false);
         if(!school){if(!status.optBoolean("running"))btn(c,"Answer cutoff",false,()->act("limits-get",new JSONObject(),this::limits));else label(c,"Answer cutoff is available between runs.");}showSettingsReview(c);btn(c,"📖 Zeddy101 help",false,()->openHelp());
         LinearLayout hw=col(body,PANEL);text(hw,"📱 Hardware guards",19,TEXT,true);text(hw,"Optional device-local limits. All custom guards are off by default; Android manages device resources.",14,MUTED,false);btn(hw,school?"View hardware guards":"Review or adjust hardware guards",false,()->act("hardware-get",new JSONObject(),this::hardwareDialog));
 
@@ -434,7 +435,7 @@ public class MainActivity extends Activity {
             btn(d,"Review use-rule pruning",false,()->control("prune",new JSONObject(),"Orders checked use-rule pruning at the committed save on next start. This can change pathways; newborn/frozen protection and retention checks remain."));
             for(String method:new String[]{"add","remove"})btn(d,"Watch pathway: "+method,false,()->{EditText v=new EditText(this);v.setHint("d:65:65");new AlertDialog.Builder(this).setTitle("Pathway watch").setView(v).setNegativeButton("Cancel",null).setPositiveButton("Review",(x,y)->{JSONObject a=obj("method",method);try{a.put("key",v.getText().toString());}catch(Exception ignored){}control("watch",a,"Change the watch list only at a committed pause.");}).show();});
         }}
-        LinearLayout about=col(body,PANEL);text(about,"About MyZeddy",19,TEXT,true);text(about,"Version 0.2.9 · "+(pair.endsWith("community")?"GitHub":"Owner")+" edition",14,MUTED,false);text(about,"Zeddybase · Coming soon",16,ACCENT,true);text(about,"A future edition with trained foundational abilities. Not included in this release.",14,MUTED,false);btn(about,"Check for updates",false,()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://myzeddy.neocities.org/downloads.html")));}catch(Exception ex){toast("Visit myzeddy.neocities.org/downloads.html.");}});btn(body,"Third-party notices",false,()->notices());
+        LinearLayout about=col(body,PANEL);text(about,"About MyZeddy",19,TEXT,true);text(about,"Version 0.3.1 · "+(pair.endsWith("community")?"GitHub":"Owner")+" edition",14,MUTED,false);text(about,"Zeddybase · Coming soon",16,ACCENT,true);text(about,"A future edition with trained foundational abilities. Not included in this release.",14,MUTED,false);btn(about,"Check for updates",false,()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://myzeddy.neocities.org/downloads.html")));}catch(Exception ex){toast("Visit myzeddy.neocities.org/downloads.html.");}});btn(body,"Third-party notices",false,()->notices());
         btn(body,"📤  Save pre/during/post report",false,()->reportPicker());
         btn(body,school?"🏠 Open MyZeddy":"📚 Open Workshop",false,()->openOther());
     }

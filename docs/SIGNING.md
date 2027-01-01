@@ -1,4 +1,4 @@
-# Release identities · 0.3.0 (23)
+# Release identities · 0.3.1 (24)
 
 | Edition | App ID prefix | SHA-256 signing certificate |
 |---|---|---|
