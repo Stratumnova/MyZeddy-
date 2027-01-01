@@ -240,13 +240,110 @@ public class MainActivity extends Activity {
 
     }
     void metric(LinearLayout r,String label,String v){LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);c.setGravity(Gravity.CENTER);r.addView(c,new LinearLayout.LayoutParams(0,-2,1));centered(c,v,23,ACCENT);centered(c,label,12,MUTED);}
-    void talk(){headline("Chat with Zeddy","Ask the latest committed brain.");
-        LinearLayout c=col(body,PANEL);centered(c,"💬",52,TEXT);
-        if(status.optBoolean("unborn")){text(c,"Chat becomes available after the first committed save. Hatch and start training when ready.",19,TEXT,true);btn(c,"Read Zeddy101",false,()->openHelp());}
-        else {EditText q=input(c,"Ask Zeddy");btn(c,"Ask",true,()->act("talk",obj("question",q.getText().toString()),r->new AlertDialog.Builder(this).setTitle("Zeddy · save "+r.optInt("step")).setMessage(r.optString("answer")+"\n\n"+(r.optBoolean("eos")?"Learned STOP":"Observation cutoff — no learned STOP")+"\nBytes: "+r.optString("hex")).setPositiveButton("Close",null).show()));}
+    void talk(){
+        headline("Chat with Zeddy","Each question uses the latest save. History stays on this device.");
+        android.content.SharedPreferences prefs=getSharedPreferences("local_chat",MODE_PRIVATE);
+        JSONArray history;
+        try{history=new JSONArray(prefs.getString("messages","[]"));}catch(JSONException e){history=new JSONArray();}
+        final JSONArray log=history;
+        if(log.length()>0)btn(body,"Clear chat",false,()->new AlertDialog.Builder(this).setTitle("Clear conversation?").setMessage("This removes the messages on this device. The brain stays unchanged.").setNegativeButton("Cancel",null).setPositiveButton("Clear",(d,w)->{prefs.edit().clear().apply();render();}).show());
+        for(int i=0;i<log.length();i++){
+            JSONObject m=log.optJSONObject(i);if(m==null)continue;
+            LinearLayout c=col(body,PANEL);
+            text(c,"You",13,ACCENT,true);text(c,m.optString("q"),17,TEXT,false).setTextIsSelectable(true);
+            text(c,"Zeddy · save "+m.optInt("step"),13,GREEN,true);
+            String answer=m.optString("answer");
+            text(c,answer.isEmpty()?"(empty response)":answer,19,TEXT,true).setTextIsSelectable(true);
+            text(c,m.optString("end")+"  ·  "+m.optString("hex"),13,MUTED,false).setTextIsSelectable(true);
+        }
+        if(status.optBoolean("unborn")){text(body,"Chat opens after the first committed save.",16,TEXT,true);return;}
+        LinearLayout entry=col(body,PANEL2);
+        EditText q=input(entry,"Ask Zeddy");q.setMaxLines(4);q.setBackground(bg(PANEL,12));
+        btn(entry,"Send",true,()->{
+            String prompt=q.getText().toString();
+            if(prompt.isEmpty()){toast("Enter a question.");return;}
+            act("talk",obj("question",prompt),r->{
+                try{
+                    JSONObject m=obj("q",prompt);
+                    m.put("answer",r.optString("answer")).put("step",r.optInt("step")).put("hex",r.optString("hex"));
+                    m.put("end",r.optBoolean("eos")?"Learned STOP":("action_budget".equals(r.optString("reason"))?"Action limit":"Character limit"));
+                    log.put(m);while(log.length()>100)log.remove(0);
+                    prefs.edit().putString("messages",log.toString()).apply();render();
+                }catch(JSONException e){toast("Could not save chat.");}
+            });
+        });
+        label(entry,"Last 100 exchanges · history is display only");
+        scroll.post(()->scroll.fullScroll(View.FOCUS_DOWN));
+    }
+    void connections(int offset,int step){
+        JSONObject args=obj("offset",offset);
+        if(step>=0)try{args.put("step",step);}catch(JSONException e){return;}
+        act("xray-connections",args,r->{
+            LinearLayout content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);
+            content.setPadding(dp(16),dp(12),dp(16),dp(12));content.setBackgroundColor(BG);
+            text(content,"IN / OUT count edges per byte. To and From show hidden hubs. Characters may share bytes.",14,MUTED,false);
+            JSONArray rows=r.optJSONArray("entries");
+            if(rows==null||rows.length()==0)text(content,"No connections at this save.",16,TEXT,false);
+            for(int i=0;rows!=null&&i<rows.length();i++){
+                String[] parts=rows.optString(i).split("\n",2);LinearLayout c=col(content,PANEL);
+                text(c,parts[0],18,ACCENT,true);if(parts.length>1)text(c,parts[1],15,TEXT,false).setTextIsSelectable(true);
+            }
+            ScrollView view=new ScrollView(this);view.addView(content);
+            AlertDialog.Builder d=new AlertDialog.Builder(this).setTitle("Pathways · save "+r.optInt("step")).setView(view).setNegativeButton("Close",null);
+            if(offset>0)d.setNeutralButton("Previous",(x,y)->connections(offset-16,r.optInt("step")));
+            if(!r.isNull("next_offset"))d.setPositiveButton("Next",(x,y)->connections(r.optInt("next_offset"),r.optInt("step")));
+            d.show();
+        });
+    }
+    void limits(JSONObject data){
+        JSONObject v=data.optJSONObject("settings");
+        LinearLayout f=new LinearLayout(this);f.setOrientation(LinearLayout.VERTICAL);f.setPadding(dp(18),dp(10),dp(18),dp(12));f.setBackgroundColor(BG);
+        text(f,"Current limit "+data.optInt("limit")+" · longest target "+data.optInt("longest"),16,ACCENT,true);
+        Spinner mode=new Spinner(this);
+        String[] keys={"auto","manual","fixed"};
+        mode.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"Auto","Manual · next set","Fixed · until changed"}));
+        f.addView(mode);
+        String[] names={"minimum","extra","maximum","manual","fixed"};
+        String[] titles={"Minimum","Extra characters","Maximum","Next set limit","Persistent limit"};
+        LinearLayout[] fields=new LinearLayout[5];EditText[] numbers=new EditText[5];
+        TextView help=text(f,"",15,TEXT,false);
+        for(int i=0;i<5;i++){
+            fields[i]=col(f,PANEL);label(fields[i],titles[i]);numbers[i]=input(fields[i],titles[i]);numbers[i].setInputType(2);numbers[i].setText(v.optString(names[i]));
+        }
+        mode.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
+            public void onNothingSelected(AdapterView<?> parent){}
+            public void onItemSelected(AdapterView<?> parent,View view,int n,long id){
+                for(int i=0;i<5;i++)fields[i].setVisibility((n==0?i<3:i==n+2)?View.VISIBLE:View.GONE);
+                help.setText(new String[]{"Longest curriculum answer plus extra, bounded by minimum and maximum.","Returns to Auto after a set finishes normally.","Uses the same limit across sets."}[n]);
+            }});
+        mode.setSelection(java.util.Arrays.asList(keys).indexOf(v.optString("mode")));
+        text(f,"1–512 characters. Extra can be zero. Cutoffs never count as learned STOP.",14,MUTED,false);
+        ScrollView sc=new ScrollView(this);sc.addView(f);
+        AlertDialog dlg=new AlertDialog.Builder(this).setTitle("Answer cutoff").setView(sc).setNegativeButton("Cancel",null).setPositiveButton("Save",null).show();
+        dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view->{
+            try{
+                JSONObject a=obj("mode",keys[mode.getSelectedItemPosition()]);
+                for(int i=0;i<5;i++)a.put(names[i],fields[i].getVisibility()==View.VISIBLE?Integer.parseInt(numbers[i].getText().toString()):v.getInt(names[i]));
+                act("limits-set",a,r->{dlg.dismiss();toast("Answer limit: "+r.optInt("limit"));render();});
+            }catch(Exception e){toast("Check the character counts.");}
+        });
+    }
+    void basicGenerator(){
+        int available=100-rows().length();if(available<1){toast("Set is full.");return;}
+        LinearLayout f=new LinearLayout(this);f.setOrientation(LinearLayout.VERTICAL);f.setPadding(dp(18),dp(12),dp(18),dp(12));f.setBackgroundColor(BG);
+        Spinner topic=new Spinner(this);topic.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"Number words → digits","Addition and subtraction","Copy one letter","Mixed basics"}));f.addView(topic);
+        text(f,"Examples    seven → 7     3 + 2 = → 5     Copy b → b",15,TEXT,false);
+        label(f,"How many? 1–"+available);EditText count=input(f,"Questions");count.setInputType(2);count.setText(""+Math.min(25,available));
+        new AlertDialog.Builder(this).setTitle("Generate basic questions").setView(f).setNeutralButton("Byte drills",(d,w)->generator()).setNegativeButton("Cancel",null).setPositiveButton("Preview",(d,w)->{
+            try{
+                int n=Integer.parseInt(count.getText().toString());if(n<1||n>available)throw new IllegalArgumentException();
+                JSONObject args=obj("count",n);args.put("subject",new String[]{"digits","math","letters","mix"}[topic.getSelectedItemPosition()]);args.put("seed",new java.util.Random().nextInt(Integer.MAX_VALUE));
+                act("basic-preview",args,r->appendImport(r.optString("markdown")));
+            }catch(Exception e){toast("Enter 1–"+available+" questions.");}
+        }).show();
     }
     void brain(){headline("Inside the brain","Measured development, not pretend milestones.");LinearLayout c=col(body,PANEL);centered(c,"🧠",64,TEXT);
-        if(status.optBoolean("unborn"))text(c,"No learned pathways yet.",16,MUTED,false);else btn(c,"View pathways",true,()->brainPage(0));
+        if(status.optBoolean("unborn"))text(c,"No learned pathways yet.",16,MUTED,false);else {btn(c,"View pathways",true,()->connections(0,-1));btn(c,"Raw edge weights",false,()->brainPage(0));}
         btn(body,"🔬 Export Observatory scan ZIP",true,()->scanReview());btn(body,"🌐 Open Zeddy Observatory",false,()->openObservatory());
     }
     void brainPage(int offset){act("brain",obj("offset",offset),r->{StringBuilder b=new StringBuilder("Save "+r.optInt("step")+" · "+r.optInt("weights")+" pathways\n"+r.optString("families")+"\n\n");JSONArray a=r.optJSONArray("pathways");for(int i=0;a!=null&&i<a.length();i++){JSONObject x=a.optJSONObject(i);b.append(x.optString("key")).append("  ").append(x.optString("weight")).append("\n");}AlertDialog.Builder d=new AlertDialog.Builder(this).setTitle("Pathway map").setMessage(b.toString()).setNegativeButton("Close",null);if(!r.isNull("next_offset"))d.setPositiveButton("Next 100",(x,y)->brainPage(r.optInt("next_offset")));d.show();});}
@@ -259,7 +356,7 @@ public class MainActivity extends Activity {
         if(n>0)btn(c,"Review lessons",true,()->gotoTab(2));
         btn(body,"🐣  Load optional starter character set",false,()->new AlertDialog.Builder(this).setTitle("Load optional starter draft?").setMessage("Replaces the current draft only. The engine will not release or train it.").setNegativeButton("Cancel",null).setPositiveButton("Load",(d,w)->act("draft-first",obj("replace",true),this::update)).show());
 
-        btn(body,"🎲  Generate checked questions",false,()->generator());
+        btn(body,"🎲  Generate checked questions",false,()->basicGenerator());
         btn(body,"📥  Import Markdown lesson pack",false,()->importPack());
         btn(body,"Make files with GPT",false,this::packHelp);
         if(n==0)btn(body,"Restore archived draft",false,this::restoreDraft);
@@ -297,7 +394,7 @@ public class MainActivity extends Activity {
     void chooseWorkspace(){if(school){toast("Choose the folder in MyZeddy settings.");openOther();return;}documentPending=true;Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);try{startActivityForResult(i,PICK_WORKSPACE);}catch(Exception e){documentPending=false;toast("Folder picker unavailable.");}}
     void settings(){headline("Settings","Shared by MyZeddy and Workshop.");LinearLayout c=col(body,PANEL);
         text(c,"🐣  Model: "+status.optString("run"),18,TEXT,true);text(c,"Seed 0 · Your own Zeddy",14,MUTED,false);
-        showSettingsReview(c);btn(c,"📖 Zeddy101 help",false,()->openHelp());
+        if(!school){if(!status.optBoolean("running"))btn(c,"Answer cutoff",false,()->act("limits-get",new JSONObject(),this::limits));else label(c,"Answer cutoff is available between runs.");}showSettingsReview(c);btn(c,"📖 Zeddy101 help",false,()->openHelp());
         LinearLayout hw=col(body,PANEL);text(hw,"📱 Hardware guards",19,TEXT,true);text(hw,"Optional device-local limits. All custom guards are off by default; Android manages device resources.",14,MUTED,false);btn(hw,school?"View hardware guards":"Review or adjust hardware guards",false,()->act("hardware-get",new JSONObject(),this::hardwareDialog));
 
         if(!status.optBoolean("running")&&status.optInt("unconfirmed")==0){LinearLayout look=col(body,PANEL);text(look,"Personalize Zeddy",19,TEXT,true);text(look,"Choose Zeddy’s appearance and menu icons whenever training is idle. These are cosmetic only.",14,MUTED,false);btn(look,school?"Personalize in MyZeddy":"Choose emojis",false,()->{if(school)openOther();else personalize();});}

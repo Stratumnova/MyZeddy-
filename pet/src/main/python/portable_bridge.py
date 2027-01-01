@@ -77,6 +77,9 @@ def _request(base,action,args):
     try:
         base=Path(base).resolve();root=init(base);a=json.loads(args)
         if not isinstance(a,dict):raise ValueError('Invalid arguments.')
+        if action in ('limits-get','limits-set'):
+            import answer_limits
+            return json.dumps(dict(ok=True,data=answer_limits.handle(base,root,action,a)))
         if action in ('hardware-get','hardware-set'):
             import mobile_hardware as hw
             result=hw.get(base) if action=='hardware-get' else hw.save(base,a)
@@ -218,7 +221,17 @@ def _request(base,action,args):
             return json.dumps(dict(ok=True,data=result),ensure_ascii=False)
 
         allow={'status','first-preview','run-report','draft','draft-add','draft-delete','draft-first','draft-check','developer','draft-export','import-check','draft-import','generate-check','draft-generate','queue-info','queue-preview','queue-add','queue-check','queue-get','queue-export','queue-remove','queue-move','queue-mode','queue-hold','queue-assign-exam','engine-exams','engine-boundary','engine-preview','engine-execute','release-preview','release-execute','brain','talk'}
+        if action=='basic-preview':
+            import guided,exchange,queue_plan
+            draft=c.dispatch('draft',{},root,c.STATE)
+            used=exchange.history(root)+draft['rows']+[row for pack in queue_plan.queue(draft) for row in pack['rows']]
+            blocked={r[1] for r in used}|set(cp.load_catalog(root)[0])
+            rows=guided.basics(a['count'],a['seed'],blocked,a['subject'])
+            return json.dumps(dict(ok=True,data=dict(markdown=exchange.pack_md(rows))))
         if action.startswith('xray-') or action in ('brain','talk'):
+            if action in ('talk','xray-answers'):
+                import answer_limits
+                answer_limits.configure(base,root)
             import mobile_xray as xr
             return json.dumps(dict(ok=True,data=xr.inspect(root,'xray-brain' if action=='brain' else action,a)),ensure_ascii=False,allow_nan=False)
         if action=='runtime-selfcheck':

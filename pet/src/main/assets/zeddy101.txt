@@ -22,7 +22,7 @@ Save the private draft, review it, then seal it. A sealed exam cannot be edited 
 Home offers Review next set and Release next reviewed set when appropriate. Review the exact lessons and assigned exam, authorize local controls when prompted (eight hours), and confirm release. Nothing trains yet. Press Start training separately. While it runs, Home shows learning status and Stop + save stops at the next committed 25-lesson boundary. If waiting for Sleep approval, review and approve, then Start separately. On completion, view results and review the next set; further sets remain held unless explicitly authorized. Resume training shows only when a released set is incomplete. You can review the current released set anytime. A failed exam requires explicit acceptance before manual continuation; 65% per subject is the current pass line. Automatic progression is not required. The stage and time range use saved intervals and earlier Sleep durations. Allow extra time for replay. A new learner needs several saves before an estimate is available.
 
 ## 7. Chat with Zeddy
-After a committed checkpoint exists, open Chat. Type a question and tap Ask. The answer comes from your latest committed Zeddy, not GPT, Claude or a fixed lookup. It may be wrong, empty, or unfinished. A cutoff means the observation limit was reached. Learned STOP is not necessary to try Chat. An untrained model cannot be expected to converse like a pretrained chatbot. No specific first-set success is guaranteed.
+After a committed checkpoint exists, open Chat. Type a question and tap Send. The latest 100 exchanges stay on this device. Clear chat removes them. History is display only. The answer comes from your latest committed Zeddy, not GPT, Claude or a fixed lookup. It may be wrong, empty, or unfinished. A cutoff means the observation limit was reached. Learned STOP is not necessary to try Chat. An untrained model cannot be expected to converse like a pretrained chatbot. No specific first-set success is guaranteed.
 
 ## 8. Look at the brain
 Brain shows learned pathways, not proof of knowledge. Export Observatory brain scan from Home or Brain. Choose a ZIP location; metrics only is the default unless you opt into lesson text. Open https://myzeddy.neocities.org/observatory.html and select the scan locally. Explore byte exposure, pathways, characters, answers, Sleep and exam evidence. Sealed exam text is excluded. Missing data may simply mean there is no committed checkpoint yet.
@@ -34,3 +34,9 @@ Optional hardware guards in Settings show live battery, thermal, memory and stor
 
 ## 10. Where to get help
 Tap ? to open Help. Button guide opens the matching app section. Questions and email support opens the FAQ. Technical guide on GitHub lists both apps. The built-in guide works offline, and the links need a connection.
+
+Answer cutoff · Settings between runs
+Auto uses the longest curriculum answer plus extra, bounded by minimum and maximum. Manual resets to Auto after a normal set completion. Fixed persists. Hold the queue before changing limits. A cutoff never counts as learned STOP.
+
+Workshop · Generate checked questions
+Choose number words, arithmetic, letters or mixed basics. Check the preview before adding. Byte drills remain available. Brain → View pathways lists each character’s bytes, edge counts and hidden hubs.

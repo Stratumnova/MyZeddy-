@@ -5,6 +5,7 @@ PUNCT=set(b'!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')
 def premature_stop(obs, target):
     return obs.terminated and len(obs.raw)<len(target)
 def score(obs, target):
+    from completion_candidate import cutoff_reason
     got=obs.raw
     positions=[i<len(got) and got[i]==b for i,b in enumerate(target)]
     prefix=0
@@ -17,7 +18,7 @@ def score(obs, target):
                 premature_stop=premature_stop(obs,target),empty_stop=obs.terminated and not got,
                 short_matching_prefix=premature_stop(obs,target) and got==target[:len(got)],
                 overrun=len(got)>len(target),runaway=obs.budget_exhausted,
-                raw_hex=got.hex())
+                raw_hex=got.hex(),cutoff_reason=cutoff_reason(obs))
 def summarize(items, observations):
     count=Counter(); slots=defaultdict(lambda:[0,0]); by_byte=defaultdict(lambda:[0,0])
     for k,(_,target,_) in items.items():

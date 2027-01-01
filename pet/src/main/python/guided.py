@@ -77,3 +77,38 @@ def estimate(run,step,end,running):
         fmt=lambda t:('%d min'%max(1,round(t/60)) if t<3600 else '%.1f h'%(t/3600))
         return 'Est. '+fmt(total*.65)+' – '+fmt(total*1.6)
     except OSError:return 'Estimating'
+
+def basics(count,seed,blocked,subject):
+    """Short answer curricula, balanced across digits and prompt frames."""
+    rng=random.Random(seed)
+    if type(count)!=int or not 1<=count<=100 or subject not in ('digits','math','letters','mix'):
+        raise ValueError('Choose a topic and 1–100 questions.')
+    groups=['digits','math','letters'] if subject=='mix' else [subject]
+    words='zero one two three four five six seven eight nine'.split()
+    pool={}
+    for g in groups:
+        table={}
+        for n in range(10 if g!='letters' else 26):
+            if g=='digits':
+                a=str(n);w=words[n]
+                prompts=[f.format(t) for t in (w,w.title(),w.upper()) for f in ('{}','Number {}','Digit {}','{} in digits','Write {} as a digit','What digit is {}?','{} = ?','Show the digit for {}','Which digit means {}?','Convert {} to a digit')]
+            elif g=='math':
+                a=str(n)
+                prompts=[f'{x} + {n-x}' for x in range(n+1)]+[f'{x} - {x-n}' for x in range(n,10)]
+                prompts=[x+end for x in prompts for end in (' =',' = ?','?')]
+            else:
+                a=string.ascii_lowercase[n]
+                prompts=[s+a for s in ('Copy ','Write ','Repeat ','Type ','Show ','Letter: ','Echo ','Give me the letter ')]
+            table[a]=[q for q in prompts if q not in blocked]
+            rng.shuffle(table[a])
+        pool[g]=table
+    rows=[];used={}
+    for i in range(count):
+        g=groups[i%len(groups)]
+        choices=[a for a,q in pool[g].items() if q and (not rows or rows[-1][2]!=a)]
+        if not choices:raise ValueError('Too few fresh prompts. Choose another topic or fewer rows.')
+        rng.shuffle(choices)
+        a=min(choices,key=lambda a:used.get((g,a),0))
+        used[g,a]=used.get((g,a),0)+1
+        rows.append(['manual',pool[g][a].pop(),a])
+    return rows

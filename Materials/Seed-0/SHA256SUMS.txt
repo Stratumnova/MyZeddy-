@@ -1,0 +1,10 @@
+3eab2f296ae6d80875ca96b0eb0ff235fed7d7676aa6bc23c9aa4ab4af17888e  Set-001-Seed-0-Rotating-10-Byte-Sequences.md
+cdd98f7fda2715423bbbba91afcd252d22a2dc92cf4c9b9671d4b93fa6344714  Set-002-Seed-0-Last-Position-Spaced-Question.md
+2aa46a741935fb5eb6484e46dd4555401d8e673570560d97d3669981516e9f15  Set-003-Seed-0-ASCII-Recognition-Spaced-Pairs.md
+5917204b1d755dd52e0e4250eb5da1f66a7d4e1acec5a4769ac42af114160b83  Set-004-Seed-0-Bare-ASCII-Compact-Pairs.md
+e66f2b643c2a900c1b5cc1edac65d281610fe2efb14ebc64d3e1f14db518b64d  Set-005-Seed-0-Leading-Byte-Rotation.md
+8bfcde56ed82a067d689519ed5aba142957efa6bc6635ecc442779327765d8d7  Set-006-Seed-0-ASCII-Command-Rotation.md
+cf4b6e4dc43898d35e84d577760e681fa1208dc4bb5b1a303f6c3c41307105e5  Set-007-Seed-0-Numbered-Vocabulary-2-3-Letter-Words.md
+a9f4d7fc304524f4ffe3a0c76d70d8dd69092220542f78bb811d8de016e47558  Set-008-Seed-0-Mixed-Reinforcement.md
+83eff6b25c8936a390f7cf4fc7901351adc9de0faa0a65ab889a594a92a21cf7  Set-009-Seed-0-Mixed-Reinforcement.md
+b0b0d75d27d790fe12c0d7e46fc263c242d19fdd45a6b820fbc136d8865e35e3  Set-010-Seed-0-Mixed-Reinforcement.md

@@ -58,6 +58,7 @@ def inspect(root,action,a):
     with np.load(run/j['checkpoint'],allow_pickle=False) as z:
         meta=json.loads(str(z['meta'].item()));params={k:z[k].copy() for k in z.files if re.fullmatch(r'[dior]:\d+:\d+',k)}
     if meta.get('data_hash') not in [cfg['curriculum_sha256'],*[x['sha256'] for x in cfg.get('lineage',[])]]:raise ValueError('Checkpoint curriculum mismatch.')
+    if action=='xray-connections':return connectivity(params,meta,step,a)
     if action in ('xray-pathways','xray-brain'):
         o,n=page(a);rows=[]
         for k,v in sorted(params.items()):
@@ -80,20 +81,20 @@ def inspect(root,action,a):
             meaning='Exposure and byte connectivity, not proof of character mastery')
     if action=='xray-answers' or action=='talk':
         from engine_candidate import CompletionBranch
-        from completion_candidate import observe
+        from completion_candidate import observe,cutoff_reason
         from byte_tracking import score
         import curriculum_policy as cp
         sealed,_,_=cp.load_catalog(root);m=CompletionBranch(meta['width']);m.params=params
         if action=='talk':
             q=a.get('question')
             if type(q) is not str or not q or len(q.encode())>4096 or q in sealed:raise ValueError('Question invalid or sealed.')
-            v=observe(m,q.encode(),64)
-            return dict(step=step,answer=v.raw.decode('utf-8','replace'),hex=v.raw.hex(),eos=v.terminated,truncated=v.budget_exhausted)
+            v=observe(m,q.encode())
+            return dict(step=step,answer=v.raw.decode('utf-8','replace'),hex=v.raw.hex(),eos=v.terminated,reason=cutoff_reason(v),truncated=v.budget_exhausted)
         o,n=page(a,25);items=meta.get('presented',[]);rows=[]
         for k,q,b,_ in items[o:o+n]:
             q=bytes.fromhex(q);b=bytes.fromhex(b)
             if q.decode('utf-8','replace') in sealed:raise ValueError('Training history overlaps protected exam.')
-            v=observe(m,q,64);h={};logits={};edges=m.edges()
+            v=observe(m,q);h={};logits={};edges=m.edges()
             for byte in q:h,logits=m.tick(byte,h,edges)
             right=[]
             for target in b:
@@ -101,10 +102,38 @@ def inspect(root,action,a):
             margin=logits.get(256,0.)-max(logits.get(i,0.) for i in range(256))
             bs=score(v,b)
             rows.append(dict(byte_positions=bs["positions"],ordered_prefix_bytes=bs["prefix"],exact_bytes=bs["exact_bytes"],premature_stop=bs["premature_stop"],empty_stop=bs["empty_stop"],overrun=bs["overrun"],lesson=k,question=q.decode('utf-8','replace'),target=b.decode('utf-8','replace'),answer=v.raw.decode('utf-8','replace'),
-                answer_hex=v.raw.hex(),eos=v.terminated,truncated=v.budget_exhausted,exact=v.raw==b and v.terminated,forced_bytes=right,forced_eos_margin=margin))
+                answer_hex=v.raw.hex(),eos=v.terminated,reason=cutoff_reason(v),truncated=v.budget_exhausted,exact=v.raw==b and v.terminated,forced_bytes=right,forced_eos_margin=margin))
         return dict(step=step,answers=rows,next_offset=o+n if o+n<len(items) else None)
     if action=='xray-exam':
         if step<=0 or step%100:return dict(step=step,available=False,reason='Not a Sleep boundary.')
         from mobile_exam import read
         return read(root,step)
     raise ValueError('Unknown X-ray.')
+
+def connectivity(params,meta,step,a):
+    from collections import defaultdict
+    inputs=defaultdict(set);outputs=defaultdict(set)
+    direct_in=Counter();direct_out=Counter();hidden=defaultdict(set)
+    for key in params:
+        family,x,y=key.split(':');x=int(x);y=int(y)
+        if family=='d':direct_in[x]+=1;direct_out[y]+=1
+        elif family=='i':inputs[x].add(y)
+        elif family=='o':outputs[y].add(x)
+        elif family=='r':hidden[x].add(y)
+    chars=set()
+    for _,q,b,_ in meta.get('presented',[]):
+        for value in (q,b):chars.update(bytes.fromhex(value).decode('utf8','replace'))
+    def ids(nodes):
+        return ', '.join('H'+str(x) for x in sorted(nodes)) or '—'
+    def line(b):
+        return f'{b} · 0x{b:02X}   IN {direct_in[b]+len(inputs[b])}   OUT {direct_out[b]+len(outputs[b])}\n  To {ids(inputs[b])}   From {ids(outputs[b])}'
+    rows=[]
+    for c in sorted(chars):
+        name={' ':'SPACE','\n':'NEWLINE','\t':'TAB'}.get(c,c if c.isprintable() else repr(c))
+        rows.append(f'{name}   U+{ord(c):04X}\n'+'\n'.join(line(b) for b in c.encode()))
+    seen={b for c in chars for b in c.encode()}
+    for b in sorted((set(inputs)|set(outputs)|set(direct_in)|set(direct_out))-seen):
+        rows.append(('STOP' if b==256 else 'Raw byte')+'\n'+line(b))
+    rows.extend(f'H{x} → {ids(ys)}' for x,ys in sorted(hidden.items()))
+    o,n=page(a,16)
+    return dict(step=step,entries=rows[o:o+n],next_offset=o+n if o+n<len(rows) else None)

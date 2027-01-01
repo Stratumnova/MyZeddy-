@@ -1,4 +1,4 @@
-# Your first set with MyZeddy 0.2.9
+# Your first set with MyZeddy 0.3.0
 
 1. On a 64-bit ARM phone with Android 10 or newer, install MyZeddy and then Zeddy Workshop from the same edition. Open MyZeddy first. Existing standalone users should back up and update with Owner. A GitHub install has separate private storage.
 2. Tap Hatch Zeddy on a fresh install. Tap Choose a learning path and pick First steps. Leave the lesson seed empty for a random choice. Different lessons may lead to different pathways, timing and results.
@@ -7,3 +7,7 @@
 5. Follow four checkpoints of 25 lessons and Sleep. Check Brain and Review exam results afterwards. Early scores can be zero. Look for a character followed by a stop, then see whether it matches the request.
 
 Open ? for the button guide. Support is available at https://myzeddy.neocities.org/faq.html
+
+## Answer cutoff
+
+In MyZeddy Settings between runs, hold automatic progression and choose Auto, Manual or Fixed. Auto uses the longest target in the released curriculum plus extra characters, within your minimum and maximum. Manual applies through the next normal set completion and then returns to Auto. Fixed persists. Each field accepts 1–512, with zero also allowed for extra. A low ceiling can prevent valid answers. Larger values can increase Sleep time. Settings are device-local. A forced cutoff never earns STOP.

@@ -80,6 +80,8 @@ def run_one(base,power=None,probe=None):
                 if t['run']!=rd.name or rd!=root/'runs'/cfg['run_id']:raise ValueError('Run identity mismatch.')
                 os.environ['ZEDDY_LAUNCH_NONCE']=nonce;os.environ['MYZEDDY_SLEEP_XRAY']=str(rd/'sleep-xray.jsonl')
                 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
+                import answer_limits
+                policy=answer_limits.configure(base,root)
                 import trainer_candidate as tc
                 tc.verify_loaded_settings();tc.verify_release_integrity();tc.preflight(rd)
                 guard=AndroidGuard(base,nonce,power,probe,rd,engine)
@@ -104,7 +106,10 @@ def run_one(base,power=None,probe=None):
                     result=ea.recover(root)
                     if not result['ok'] or ea.evidence_problem(root):raise RuntimeError('Exam evidence is not verified; sequence held.')
                 finally:guard.release()
-            rc.write_atomic(base/'android-last-result.json',dict(nonce=nonce,status='finished',normal_set_end=normal,time=mc.now()))
+            if normal and policy['settings']['mode']=='manual':
+                import mobile_backup as mb
+                mb.write(base/'answer-limits.json',mb.canonical(dict(policy['settings'],mode='auto')))
+            rc.write_atomic(base/'android-last-result.json',dict(answer_policy=policy,nonce=nonce,status='finished',normal_set_end=normal,time=mc.now()))
         except BaseException as e:
             rc.write_atomic(base/'android-last-result.json',dict(nonce=nonce,status='refused_or_stopped',reason=str(e)[:300],time=mc.now()))
             raise
